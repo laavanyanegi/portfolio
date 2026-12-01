@@ -33,11 +33,14 @@ export default function TopBar({ pathname }: { pathname: string }) {
     <header
       style={{ opacity: leaving ? 0 : 1, transition: "opacity 0.3s ease" }}
       className="fixed inset-x-0 top-0 z-20 flex flex-wrap items-end gap-x-3 gap-y-1 px-2 pt-2 md:flex-nowrap md:px-4 md:pt-3">
+      <a href="#content" className="skip-link font-pixel text-sm">
+        Skip to content
+      </a>
       <Link
         href="/"
         onClick={goHome}
         aria-label="Back to the room (home)"
-        className="mb-1 grid h-10 w-10 shrink-0 place-items-center rounded-sm border-2 border-on-brown bg-brown text-on-brown"
+        className="mb-1 grid h-11 w-11 shrink-0 place-items-center rounded-sm border-2 border-on-chrome bg-chrome text-on-chrome"
       >
         <svg viewBox="0 0 12 12" width="22" height="22" shapeRendering="crispEdges" aria-hidden="true">
           <path d="M6 1 L1 6 H2 V11 H5 V8 H7 V11 H10 V6 H11 Z" fill="currentColor" />
@@ -60,8 +63,8 @@ export default function TopBar({ pathname }: { pathname: string }) {
               onClick={active ? undefined : buzz}
               className={
                 active
-                  ? "font-pixel relative rounded-t-md border-2 border-b-0 border-line bg-panel px-3 py-2 text-xs uppercase text-ink md:px-5 md:text-sm"
-                  : "font-pixel px-2 py-2 text-xs lowercase text-ink opacity-30 hover:opacity-100 md:px-3 md:text-sm"
+                  ? "font-pixel relative flex min-h-11 items-center rounded-t-md border-2 border-b-0 border-strong bg-canvas px-3 text-xs uppercase text-primary md:px-5 md:text-sm"
+                  : "font-pixel flex min-h-11 items-center rounded-t-md bg-canvas/85 px-2 text-xs lowercase text-muted hover:bg-canvas hover:text-primary md:min-h-10 md:px-3 md:text-sm"
               }
             >
               {active ? s.label.toUpperCase() : s.label}

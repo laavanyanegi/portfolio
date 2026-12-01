@@ -56,7 +56,7 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
       {/* bottom brown gradient so the nav stands out without hiding the room */}
       <div
         className="absolute inset-x-0 bottom-0 h-2/5"
-        style={{ background: "linear-gradient(to top, var(--brown), transparent)", opacity: 0.85 }}
+        style={{ background: "linear-gradient(to top, var(--chrome), transparent)", opacity: 0.85 }}
       />
 
       <div className="pointer-events-auto absolute left-4 top-4">
@@ -83,7 +83,7 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
             onFocus={() => setHover(s.label as Spot)}
             onBlur={() => setHover(null)}
             onClick={buzz}
-            className="font-pixel flex min-h-12 items-center justify-center rounded-sm border-2 border-on-brown bg-brown/90 px-4 py-3 text-center text-sm uppercase tracking-wider text-on-brown transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--brown)_55%,var(--accent))] md:py-4"
+            className="font-pixel flex min-h-12 items-center justify-center rounded-sm border-2 border-on-chrome bg-chrome/90 px-4 py-3 text-center text-sm uppercase tracking-wider text-on-chrome transition-colors duration-300 hover:bg-chrome-hover md:py-4"
           >
             {s.label}
           </Link>
@@ -105,7 +105,7 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
           type="button"
           onClick={() => rotate(-1)}
           aria-label="Turn the room left"
-          className="font-pixel h-10 w-10 rounded-sm border-2 border-on-brown bg-brown/90 text-on-brown"
+          className="font-pixel h-11 w-11 rounded-sm border-2 border-on-chrome bg-chrome/90 text-on-chrome hover:bg-chrome-hover"
         >
           ◀
         </button>
@@ -113,7 +113,7 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
           type="button"
           onClick={() => rotate(1)}
           aria-label="Turn the room right"
-          className="font-pixel h-10 w-10 rounded-sm border-2 border-on-brown bg-brown/90 text-on-brown"
+          className="font-pixel h-11 w-11 rounded-sm border-2 border-on-chrome bg-chrome/90 text-on-chrome hover:bg-chrome-hover"
         >
           ▶
         </button>

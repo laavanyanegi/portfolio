@@ -48,7 +48,7 @@ export default function IdCardOverlay() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex justify-center overflow-hidden bg-black/60 px-4"
+          className="fixed inset-0 z-50 flex justify-center overflow-hidden bg-[#1c1006]/70 px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -71,11 +71,11 @@ export default function IdCardOverlay() {
             >
               {/* lanyard */}
               <svg width="56" height="90" viewBox="0 0 14 22" shapeRendering="crispEdges" aria-hidden="true">
-                <rect x="4" y="0" width="6" height="14" fill="#6d55b5" />
-                <rect x="5" y="14" width="4" height="3" fill="#9a8f84" />
-                <rect x="4" y="17" width="6" height="5" fill="none" stroke="#9a8f84" strokeWidth="1" />
+                <rect x="4" y="0" width="6" height="14" fill="var(--lanyard)" />
+                <rect x="5" y="14" width="4" height="3" fill="var(--hardware)" />
+                <rect x="4" y="17" width="6" height="5" fill="none" stroke="var(--hardware)" strokeWidth="1" />
               </svg>
-              <div className="-mt-3 grid w-[min(80vw,26rem)] grid-cols-[6rem_1fr] gap-4 rounded-md border-4 border-brown bg-panel p-4 text-ink shadow-xl sm:grid-cols-[9rem_1fr]">
+              <div className="-mt-3 grid w-[min(80vw,26rem)] grid-cols-[6rem_1fr] gap-4 rounded-md border-4 border-frame bg-canvas p-4 text-primary shadow-xl sm:grid-cols-[9rem_1fr]">
                 {idCard.headshot ? (
                   <Image
                     src={idCard.headshot}
@@ -87,13 +87,13 @@ export default function IdCardOverlay() {
                   />
                 ) : (
                   <div
-                    className="font-pixel grid aspect-[3/4] place-items-center rounded-sm bg-accent-soft text-3xl text-ink"
+                    className="font-pixel grid aspect-[3/4] place-items-center rounded-sm bg-subtle text-3xl text-primary"
                     role="img"
                     aria-label="Headshot placeholder"
                   >
                     <span className="flex flex-col items-center gap-2">
                       LN
-                      <span className="font-pixel rounded-sm bg-brown px-1.5 py-0.5 text-[10px] uppercase leading-tight text-on-brown">
+                      <span className="font-pixel rounded-sm bg-chrome px-1.5 py-0.5 text-[10px] uppercase leading-tight text-on-chrome">
                         Work in progress
                       </span>
                     </span>
@@ -101,15 +101,15 @@ export default function IdCardOverlay() {
                 )}
                 <div className="min-w-0">
                   <h2 className="font-pixel text-lg leading-tight">{idCard.name}</h2>
-                  <p className="font-semibold">{idCard.title}</p>
-                  <p className="text-muted">{idCard.location}</p>
+                  <p className="font-semibold text-primary">{idCard.title}</p>
+                  <p className="meta text-muted">{idCard.location}</p>
                   <p className="mt-3 text-sm">
                     <span className="font-semibold">Languages:</span> {idCard.languages.join(", ")}
                   </p>
                   <p className="mt-3 text-sm">
                     {idCard.connectUrl ? (
                       <a
-                        className="font-semibold text-accent underline"
+                        className="font-semibold text-link underline"
                         href={idCard.connectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -129,7 +129,7 @@ export default function IdCardOverlay() {
                 type="button"
                 onClick={close}
                 aria-label="Close ID card"
-                className="grid h-10 w-10 place-items-center rounded-sm bg-neutral-600 text-lg font-bold text-white"
+                className="grid h-11 w-11 place-items-center rounded-sm border-2 border-white bg-neutral-button text-lg font-bold text-white"
               >
                 ✕
               </button>
@@ -137,7 +137,7 @@ export default function IdCardOverlay() {
                 href={idCard.pdf}
                 download="laavanya-negi-id-card.pdf"
                 aria-label="Download ID card as PDF"
-                className="grid h-10 w-10 place-items-center rounded-sm bg-brown text-on-brown"
+                className="grid h-11 w-11 place-items-center rounded-sm border-2 border-on-chrome bg-chrome text-on-chrome"
               >
                 <svg viewBox="0 0 12 12" width="20" height="20" shapeRendering="crispEdges" aria-hidden="true">
                   <path d="M5 1h2v5h2L6 9 3 6h2z M2 10h8v1H2z" fill="currentColor" />

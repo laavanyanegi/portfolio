@@ -10,7 +10,7 @@
 | 4 | The room: full 3D room, both views, flip arrows, floating labels, spinning character, day/night lighting | Opus | ✅ done 2026-11-24 (`docs/phases/04-the-room.md`); four views, room keeps getting tweaks |
 | 5 | Entrance + motion: knock screen, first-person welcome, camera choreography, section zoom | Opus | ✅ done 2026-11-24 (`docs/phases/05-entrance-and-motion.md`) |
 | 6 | Mobile world: bed point of view, 360° orb, ID icon, haptics, lighter scene | Opus | ✅ done 2026-11-25 (`docs/phases/06-mobile-world.md`) |
-| 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | — |
+| 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | ✅ built 2026-12-01, awaiting Laavanya's review before push (`docs/phases/07-brand-and-polish.md`) |
 | ∞ | Ongoing content: projects, blogs, creatives | Haiku/Sonnet | — |
 
 Specs for phases 2–7 are written at the start of each phase, after discussing it with Laavanya.
@@ -30,7 +30,9 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits, confirm blog summaries (written from titles only)
 - About: years for the two awards, two certificates, and school dates
 - Creatives: all items (still placeholders)
-- Brand system from Claude Design (needed by Phase 7)
+- Phase 7 review, then push
+- Optional: visitor analytics (not part of Phase 7)
+- CLAUDE.md and VISION.md still call the palette a placeholder and VISION 5.5 says 30% tabs: update when convenient
 
 ## Session log
 _(each phase appends: date, what was done, anything left over)_
@@ -165,3 +167,13 @@ _(each phase appends: date, what was done, anything left over)_
 - Floating signs (Laavanya's screen recording: signs lag and pop in when the room turns): they were placed from the camera's previous-frame position (its matrices only update when the room is drawn) and swapped by view index the instant an arrow was pressed. Now `LabelTracker` updates the camera first and runs after it (priority 1), and every sign shows exactly while its own wall is on screen (`isCut`, exported from `Shell.tsx`), so they swap mid-turn together with the walls. Checked frame by frame through a turn.
 - Phase 6 closed 2026-11-25: approved by Laavanya, live. Open for later: Creatives close-up on phones (she walks out of view from the bed).
 - **Next:** Phase 7 (brand + polish) in a new session, once the brand system from Claude Design arrives.
+
+### 2026-12-01: Phase 7 (brand + polish)
+- Spec: `docs/phases/07-brand-and-polish.md`. Laavanya chose: "Laavanya Negi DS Lite" by day with the full DS's dark colours at night; pixel headings and buttons stay (no Fraunces); inactive tabs readable instead of 30%; share image = room snapshot + name.
+- **Design system:** new tokens in `app/globals.css` (ivory, coffee, royal blue, slate text; night browns). Royal only for links, focus and the current tab. Cards use hairline borders and the one soft shadow on hover. IBM Plex Mono for fact labels and dates. Site-only "chrome" tokens keep buttons and signs over the room coffee-coloured in both modes. Room paint and lights unchanged.
+- **Accessibility:** readable tabs with 44px targets, "Skip to content" link, page panel scrollable by keyboard, 404 page no longer hidden behind the room, theme switch no longer announces a pressed state, home room marked as a region. Titles stay in view after switching tabs.
+- **Checked:** automated accessibility check (axe) on all sections, the case study and the ID card, day and night, and the phone About page: no issues. Home had one minor "outside a landmark" note, fixed afterwards (confirmed in the page, check not re-run).
+- **Speed:** mandala image 1077 → 470 KB, standing sprite 482 → 219 KB. No Lighthouse score or frame-rate measurement this phase.
+- **SEO/sharing:** site wording and address in `content/site.ts`; per-page titles, descriptions and canonical links; `app/opengraph-image.jpg` (room + name, 1200×630, made from the live canvas); sitemap, robots, Person structured data; pixel-house site icon (replaces the Next.js default).
+- Build and lint pass. Not yet checked: share preview on LinkedIn/WhatsApp (needs the live site).
+

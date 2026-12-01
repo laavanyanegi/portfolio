@@ -33,7 +33,7 @@ export default function LabClient() {
   const night = mounted && resolvedTheme === "night";
 
   return (
-    <div className="fixed inset-0 z-10 bg-bg">
+    <div className="fixed inset-0 z-10 bg-canvas">
       <LabCanvas night={night} reducedMotion={reducedMotion} />
       {mounted && <LabPanel mode={night ? "night" : "day"} />}
     </div>

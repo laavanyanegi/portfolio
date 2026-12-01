@@ -24,7 +24,7 @@ function KnockHand() {
       {rows.flatMap((r, y) =>
         [...r].map((ch, x) =>
           ch === "." ? null : (
-            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={ch === "X" ? "var(--brown)" : "var(--on-brown)"} />
+            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={ch === "X" ? "var(--chrome)" : "var(--on-chrome)"} />
           ),
         ),
       )}
@@ -67,7 +67,7 @@ export default function EntryOverlay() {
     <div className={`fixed inset-0 z-40 ${stage === "walking" ? "pointer-events-none" : ""}`}>
       {/* while the room loads, cover the page; afterwards the 3D door shows through */}
       <div
-        className="absolute inset-0 bg-bg transition-opacity duration-500"
+        className="absolute inset-0 bg-canvas transition-opacity duration-500"
         style={{ opacity: loading ? 1 : 0 }}
         aria-hidden="true"
       />
@@ -98,7 +98,7 @@ export default function EntryOverlay() {
         >
           <span className="knock-cue flex flex-col items-center gap-3" data-ready={ready ? "true" : "false"}>
             {ready && <KnockHand />}
-            <span className="font-pixel rounded-sm border-2 border-on-brown bg-brown/90 px-4 py-2 text-lg tracking-wider text-on-brown">
+            <span className="font-pixel rounded-sm border-2 border-on-chrome bg-chrome/90 px-4 py-2 text-lg tracking-wider text-on-chrome">
               {intro.knock}
             </span>
           </span>
@@ -109,7 +109,7 @@ export default function EntryOverlay() {
         <button
           type="button"
           onClick={finish}
-          className="font-pixel absolute inset-x-0 bottom-12 mx-auto w-fit rounded-sm border-2 border-on-brown bg-brown px-4 py-2 text-sm text-on-brown"
+          className="font-pixel absolute inset-x-0 bottom-12 mx-auto w-fit rounded-sm border-2 border-on-chrome bg-chrome px-4 py-2 text-sm text-on-chrome"
         >
           {intro.slow}
         </button>

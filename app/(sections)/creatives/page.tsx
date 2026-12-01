@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { site } from "@/content/site";
 import { creatives } from "@/content/creatives";
 import { CardRow, ComingSoon, PageTitle, SectionHeading, Thumb } from "@/components/sections/parts";
 import type { CreativeGroup } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Creatives — Laavanya Negi" };
+export const metadata: Metadata = {
+  title: "Creatives",
+  description: site.pages.creatives,
+  alternates: { canonical: "/creatives" },
+};
 
 const groups: { id: CreativeGroup; heading: string }[] = [
   { id: "side-projects", heading: "Side projects" },
@@ -21,7 +26,7 @@ export default function CreativesPage() {
             <SectionHeading>{g.heading}</SectionHeading>
             {items.length === 0 ? (
               <ComingSoon>
-                <span className="font-pixel mb-2 inline-block rounded-sm bg-accent-soft px-2 py-1 text-xs uppercase text-ink">
+                <span className="font-pixel mb-2 inline-block rounded-sm bg-subtle px-2 py-1 text-xs uppercase text-primary">
                   Work in progress
                 </span>
                 <br />
@@ -38,9 +43,9 @@ export default function CreativesPage() {
                     </>
                   );
                   return (
-                    <li key={c.title} className="rounded-md border-2 border-line bg-panel-alt p-3">
+                    <li key={c.title} className="rounded-md border border-line bg-surface p-3 transition-shadow hover:shadow-raised has-[a:hover]:border-strong">
                       {c.url ? (
-                        <a href={c.url} target="_blank" rel="noopener noreferrer" className="block hover:opacity-80">
+                        <a href={c.url} target="_blank" rel="noopener noreferrer" className="block">
                           {inner}
                         </a>
                       ) : (

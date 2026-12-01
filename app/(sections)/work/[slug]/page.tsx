@@ -16,7 +16,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = publishedProjects.find((x) => x.slug === slug);
-  return { title: p ? `${p.title} — Laavanya Negi` : "Work — Laavanya Negi" };
+  if (!p) return { title: "Work" };
+  return {
+    title: p.title,
+    description: p.outcome || p.problem,
+    alternates: { canonical: `/work/${p.slug}` },
+  };
 }
 
 // the page reads its address inside a Suspense boundary, as Next asks (every case study is pre-built anyway)
@@ -43,7 +48,7 @@ async function Project({ params }: Props) {
 
   return (
     <article>
-      <Link href="/work" className="text-sm text-accent underline">
+      <Link href="/work" className="text-sm text-link underline">
         ← Back to work
       </Link>
       <div className="mt-4">
@@ -56,16 +61,16 @@ async function Project({ params }: Props) {
           alt={`${p.title} banner`}
           width={1280}
           height={640}
-          priority
+          preload
           sizes="(min-width: 1024px) 900px, 100vw"
-          className="mb-6 h-auto w-full rounded-md border-2 border-line"
+          className="mb-6 h-auto w-full rounded-md border border-line"
         />
       )}
 
       <dl className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
         {facts.map(([k, v]) => (
           <div key={k}>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{k}</dt>
+            <dt className="eyebrow">{k}</dt>
             <dd>{v}</dd>
           </div>
         ))}
@@ -74,8 +79,8 @@ async function Project({ params }: Props) {
       {p.metrics.length > 0 && (
         <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4" aria-label="Key metrics">
           {p.metrics.map((m) => (
-            <li key={m.label} className="rounded-md border-2 border-line bg-panel-alt p-4">
-              <p className="font-pixel text-2xl text-accent">{m.value}</p>
+            <li key={m.label} className="rounded-md border border-line bg-surface p-4">
+              <p className="font-pixel text-2xl text-primary">{m.value}</p>
               <p className="text-sm text-muted">{m.label}</p>
             </li>
           ))}

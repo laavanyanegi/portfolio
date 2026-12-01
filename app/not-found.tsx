@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-md px-6 py-32 text-center">
+    <div className="relative z-10 mx-auto mt-32 w-[min(90vw,28rem)] rounded-md border border-line bg-canvas px-6 py-12 text-center">
       <h1 className="font-pixel text-3xl">Wrong door</h1>
       <p className="mt-2">That page does not exist.</p>
-      <Link href="/" className="mt-4 inline-block underline">
+      <Link href="/" className="mt-4 inline-block text-link underline">
         Back to the room
       </Link>
     </div>

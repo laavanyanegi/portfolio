@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Pixelify_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Pixelify_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import RoomLoader from "@/components/canvas/RoomLoader";
@@ -7,18 +7,24 @@ import RoomSlot from "@/components/canvas/RoomSlot";
 import Chrome from "@/components/ui/Chrome";
 import IdCardOverlay from "@/components/ui/IdCardOverlay";
 import ThemeInit from "@/components/ui/ThemeInit";
+import { site } from "@/content/site";
 
 const pixel = Pixelify_Sans({ variable: "--font-pixel", subsets: ["latin"] });
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
+const mono = IBM_Plex_Mono({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500"] });
 
+// each page adds its own title, description and address; the share image is app/opengraph-image.jpg
 export const metadata: Metadata = {
-  title: "Laavanya Negi — Product Manager",
-  description: "Portfolio of Laavanya Negi, Product Manager based in Delhi / Bengaluru.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s — ${site.name}` },
+  description: site.description,
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
+  twitter: { card: "summary_large_image", creator: site.twitter },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${pixel.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${pixel.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider
           attribute="data-theme"

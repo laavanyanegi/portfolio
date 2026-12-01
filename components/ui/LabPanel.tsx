@@ -40,9 +40,9 @@ export default function LabPanel({ mode }: { mode: Mode }) {
   return (
     <aside
       aria-label="Look test controls"
-      className="fixed bottom-3 right-3 left-3 z-20 max-h-[55vh] overflow-auto rounded-sm border-2 border-ink bg-panel text-ink shadow-lg sm:left-auto sm:w-80 sm:max-h-[85vh]"
+      className="fixed bottom-3 right-3 left-3 z-20 max-h-[55vh] overflow-auto rounded-sm border-2 border-primary bg-canvas text-primary shadow-lg sm:left-auto sm:w-80 sm:max-h-[85vh]"
     >
-      <div className="flex items-center gap-2 border-b-2 border-ink px-3 py-2">
+      <div className="flex items-center gap-2 border-b-2 border-primary px-3 py-2">
         <h1 className="font-display text-lg">Look test</h1>
         <span className="text-xs text-muted">({mode})</span>
         <div className="ml-auto flex items-center gap-2">
@@ -76,7 +76,7 @@ export default function LabPanel({ mode }: { mode: Mode }) {
                 step={step}
                 value={current[key]}
                 onChange={(e) => setValue(mode, key, Number(e.target.value))}
-                className="w-full accent-[var(--accent)]"
+                className="w-full accent-[var(--focus)]"
               />
             </label>
           ))}
@@ -84,14 +84,14 @@ export default function LabPanel({ mode }: { mode: Mode }) {
             <button
               type="button"
               onClick={copy}
-              className="flex-1 rounded-sm border-2 border-ink bg-brown px-2 py-1.5 text-sm text-on-brown"
+              className="flex-1 rounded-sm border-2 border-primary bg-chrome px-2 py-1.5 text-sm text-on-chrome"
             >
               {copied ? "Copied!" : "Copy settings"}
             </button>
             <button
               type="button"
               onClick={() => reset(mode)}
-              className="rounded-sm border-2 border-ink px-2 py-1.5 text-sm"
+              className="rounded-sm border-2 border-primary px-2 py-1.5 text-sm"
             >
               Reset {mode}
             </button>

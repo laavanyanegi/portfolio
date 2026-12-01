@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { site } from "@/content/site";
 import Link from "next/link";
 import Image from "next/image";
 import { visibleProjects } from "@/content/projects";
 import { getBlogs } from "@/lib/medium";
 import { CardRow, ComingSoon, PageTitle, SectionHeading, Thumb } from "@/components/sections/parts";
 
-export const metadata: Metadata = { title: "Work — Laavanya Negi" };
+export const metadata: Metadata = {
+  title: "Work",
+  description: site.pages.work,
+  alternates: { canonical: "/work" },
+};
 
 export default async function WorkPage() {
   const blogs = await getBlogs();
@@ -37,24 +42,24 @@ export default async function WorkPage() {
                 {p.status === "in-progress" && <p className="text-sm text-muted">Case study coming soon</p>}
                 <dl className="mt-2 space-y-1 text-sm">
                   <div>
-                    <dt className="inline font-semibold text-accent">Problem → </dt>
+                    <dt className="inline font-semibold text-primary">Problem → </dt>
                     <dd className="inline">{p.problem}</dd>
                   </div>
                   <div>
-                    <dt className="inline font-semibold text-accent">Decision → </dt>
+                    <dt className="inline font-semibold text-primary">Decision → </dt>
                     <dd className="inline">{p.decision}</dd>
                   </div>
                   <div>
-                    <dt className="inline font-semibold text-accent">Outcome → </dt>
+                    <dt className="inline font-semibold text-primary">Outcome → </dt>
                     <dd className="inline">{p.outcome}</dd>
                   </div>
                 </dl>
               </>
             );
             return (
-              <li key={p.slug} className="rounded-md border-2 border-line bg-panel-alt p-3">
+              <li key={p.slug} className="rounded-md border border-line bg-surface p-3 transition-shadow hover:shadow-raised has-[a:hover]:border-strong">
                 {p.status === "published" ? (
-                  <Link href={`/work/${p.slug}`} className="block hover:opacity-80">
+                  <Link href={`/work/${p.slug}`} className="block">
                     {body}
                   </Link>
                 ) : (
@@ -72,8 +77,8 @@ export default async function WorkPage() {
       ) : (
         <CardRow label="Blogs">
           {blogs.map((b) => (
-            <li key={b.url + b.title} className="rounded-md border-2 border-line bg-panel-alt p-3">
-              <a href={b.url} target="_blank" rel="noopener noreferrer" className="block hover:opacity-80">
+            <li key={b.url + b.title} className="rounded-md border border-line bg-surface p-3 transition-shadow hover:shadow-raised has-[a:hover]:border-strong">
+              <a href={b.url} target="_blank" rel="noopener noreferrer" className="block">
                 {b.image ? (
                   <Image
                     src={b.image}

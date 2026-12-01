@@ -1,8 +1,34 @@
+import type { Metadata } from "next";
+import { contactLinks } from "@/content/contact";
+import { idCard } from "@/content/idcard";
+import { site } from "@/content/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// structured data: tells search engines this site is about one person, and which profiles are theirs
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: site.url,
+  image: idCard.headshot ? new URL(idCard.headshot, site.url).toString() : undefined,
+  address: site.cities.map((city) => ({ "@type": "PostalAddress", addressLocality: city, addressCountry: "IN" })),
+  knowsLanguage: idCard.languages,
+  sameAs: contactLinks.map((c) => c.url).filter((u) => u.startsWith("https://")),
+};
+
 export default function Home() {
   return (
-    <p className="sr-only-text">
-      Laavanya Negi is a Product Manager based in Delhi and Bengaluru. Use the section links to read her work,
-      creative projects, background and contact details.
-    </p>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+      />
+      <p className="sr-only-text">
+        Laavanya Negi is a Product Manager based in Delhi and Bengaluru. Use the section links to read her work,
+        creative projects, background and contact details.
+      </p>
+    </>
   );
 }

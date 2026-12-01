@@ -85,7 +85,12 @@ export default function RoomLoader() {
   if (!mounted || pathname.startsWith("/lab") || !webgl()) return null;
 
   return (
-    <div aria-hidden={pathname !== "/"} className="fixed inset-0 z-0">
+    <div
+      aria-hidden={pathname !== "/"}
+      role={pathname === "/" ? "region" : undefined}
+      aria-label={pathname === "/" ? "Laavanya's room" : undefined}
+      className="fixed inset-0 z-0"
+    >
       <RoomBoundary>
         <RoomCanvas
           night={resolvedTheme === "night"}

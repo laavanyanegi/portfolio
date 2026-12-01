@@ -1,18 +1,34 @@
 @import "tailwindcss";
 
-/* ───────── Design tokens (placeholder palette; swapped in Phase 7) ───────── */
+/* ───────── Design tokens ─────────
+   Source: "Laavanya Negi DS Lite" (day) and the dark theme of "Laavanya Negi DS" (night).
+   Royal blue means "clickable", "focused" or "you are here", never decoration. */
 :root {
   /* day */
-  --bg: #efe6d6;
-  --panel: #f7f0e4;
-  --panel-alt: #ece2d0;
-  --ink: #2b1d14;
-  --ink-muted: #5c473a;
-  --brown: #3b2418;
-  --on-brown: #f7f0e4;
-  --accent: #6d55b5;
-  --accent-soft: #d9cff2;
-  --line: #cdbfa8;
+  --bg-canvas: #fffaec; /* page */
+  --bg-surface: #ffffff; /* cards */
+  --bg-subtle: #faf2dc; /* chips, table heads, placeholders */
+  --text-primary: #301800; /* headings */
+  --text-body: #334155; /* paragraphs */
+  --text-muted: #475569; /* captions, metadata */
+  --text-link: #0018a8;
+  --border-subtle: #e2e8f0; /* hairlines */
+  --border-strong: #64748b;
+  --accent: #0018a8; /* "you are here" */
+  --focus: #0018a8;
+  --elevation-1: 0 1px 2px #3018000f, 0 1px 1px #3018000a;
+
+  /* site additions: the buttons and signs laid over the 3D room (coffee in both modes) */
+  --chrome: #301800;
+  --chrome-hover: #523718;
+  --on-chrome: #fffaec;
+  --frame: #301800; /* ID card and speech bubble outline */
+  --lanyard: #8f6a43;
+  --hardware: #94a3b8;
+  --neutral-button: #475569;
+  --orb-dot: #9aa6f0;
+
+  /* the CSS room shown until the 3D room loads (part of the room art, not the design system) */
   --room-top: #f3e4c4;
   --room-mid: #d9c3a0;
   --room-low: #8a6a4a;
@@ -20,16 +36,23 @@
 }
 
 :root[data-theme="night"] {
-  --bg: #1b1220;
-  --panel: #2a1a12;
-  --panel-alt: #38241a;
-  --ink: #f3e9da;
-  --ink-muted: #cdbfae;
-  --brown: #120a07;
-  --on-brown: #f3e9da;
-  --accent: #b9a4f0;
-  --accent-soft: #4a3a78;
-  --line: #5a4234;
+  --bg-canvas: #1c1006;
+  --bg-surface: #2a1c0e;
+  --bg-subtle: #3a2a17;
+  --text-primary: #fffaec;
+  --text-body: #d9d0bf;
+  --text-muted: #b3a58e;
+  --text-link: #9aa6f0;
+  --border-subtle: #3a2a17;
+  --border-strong: #8a7a62;
+  --accent: #9aa6f0;
+  --focus: #9aa6f0;
+  --elevation-1: 0 1px 3px #00000066;
+
+  --chrome: #1c1006;
+  --chrome-hover: #3a2a17;
+  --frame: #8a7a62;
+
   --room-top: #2a2150;
   --room-mid: #3a2a3e;
   --room-low: #1d120d;
@@ -37,22 +60,29 @@
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-panel: var(--panel);
-  --color-panel-alt: var(--panel-alt);
-  --color-ink: var(--ink);
-  --color-muted: var(--ink-muted);
-  --color-brown: var(--brown);
-  --color-on-brown: var(--on-brown);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-primary: var(--text-primary);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-link: var(--text-link);
+  --color-line: var(--border-subtle);
+  --color-strong: var(--border-strong);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-line: var(--line);
+  --color-chrome: var(--chrome);
+  --color-chrome-hover: var(--chrome-hover);
+  --color-on-chrome: var(--on-chrome);
+  --color-frame: var(--frame);
+  --color-neutral-button: var(--neutral-button);
+  --shadow-raised: var(--elevation-1);
   --font-display: var(--font-pixel);
   --font-sans: var(--font-body);
+  --font-mono: var(--font-plex);
 }
 
 html {
-  background: var(--bg);
+  background: var(--bg-canvas);
   color-scheme: light;
 }
 html[data-theme="night"] {
@@ -61,18 +91,48 @@ html[data-theme="night"] {
 
 body {
   /* no background here: <html> paints it, so the room canvas (z-index -10) shows above it */
-  color: var(--ink);
+  color: var(--text-body);
   font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.625;
   min-height: 100dvh;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
 }
 
 .font-pixel {
   font-family: var(--font-pixel), monospace;
 }
 
+/* small mono layer for facts: labels and dates (design system "overline" and "meta" styles) */
+.eyebrow {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.meta {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+/* focus ring: a light gap, then the ring, so it also shows on dark buttons over the room */
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--bg-canvas);
 }
 
 .sr-only-text {
@@ -82,6 +142,21 @@ body {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* keyboard users: jump past the top bar */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 60;
+  padding: 0.5rem 0.9rem;
+  background: var(--chrome);
+  color: var(--on-chrome);
+  border: 2px solid var(--on-chrome);
+}
+.skip-link:focus {
+  top: 0.5rem;
 }
 
 /* floating pixel sign above a room spot (Phase 4) */
@@ -98,9 +173,9 @@ body {
   position: relative;
   display: block;
   padding: 0.35rem 0.7rem;
-  background: var(--brown);
-  color: var(--on-brown);
-  border: 2px solid var(--on-brown);
+  background: var(--chrome);
+  color: var(--on-chrome);
+  border: 2px solid var(--on-chrome);
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
@@ -119,17 +194,20 @@ body {
   top: 100%;
   width: 0.6rem;
   height: 0.6rem;
-  background: var(--brown);
-  border-right: 2px solid var(--on-brown);
-  border-bottom: 2px solid var(--on-brown);
+  background: var(--chrome);
+  border-right: 2px solid var(--on-chrome);
+  border-bottom: 2px solid var(--on-chrome);
   transform: translate(-50%, -0.3rem) rotate(45deg);
   transition: background-color 0.35s ease;
+}
+.room-sign-hit:focus-visible {
+  box-shadow: none;
 }
 .room-sign-hit:hover .room-sign,
 .room-sign-hit:focus-visible .room-sign,
 .room-sign-hit:hover .room-sign::after,
 .room-sign-hit:focus-visible .room-sign::after {
-  background: color-mix(in srgb, var(--brown) 55%, var(--accent));
+  background: var(--chrome-hover);
 }
 @keyframes sign-bob {
   0%,
@@ -147,9 +225,9 @@ body {
   width: max-content;
   max-width: min(22rem, 80vw);
   padding: 0.6rem 0.85rem;
-  background: var(--panel);
-  color: var(--ink);
-  border: 2px solid var(--brown);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 2px solid var(--frame);
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
   font-size: 0.95rem;
   line-height: 1.35;
@@ -172,9 +250,9 @@ body {
   top: 100%;
   width: 0.7rem;
   height: 0.7rem;
-  background: var(--panel);
-  border-right: 2px solid var(--brown);
-  border-bottom: 2px solid var(--brown);
+  background: var(--bg-canvas);
+  border-right: 2px solid var(--frame);
+  border-bottom: 2px solid var(--frame);
   transform: translate(-50%, -0.35rem) rotate(45deg);
 }
 .knock-hand {
@@ -227,12 +305,12 @@ body {
   width: 4.5rem;
   height: 4.5rem;
   border-radius: 9999px;
-  border: 2px solid color-mix(in srgb, var(--on-brown) 45%, transparent);
+  border: 2px solid color-mix(in srgb, var(--on-chrome) 45%, transparent);
   background: radial-gradient(
     circle at 35% 30%,
-    color-mix(in srgb, var(--on-brown) 30%, transparent),
-    color-mix(in srgb, var(--on-brown) 20%, transparent) 45%,
-    color-mix(in srgb, var(--brown) 20%, transparent)
+    color-mix(in srgb, var(--on-chrome) 30%, transparent),
+    color-mix(in srgb, var(--on-chrome) 20%, transparent) 45%,
+    color-mix(in srgb, var(--chrome) 20%, transparent)
   );
   cursor: grab;
   transition:
@@ -241,7 +319,7 @@ body {
 }
 .look-orb.is-active,
 .look-orb:focus-visible {
-  background-color: color-mix(in srgb, var(--on-brown) 18%, transparent);
+  background-color: color-mix(in srgb, var(--on-chrome) 18%, transparent);
   transform: scale(1.06);
 }
 .look-orb.is-active {
@@ -250,8 +328,8 @@ body {
 .look-orb-dot {
   width: 0.6rem;
   height: 0.6rem;
-  background: var(--accent);
-  border: 2px solid var(--on-brown);
+  background: var(--orb-dot);
+  border: 2px solid var(--on-chrome);
   /* pixel dot */
   border-radius: 1px;
 }

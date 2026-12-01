@@ -44,7 +44,7 @@ export default function LabCanvas({ night, reducedMotion }: { night: boolean; re
       aria-label="Pixel-art preview of the desk and balcony corner of Laavanya's room"
       role="img"
       fallback={
-        <p className="p-6 text-ink">This preview needs WebGL, which your browser has turned off.</p>
+        <p className="p-6 text-primary">This preview needs WebGL, which your browser has turned off.</p>
       }
     >
       <color attach="background" args={[night ? ROOM.voidNight : ROOM.voidDay]} />

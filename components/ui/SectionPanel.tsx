@@ -82,9 +82,13 @@ export default function SectionPanel({ children }: { children: React.ReactNode }
   return (
     <div
       ref={el}
-      className="fixed inset-x-2 bottom-2 top-[6.25rem] overflow-y-auto rounded-md border-2 border-line text-ink md:inset-x-4 md:bottom-4 md:top-16"
+      id="content"
+      tabIndex={0}
+      role="region"
+      aria-label="Page content"
+      className="fixed inset-x-2 bottom-2 top-[6.25rem] scroll-pt-24 overflow-y-auto rounded-md border border-line text-body md:inset-x-4 md:bottom-4 md:top-16"
       style={{
-        background: "color-mix(in srgb, var(--panel) 90%, transparent)",
+        background: "color-mix(in srgb, var(--bg-canvas) 90%, transparent)",
         opacity: leaving ? 0 : undefined,
         transform: leaving ? "translateY(0.75rem)" : undefined,
         transition: "opacity 0.3s ease, transform 0.3s ease",

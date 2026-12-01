@@ -15,7 +15,7 @@ export default function HandleButton({ className = "" }: { className?: string })
       onClick={open}
       aria-haspopup="dialog"
       aria-label={`Open ID card, ${idCard.handle}`}
-      className={`inline-flex h-10 items-center gap-2 rounded-sm border-2 border-current bg-panel px-3 text-ink ${className}`}
+      className={`inline-flex h-10 items-center gap-2 rounded-sm border-2 border-current bg-canvas px-3 text-primary ${className}`}
     >
       <svg viewBox="0 0 12 12" width="20" height="20" shapeRendering="crispEdges" className={phone ? "" : "md:hidden"} aria-hidden="true">
         <rect x="1" y="2" width="10" height="8" fill="none" stroke="currentColor" />

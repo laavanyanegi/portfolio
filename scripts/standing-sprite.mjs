@@ -146,7 +146,7 @@ await sharp({ create: { width: TW * COLS, height: TH * rows, channels: 4, backgr
       top: Math.floor(i / COLS) * TH + (TH - FIG),
     })),
   )
-  .webp({ lossless: true })
+  .webp({ quality: 90, alphaQuality: 90, effort: 6, smartSubsample: true })
   .toFile("public/character/standing.webp");
 
 let i = STAND.length;

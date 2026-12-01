@@ -6,7 +6,7 @@ export function PageTitle({ children }: { children: ReactNode }) {
 
 export function SectionHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="font-pixel mb-4 mt-10 border-b-2 border-line pb-2 text-xl uppercase tracking-wide">
+    <h2 className="font-pixel mb-4 mt-10 border-b border-line pb-2 text-xl uppercase tracking-wide">
       {children}
     </h2>
   );
@@ -23,7 +23,7 @@ export function CardRow({ children, label }: { children: ReactNode; label: strin
 export function Thumb({ label }: { label: string }) {
   return (
     <div
-      className="font-pixel grid aspect-video place-items-center rounded-sm bg-accent-soft text-xs uppercase text-ink"
+      className="font-pixel grid aspect-video place-items-center rounded-sm bg-subtle text-xs uppercase text-primary"
       aria-hidden="true"
     >
       {label}
@@ -32,5 +32,5 @@ export function Thumb({ label }: { label: string }) {
 }
 
 export function ComingSoon({ children }: { children: ReactNode }) {
-  return <p className="rounded-sm border-2 border-dashed border-line p-6 text-center text-muted">{children}</p>;
+  return <p className="rounded-sm border border-dashed border-strong p-6 text-center text-muted">{children}</p>;
 }
