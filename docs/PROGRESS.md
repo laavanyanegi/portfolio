@@ -31,7 +31,6 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - About: years for the two awards, two certificates, and school dates
 - Creatives: all items (still placeholders)
 - After Phase 7: check the link preview on LinkedIn/WhatsApp, try the site on a real phone
-- Optional: pixel-font numbers on case-study metric cards are a bit hard to read (`~` looks close to a minus, `5` to an `S`)
 - Optional: visitor analytics (not part of Phase 7)
 
 ## Session log
@@ -177,4 +176,5 @@ _(each phase appends: date, what was done, anything left over)_
 - **SEO/sharing:** site wording and address in `content/site.ts`; per-page titles, descriptions and canonical links; `app/opengraph-image.jpg` (room + name, 1200×630, made from the live canvas); sitemap, robots, Person structured data; pixel-house site icon (replaces the Next.js default).
 - Build and lint pass. Not yet checked: share preview on LinkedIn/WhatsApp (needs the live site).
 - 2026-12-02, checks before push: phone-size entrance and case study fine. Accessibility check re-run found two minor points (home heading outside a landmark; "Skip to content" had no target on the 404 page), both fixed and re-checked: no issues. CLAUDE.md and VISION.md updated to the new design.
+- 2026-12-02: case-study metric numbers switched to the plain body font (Laavanya's call: the pixel `~` and `5` were easy to misread).
 

@@ -80,7 +80,8 @@ async function Project({ params }: Props) {
         <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4" aria-label="Key metrics">
           {p.metrics.map((m) => (
             <li key={m.label} className="rounded-md border border-line bg-surface p-4">
-              <p className="font-pixel text-2xl text-primary">{m.value}</p>
+              {/* plain font on purpose: in the pixel one "~" reads like a minus and "5" like "S" */}
+              <p className="text-2xl font-semibold text-primary">{m.value}</p>
               <p className="text-sm text-muted">{m.label}</p>
             </li>
           ))}
