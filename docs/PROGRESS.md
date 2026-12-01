@@ -10,7 +10,7 @@
 | 4 | The room: full 3D room, both views, flip arrows, floating labels, spinning character, day/night lighting | Opus | ✅ done 2026-11-24 (`docs/phases/04-the-room.md`); four views, room keeps getting tweaks |
 | 5 | Entrance + motion: knock screen, first-person welcome, camera choreography, section zoom | Opus | ✅ done 2026-11-24 (`docs/phases/05-entrance-and-motion.md`) |
 | 6 | Mobile world: bed point of view, 360° orb, ID icon, haptics, lighter scene | Opus | ✅ done 2026-11-25 (`docs/phases/06-mobile-world.md`) |
-| 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | ✅ built 2026-12-01, awaiting Laavanya's review before push (`docs/phases/07-brand-and-polish.md`) |
+| 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | ✅ done 2026-12-02 (`docs/phases/07-brand-and-polish.md`) |
 | ∞ | Ongoing content: projects, blogs, creatives | Haiku/Sonnet | — |
 
 Specs for phases 2–7 are written at the start of each phase, after discussing it with Laavanya.
@@ -30,9 +30,9 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits, confirm blog summaries (written from titles only)
 - About: years for the two awards, two certificates, and school dates
 - Creatives: all items (still placeholders)
-- Phase 7 review, then push
+- After Phase 7: check the link preview on LinkedIn/WhatsApp, try the site on a real phone
+- Optional: pixel-font numbers on case-study metric cards are a bit hard to read (`~` looks close to a minus, `5` to an `S`)
 - Optional: visitor analytics (not part of Phase 7)
-- CLAUDE.md and VISION.md still call the palette a placeholder and VISION 5.5 says 30% tabs: update when convenient
 
 ## Session log
 _(each phase appends: date, what was done, anything left over)_
@@ -176,4 +176,5 @@ _(each phase appends: date, what was done, anything left over)_
 - **Speed:** mandala image 1077 → 470 KB, standing sprite 482 → 219 KB. No Lighthouse score or frame-rate measurement this phase.
 - **SEO/sharing:** site wording and address in `content/site.ts`; per-page titles, descriptions and canonical links; `app/opengraph-image.jpg` (room + name, 1200×630, made from the live canvas); sitemap, robots, Person structured data; pixel-house site icon (replaces the Next.js default).
 - Build and lint pass. Not yet checked: share preview on LinkedIn/WhatsApp (needs the live site).
+- 2026-12-02, checks before push: phone-size entrance and case study fine. Accessibility check re-run found two minor points (home heading outside a landmark; "Skip to content" had no target on the 404 page), both fixed and re-checked: no issues. CLAUDE.md and VISION.md updated to the new design.
 

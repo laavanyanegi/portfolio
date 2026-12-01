@@ -66,9 +66,6 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
         <ThemeToggle />
       </div>
 
-      {/* name stays for screen readers and search; visitors see the handle + ID card instead */}
-      <h1 className="sr-only-text">Laavanya Negi, Product Manager</h1>
-
       <nav
         ref={nav}
         aria-label="Sections"

@@ -9,7 +9,7 @@
 - **The look:** a 3D room rendered as **pixel art**. The style reference (`reference/style/kitchen-style-reference.webp`) is a realistic, warmly lit 3D interior shown through chunky pixels, ordered dithering/halftone dots, soft film grain, strong directional sunlight with deep shadows, and a warm amber and dusty blue grade.
 - **How to achieve it:** walls and furniture are simple low-poly blocks with flat or pixel textures, with real lighting and shadows, put through a pixelation, dithering and colour-grade filter. Fine details may be simplified compared with the reference illustrations.
 - **Character:** clean 2D pixel-art sprites (billboards) placed in the 3D scene.
-- **Placeholder palette** (until the Claude Design brand system arrives): pale cream/white base, dark brown contrast panels, subtle lavender/purple accents. The room's own palette is warm wood, cream walls, dark brown furniture, and lavender touches (mandala art, desk lamp).
+- **Brand** (Phase 7): ivory base, dark coffee headings and buttons, royal blue for links, focus and the current tab only ("Laavanya Negi DS Lite"; night colours from the full "Laavanya Negi DS"). Headings and buttons use the pixel font, body text Inter, small facts IBM Plex Mono. The room's own palette is warm wood, cream walls, dark brown furniture, and lavender touches (mandala art, desk lamp).
 
 ## 3. The room (references: `reference/room/`)
 A rectangular bedroom with a wooden plank floor. Seen top-down:
@@ -68,7 +68,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 
 ### 5.5 Inner page top bar (folder-tab style)
 - **Far left:** room icon (pixel house). Clicking it returns to home.
-- Then `work  creatives  about  contact`. The **active** tab is UPPERCASE at 100% opacity, styled as a raised folder tab with a subtle wave/underline. **Inactive** tabs are lowercase at 30% opacity.
+- Then `work  creatives  about  contact`. The **active** tab is UPPERCASE at 100% opacity, styled as a raised folder tab with a subtle wave/underline. **Inactive** tabs are lowercase and quieter, in muted but readable text (changed in Phase 7 for accessibility).
 - **`@laavanyanegi` at the top-RIGHT, outside the folder tab**, which opens the ID card.
 
 ## 6. Pages (from sketches)
@@ -110,5 +110,4 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 ## 10. Still open (decide in the relevant phase)
 - Carrd URL, social URLs, email display, CV and ID-card PDFs
 - Whether Creatives cards link out (Instagram etc.) or open a lightbox gallery
-- Loading-screen details, SEO/OG image, analytics
-- Final brand system (fonts, colours) from Claude Design
+- Loading-screen details, analytics

@@ -29,7 +29,7 @@ Windows, PowerShell 5.1: chain commands with `;`, because `&&` does not work.
 ## Rules
 - The user is not a coder. Explain choices briefly and in plain language. Ask before building, and confirm scope at the start of a phase.
 - Content lives in `content/`, never hardcoded in components. Projects have `status: published | in-progress | hidden`.
-- Colours and fonts come only from tokens in `app/globals.css`. The palette is a placeholder until the brand system (from Claude Design) arrives.
+- Colours and fonts come only from tokens in `app/globals.css`. They follow the "Laavanya Negi DS Lite" design system by day and the dark theme of "Laavanya Negi DS" at night. Royal blue is only for links, focus and the current tab. Headings and buttons use the pixel font.
 - Route = section state. Zustand holds world/UI state only. Keep 3D state out of UI components and vice versa.
 - One persistent `<Canvas>` in the root layout, loaded client-only. Page content must render and be readable without WebGL.
 - Deep links (e.g. `/work`) skip the entry sequence. The entry plays from `/` once per session.

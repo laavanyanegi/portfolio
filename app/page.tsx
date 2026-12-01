@@ -25,6 +25,8 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
       />
+      {/* name stays for screen readers and search; visitors see the handle + ID card instead */}
+      <h1 className="sr-only-text">Laavanya Negi, Product Manager</h1>
       <p className="sr-only-text">
         Laavanya Negi is a Product Manager based in Delhi and Bengaluru. Use the section links to read her work,
         creative projects, background and contact details.
