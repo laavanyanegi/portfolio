@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedProjects } from "@/content/projects";
 import Image from "next/image";
-import { PageTitle, SectionHeading } from "@/components/sections/parts";
+import { ProjectTitle, SectionHeading } from "@/components/sections/parts";
 import ProjectBlocks from "@/components/sections/ProjectBlocks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,7 +52,7 @@ async function Project({ params }: Props) {
         ← Back to work
       </Link>
       <div className="mt-4">
-        <PageTitle>{p.title}</PageTitle>
+        <ProjectTitle>{p.title}</ProjectTitle>
       </div>
 
       {p.cover && (

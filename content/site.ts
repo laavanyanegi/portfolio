@@ -5,6 +5,7 @@ export const site = {
   name: "Laavanya Negi",
   title: "Laavanya Negi — Product Manager",
   jobTitle: "Product Manager",
+  tagline: "Product Manager & Creative", // shown under her name at the top left of home
   cities: ["Delhi", "Bengaluru"],
   description:
     "Portfolio of Laavanya Negi, a Product Manager in Delhi and Bengaluru: case studies, writing and creative work, set inside a pixel-art bedroom.",

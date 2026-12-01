@@ -4,15 +4,12 @@ import type { ReactNode } from "react";
 import {
   FaBehance,
   FaEnvelope,
-  FaFigma,
   FaGithub,
   FaInstagram,
   FaLinkedinIn,
   FaMedium,
   FaXTwitter,
-  FaYoutube,
 } from "react-icons/fa6";
-import { SiSubstack } from "react-icons/si";
 import { contactLinks } from "@/content/contact";
 import { PageTitle } from "@/components/sections/parts";
 
@@ -29,10 +26,7 @@ const ICONS: Record<string, ReactNode> = {
   x: <FaXTwitter />,
   instagram: <FaInstagram />,
   medium: <FaMedium />,
-  substack: <SiSubstack />,
-  figma: <FaFigma />,
   behance: <FaBehance />,
-  youtube: <FaYoutube />,
 };
 
 export default function ContactPage() {

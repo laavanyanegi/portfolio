@@ -9,6 +9,7 @@ import ThemeToggle from "./ThemeToggle";
 import LookOrb from "./LookOrb";
 import { buzz, usePhone } from "@/lib/device";
 import { useLook } from "@/store/look";
+import { site } from "@/content/site";
 
 /** `hidden` while the entrance plays: the controls stay in the page (for search and no-JS) but fade in afterwards. */
 export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
@@ -59,11 +60,18 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
         style={{ background: "linear-gradient(to top, var(--chrome), transparent)", opacity: 0.85 }}
       />
 
-      <div className="pointer-events-auto absolute left-4 top-4">
-        <HandleButton />
+      {/* her name and title (the page's real h1 is the hidden one in the home page) */}
+      <div
+        aria-hidden="true"
+        className="absolute left-4 top-4 max-w-[calc(100vw-9rem)] rounded-sm border-2 border-on-chrome bg-chrome/90 px-3 py-2 text-on-chrome"
+      >
+        <p className="font-pixel text-base leading-tight md:text-xl">{site.name}</p>
+        <p className="mt-0.5 text-xs md:text-sm">{site.tagline}</p>
       </div>
-      <div className="pointer-events-auto absolute right-4 top-4">
+      {/* top right: the ID card button in the corner, the day/night switch to its left */}
+      <div className="pointer-events-auto absolute right-4 top-4 flex items-center gap-2">
         <ThemeToggle />
+        <HandleButton />
       </div>
 
       <nav

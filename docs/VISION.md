@@ -9,7 +9,7 @@
 - **The look:** a 3D room rendered as **pixel art**. The style reference (`reference/style/kitchen-style-reference.webp`) is a realistic, warmly lit 3D interior shown through chunky pixels, ordered dithering/halftone dots, soft film grain, strong directional sunlight with deep shadows, and a warm amber and dusty blue grade.
 - **How to achieve it:** walls and furniture are simple low-poly blocks with flat or pixel textures, with real lighting and shadows, put through a pixelation, dithering and colour-grade filter. Fine details may be simplified compared with the reference illustrations.
 - **Character:** clean 2D pixel-art sprites (billboards) placed in the 3D scene.
-- **Brand** (Phase 7): ivory base, dark coffee headings and buttons, royal blue for links, focus and the current tab only ("Laavanya Negi DS Lite"; night colours from the full "Laavanya Negi DS"). Headings and buttons use the pixel font, body text Inter, small facts IBM Plex Mono. The room's own palette is warm wood, cream walls, dark brown furniture, and lavender touches (mandala art, desk lamp).
+- **Brand** (Phase 7): ivory base, dark coffee headings and buttons, royal blue for links, focus and the current tab only ("Laavanya Negi DS Lite"; night colours from the full "Laavanya Negi DS"). Page headings and buttons use the pixel font; project titles and case-study numbers use the plain body font; body text is Inter, small facts IBM Plex Mono. The room's own palette is warm wood, cream walls, dark brown furniture, and lavender touches (mandala art, desk lamp).
 
 ## 3. The room (references: `reference/room/`)
 A rectangular bedroom with a wooden plank floor. Seen top-down:
@@ -84,7 +84,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
   - **EDUCATION**
   - **ACTIVITIES & AWARDS**
   - **CERTIFICATES & BADGES**
-- **Contact:** a list of icon + label links: Email, LinkedIn, GitHub, X, Instagram, Medium, Substack, Figma, Behance, YouTube. URLs come later.
+- **Contact:** a list of icon + label links: Email, LinkedIn, Instagram, X, GitHub, Medium, Behance (Substack, Figma and YouTube removed 2026-12-02). URLs come later.
 - **Empty states:** until real content exists, sections show tasteful "coming soon" placeholders that match the sketch layout.
 
 ## 7. ID card overlay

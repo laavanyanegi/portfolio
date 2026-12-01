@@ -78,8 +78,10 @@ export default function EntryOverlay() {
       {/* positioned above her head every frame by SpeechBubbleTracker in the room */}
       <div id="speech-bubble" className="pointer-events-none absolute left-0 top-0" aria-hidden="true">
         {stage !== "knock" && (
-          <div className="speech-bubble font-pixel mb-3" data-show={stage === "greeting" ? "true" : "false"}>
-            {intro.greeting}
+          <div className="speech-bubble mb-3" data-show={stage === "greeting" ? "true" : "false"}>
+            {intro.greeting.split(intro.greetingName).flatMap((part, i) =>
+              i === 0 ? [part] : [<span key={i} className="font-pixel">{intro.greetingName}</span>, part],
+            )}
           </div>
         )}
       </div>

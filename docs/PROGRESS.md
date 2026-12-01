@@ -177,4 +177,7 @@ _(each phase appends: date, what was done, anything left over)_
 - Build and lint pass. Not yet checked: share preview on LinkedIn/WhatsApp (needs the live site).
 - 2026-12-02, checks before push: phone-size entrance and case study fine. Accessibility check re-run found two minor points (home heading outside a landmark; "Skip to content" had no target on the 404 page), both fixed and re-checked: no issues. CLAUDE.md and VISION.md updated to the new design.
 - 2026-12-02: case-study metric numbers switched to the plain body font (Laavanya's call: the pixel `~` and `5` were easy to misread).
-
+- 2026-12-02: **rule:** every project title (case study page, via `ProjectTitle`) uses the plain body font too, since long titles are hard to read in pixel. Page headings (Work, About...), section headings and buttons stay pixel.
+- 2026-12-02 (local, not yet pushed): Substack, Figma and YouTube removed from Contact (also from the contact template and VISION). About timeline line and dots now use the accent blue (#0018A8 by day, the lighter DS blue at night). Her name and "Product Manager & Creative" (`site.tagline`) are back at the top left of home, with the @handle button under them.
+- 2026-12-02 (local, not yet pushed, round 2): Contact order is Email, LinkedIn, Instagram, X, GitHub, Medium, Behance. The two-colour thread was tried and rejected: the About thread is back to the single accent-blue line. In the entrance bubble only "Laavanya Negi" is pixel font (`intro.greetingName`); the rest is the standard font.
+- 2026-12-02 (round 3): name box at the top left; the @handle ID card button is in the top-right corner with the day/night switch to its left.

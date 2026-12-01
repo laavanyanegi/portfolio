@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 function Timeline({ items, label }: { items: TimelineEntry[]; label: string }) {
   if (items.length === 0) return <ComingSoon>Coming soon.</ComingSoon>;
   return (
-    <ol aria-label={label} className="relative ml-2 border-l-2 border-line pl-6">
+    <ol aria-label={label} className="relative ml-2 border-l-2 border-accent pl-6">
       {items.map((e) => (
         <li key={e.title + e.period} className="relative pb-6 last:pb-0">
-          <span className="absolute -left-[1.95rem] top-1.5 h-3 w-3 bg-primary" aria-hidden="true" />
+          <span className="absolute -left-[1.95rem] top-1.5 h-3 w-3 bg-accent" aria-hidden="true" />
           <h3 className="font-semibold">{e.title}</h3>
           <p className="text-sm text-muted">
             {[e.org, e.location].filter(Boolean).join(" · ")}

@@ -4,7 +4,7 @@ Goal: move the site onto Laavanya's design system, then tidy accessibility, spee
 
 ## Decisions (2026-12-01)
 - **Source:** "Laavanya Negi DS Lite" for day; the dark values of the full "Laavanya Negi DS" for night.
-- **Fonts:** headings and buttons stay pixel (Pixelify Sans). Body text stays Inter. Small facts (labels, dates) use IBM Plex Mono. Fraunces is not used.
+- **Fonts:** page headings and buttons stay pixel (Pixelify Sans); project titles and case-study metric numbers use the plain body font (added 2026-12-02). Body text stays Inter. Small facts (labels, dates) use IBM Plex Mono. Fraunces is not used.
 - **Inactive tabs:** still lowercase and quieter, but readable (replaces the 30% opacity in VISION 5.5).
 - **Share image:** a snapshot of the pixel room with name and "Product Manager".
 

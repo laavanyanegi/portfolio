@@ -3,7 +3,7 @@
 # Delete any section you don't have content for. Keep the CARD lines to one sentence each.
 
 ---
-title:            # e.g. Rolling out a new CMS across 4 editorial teams
+title:            # e.g. Rolling out a new CMS across 4 editorial teams (shown in a plain, readable font)
 slug:             # short URL name, e.g. cms-rollout  →  /work/cms-rollout
 status:           # published | in-progress | hidden
 order:            # 1 = shown first

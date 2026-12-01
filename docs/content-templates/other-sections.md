@@ -42,14 +42,11 @@
 ## CONTACT (leave blank if you don't want it shown)
 email:
 linkedin:
-github:
-x:
 instagram:
+x:
+github:
 medium:
-substack:
-figma:
 behance:
-youtube:
 
 ## ID CARD
 headshot:           # filename
