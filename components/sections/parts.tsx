@@ -92,12 +92,19 @@ export function GithubTab({ href }: { href: string }) {
       >
         GitHub
         <span className="sr-only-text">(opens in a new tab)</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M7 17 17 7" />
-          <path d="M8 7h9v9" />
-        </svg>
+        <ArrowUpRight />
       </a>
     </div>
+  );
+}
+
+/** The up-right arrow that marks a link leaving the site. */
+export function ArrowUpRight() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
   );
 }
 

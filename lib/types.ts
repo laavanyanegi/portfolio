@@ -32,6 +32,17 @@ export type ProjectSection = {
 
 export type GalleryImage = { src: string; alt: string; caption: string; width: number; height: number };
 
+/** Which drawing a download gets: one per document type. */
+export type DocKind = "case-study" | "one-pager" | "prd" | "teardown";
+
+export type DownloadItem = {
+  label: string;
+  href: string;
+  detail: string;
+  icon?: DocKind;
+  featured?: boolean;
+};
+
 export type ProjectBlock =
   | { type: "text"; text: string }
   | { type: "list"; items: string[] }
@@ -39,8 +50,10 @@ export type ProjectBlock =
   | { type: "gallery"; label: string; items: GalleryImage[] }
   | { type: "video"; src: string; caption: string }
   | { type: "links"; items: { label: string; url: string }[] }
-  /** Files a reader can download directly; `href` is a path under /public. */
-  | { type: "downloads"; items: { label: string; href: string; detail: string }[] }
+  /** Files a reader can download directly; `href` is a path under /public. `icon` picks a drawing for the document type; `featured` makes it a larger card. */
+  | { type: "downloads"; items: DownloadItem[] }
+  /** Links drawn as tabs with an up-right arrow, e.g. project artefacts. */
+  | { type: "tabs"; items: { label: string; url: string }[] }
   | { type: "quote"; text: string; source: string }
   /** Dashed "coming soon" box for content not supplied yet. */
   | { type: "placeholder"; text: string };

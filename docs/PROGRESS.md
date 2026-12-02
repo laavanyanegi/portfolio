@@ -251,3 +251,11 @@ _(each phase appends: date, what was done, anything left over)_
 - **Kept from 12-02** (neither touches the box): phone About zooms (1.35x); `Lights.tsx` prepares the room in the background.
 - **Known again:** on tab switches the camera moves behind the box (only faintly seen); a first visit freezes mid-zoom (Projects about 0.6 s, Contact 0.3 s) while the browser draws the page.
 - **Rule:** do not change how or when the box appears without showing Laavanya first and getting a yes.
+
+### 2026-12-03: Airtel case study update
+- Slug changed to `airtel-thanks-app-redesigned-case-study`; the old address redirects (`next.config.ts`).
+- Card, company, role, timeline, team and tools updated from `project.md`. Measured 49.81% and the −35% target kept.
+- Journey-map placeholder and the GitHub link in Outcome removed. "Project artefacts" is now a row of tabs (`tabs` block), GitHub among them.
+- "Project files": Case study first as a featured card, then 1-pager, PRD and teardown, each with its own icon (`downloads` block, `DocIcon`).
+- Not done: not committed or pushed.
+- 2026-12-03 (later): Airtel page text now follows `project.md` line by line (checked against the live page). Changes: tweet link, video, search-bar gallery and the outcome placeholder removed; gallery captions removed (the screens keep their alt text); headings match `project.md` (The problem, Proposed Solutions, Solution, PM Takeaways & Learnings, Project Artefacts); artefact tabs use `project.md` labels. Metric tiles keep 49.81% and −35% by decision. Unused Airtel media deleted (video, search screens).
