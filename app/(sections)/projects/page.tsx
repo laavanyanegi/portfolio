@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const blogs = await getBlogs();
+  // the first card that actually has a picture (a placeholder card can come first, since newest shows first)
+  const firstWithImage = visibleProjects.find((p) => p.thumbnail);
   return (
     <>
       <PageTitle>Projects</PageTitle>
@@ -23,7 +25,7 @@ export default async function ProjectsPage() {
         <ComingSoon>Case studies under construction.</ComingSoon>
       ) : (
         <ScrollRow label="Case studies">
-          {visibleProjects.map((p, i) => {
+          {visibleProjects.map((p) => {
             const body = (
               <>
                 {p.thumbnail ? (
@@ -33,8 +35,8 @@ export default async function ProjectsPage() {
                     width={1280}
                     height={640}
                     sizes="(min-width: 1024px) 300px, 50vw"
-                    // the first card is the biggest thing on screen: fetch it right away, not when the browser gets round to it
-                    preload={i === 0}
+                    // the first picture is the biggest thing on screen: fetch it right away, not when the browser gets round to it
+                    preload={p === firstWithImage}
                     className="aspect-video w-full rounded-sm object-cover"
                   />
                 ) : (
