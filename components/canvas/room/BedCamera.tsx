@@ -35,15 +35,19 @@ export function bedFov(aspect: number) {
 /** Opening a section from the bed: where to look, and how many metres should fit across the screen. */
 const BED_SHOTS: Record<Spot, { look: V3; width: number }> = {
   projects: { look: [3.1, 1.0, 4.55], width: 1.4 }, // the laptop, her in front of it
-  about: { look: [0.45, 1.05, 1.85], width: 1.6 }, // the bookshelf, her beside it
+  about: { look: [0.72, 0.9, 1.95], width: 1.6 }, // the bookshelf, her beside it
   contact: { look: [6.0, 1.1, 4.25], width: 1.7 }, // the entry door, her inside it
 };
 
+/** Every section closes in by at least this much, even a spot right beside the bed (About). */
+const MIN_ZOOM = 1.35;
+
 /** Vertical field of view that fits `width` metres across the narrower screen side, `dist` away. */
-function shotFov(width: number, dist: number, aspect: number, max: number) {
+function shotFov(width: number, dist: number, aspect: number, base: number) {
   const half = Math.atan(width / 2 / dist);
   const v = aspect < 1 ? 2 * Math.atan(Math.tan(half) / aspect) : 2 * half;
-  return Math.min(max, Math.max(18, THREE.MathUtils.radToDeg(v)));
+  const widest = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(base / 2)) / MIN_ZOOM);
+  return THREE.MathUtils.radToDeg(Math.min(widest, Math.max(THREE.MathUtils.degToRad(18), v)));
 }
 
 export default function BedCamera({
@@ -93,8 +97,8 @@ export default function BedCamera({
       gFov = base;
     }
     // following a drag is quick; turning to a section (and back) is slower, like the desktop close-ups
-    const k = jump ? 1 : 1 - Math.exp(-dt * (section ? 3.2 : 9));
-    const kz = jump ? 1 : 1 - Math.exp(-dt * 3.2);
+    const k = jump ? 1 : 1 - Math.exp(-dt * (section ? 4 : 9));
+    const kz = jump ? 1 : 1 - Math.exp(-dt * 4);
     yaw.current += wrap(gYaw - yaw.current) * k;
     pitch.current += (gPitch - pitch.current) * k;
     fov.current = Math.exp(Math.log(fov.current) + (Math.log(gFov) - Math.log(fov.current)) * kz);

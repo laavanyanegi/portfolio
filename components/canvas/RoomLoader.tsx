@@ -66,7 +66,7 @@ export default function RoomLoader() {
   // and is remembered, so the next page knows where the visitor came from
   useEffect(() => {
     useUI.getState().setHoverSpot(null);
-    useUI.setState({ lastPath: pathname, leaving: false });
+    useUI.setState({ lastPath: pathname, leaving: false, switching: false });
     // leaving `/` mid-entrance (browser Back/Forward): end it, so it never plays over a section page
     if (pathname !== "/" && introActive(useIntro.getState().stage)) useIntro.getState().finish();
   }, [pathname]);

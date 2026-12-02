@@ -52,6 +52,8 @@ export default function Lights({ lite = false }: { lite?: boolean }) {
     // The lamps are dark all day, but a dark light still costs every pixel, so they are hidden by day.
     // Showing/hiding lights makes the browser prepare each material again (a visible stall), so both
     // versions are prepared up front, while the room loads (again a little later, for parts that load late).
+    // "Prepared" must cover the current version too: after a direct visit to a section the camera starts
+    // close in, and what it hasn't seen yet would otherwise be built in the middle of the first camera move.
     const lamps = [desk.current, amber.current, screen.current, fill.current, floorLamp.current, mirror.current];
     const on = n > 0.001;
     const f = frame.current++;
@@ -59,10 +61,13 @@ export default function Lights({ lite = false }: { lite?: boolean }) {
       // prepared for the pixel filter's image, which is what the room is really drawn into
       const before = gl.getRenderTarget();
       gl.setRenderTarget(sceneTarget.current);
-      for (const l of lamps) if (l) l.visible = !on;
-      // the first one runs while the room is still loading; later ones (for late parts) in the background
-      if (f === 2 || !gl.compileAsync) gl.compile(scene, camera);
-      else gl.compileAsync(scene, camera).catch(() => {});
+      // (the current version only in the background passes, so it never holds up the first picture)
+      for (const state of f === 2 ? [!on] : [!on, on]) {
+        for (const l of lamps) if (l) l.visible = state;
+        // the first one runs while the room is still loading; later ones (for late parts) in the background
+        if (f === 2 || !gl.compileAsync) gl.compile(scene, camera);
+        else gl.compileAsync(scene, camera).catch(() => {});
+      }
       gl.setRenderTarget(before);
     }
     // its shadow (drawing the room six more times a frame) and its light only while a lamp is actually on
