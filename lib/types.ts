@@ -18,6 +18,8 @@ export type Project = {
   cover?: string;
   /** 1200×630 JPG used when the case-study link is shared (LinkedIn, WhatsApp); JPG because WebP previews are unreliable */
   share?: string;
+  /** Repository with the project files; shown as a tab at the very end of the case study. */
+  github?: string;
   /** Case-study sections, in reading order. A section with no body and no blocks is skipped. */
   sections: ProjectSection[];
 };
@@ -37,6 +39,8 @@ export type ProjectBlock =
   | { type: "gallery"; label: string; items: GalleryImage[] }
   | { type: "video"; src: string; caption: string }
   | { type: "links"; items: { label: string; url: string }[] }
+  /** Files a reader can download directly; `href` is a path under /public. */
+  | { type: "downloads"; items: { label: string; href: string; detail: string }[] }
   | { type: "quote"; text: string; source: string }
   /** Dashed "coming soon" box for content not supplied yet. */
   | { type: "placeholder"; text: string };

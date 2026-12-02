@@ -38,6 +38,26 @@ function Table({ head, rows, caption }: { head: string[]; rows: string[][]; capt
   );
 }
 
+/** A down arrow onto a tray: marks a file that downloads. */
+function DownloadIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-5 w-5 shrink-0 text-link"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 4v11" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 20h14" />
+    </svg>
+  );
+}
+
 export default function ProjectBlocks({ blocks }: { blocks: ProjectBlock[] }) {
   return (
     <>
@@ -107,6 +127,28 @@ export default function ProjectBlocks({ blocks }: { blocks: ProjectBlock[] }) {
                     <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-link underline">
                       {l.label} <span className="sr-only-text">(opens in a new tab)</span>
                       <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            );
+          case "downloads":
+            return (
+              <ul key={i} className="my-4 grid gap-3 sm:grid-cols-2">
+                {b.items.map((f) => (
+                  <li key={f.href}>
+                    <a
+                      href={f.href}
+                      download
+                      className="flex h-full items-center justify-between gap-3 rounded-md border border-line bg-surface p-4 transition-shadow hover:shadow-raised has-[a:focus-visible]:border-strong"
+                    >
+                      <span>
+                        <span className="block font-semibold text-primary">
+                          {f.label} <span className="sr-only-text">(downloads a file)</span>
+                        </span>
+                        <span className="block text-sm text-muted">{f.detail}</span>
+                      </span>
+                      <DownloadIcon />
                     </a>
                   </li>
                 ))}

@@ -1,6 +1,7 @@
 import type { GalleryImage, Project } from "@/lib/types";
 
 const A = "/case-studies/airtel";
+const U = "/case-studies/schnellpe-upi-payment-analysis";
 
 const shot = (file: string, width: number, height: number, alt: string, caption: string): GalleryImage => ({
   src: `${A}/${file}.webp`,
@@ -246,20 +247,150 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "next-case-study",
-    title: "Next case study",
-    status: "in-progress",
+    slug: "schnellpe-upi-payment-analysis",
+    title: "UPI Payment Reliability & Customer Behaviour Analysis",
+    status: "published",
     order: 2,
-    company: "",
-    role: "",
-    timeline: "",
-    team: "",
-    tools: "",
-    problem: "Coming soon.",
-    decision: "Coming soon.",
-    outcome: "Coming soon.",
-    metrics: [],
-    sections: [],
+    company: "SchnellPe (fictional fintech case study)",
+    role: "Product Analyst",
+    timeline: "2 weeks",
+    team: "Solo portfolio project (simulated)",
+    tools: "MySQL 8, Microsoft Excel, Power BI",
+    problem:
+      "Investigated payment failures, transaction outcomes and retry behaviour in a simulated UPI payments product.",
+    decision:
+      "Prioritised investigation into retry handling and payment-state communication to improve payment reliability.",
+    outcome:
+      "Delivered a SQL-led analysis, Excel-validated findings, an interactive two-page Power BI dashboard and a measurable product recommendation.",
+    thumbnail: `${U}/banner.webp`,
+    cover: `${U}/banner.webp`,
+    github: "https://github.com/laavanyanegi/UPI-Customer-Behaviour-and-Transaction-Analysis",
+    metrics: [
+      { label: "Overall retry recovery rate", value: "29.47%" },
+      { label: "Failed first-attempt recovery", value: "32.35%" },
+      { label: "Pending first-attempt recovery", value: "12.77%" },
+      { label: "Device success-rate gap (Android vs Web)", value: "3.26 pp" },
+    ],
+    sections: [
+      {
+        heading: "TL;DR",
+        body: "I analysed 3,500 synthetic UPI transactions for SchnellPe, a fictional fintech app, to find out where payments fail and how well failed payments recover on retry. I used MySQL for the analysis, Excel to check the numbers, and Power BI for an interactive dashboard. The retry data points to a clear next step: investigate retry eligibility and payment-status communication before adding more retries.",
+      },
+      {
+        heading: "Context",
+        body: "SchnellPe is a fictional UPI fintech application. The objective was to identify reliability gaps and turn the findings into a measurable product recommendation.\n\nData disclaimer: all transaction-level data is synthetic and was created for this portfolio case study. The company, bank and merchant names are fictional. The findings show simulated patterns, not real market performance.",
+      },
+      {
+        heading: "Problem",
+        body: "An overall transaction success rate can hide differences in payment failures and recovery behaviour. The analysis focused on where transactions failed, how retries performed, and which segments needed a closer look.",
+      },
+      {
+        heading: "My approach",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "SQL (MySQL 8): queried transaction, customer, bank, merchant and payment-attempt data using joins, CTEs, aggregations and window functions. The script answers 25 business questions.",
+              "Excel: validated key calculations and reconciled the SQL outputs, using pivot tables for transaction status and monthly trends.",
+              "Power BI: built a two-page interactive dashboard. Executive Overview covers volume, value, success share and monthly trends. Payment Reliability covers bank, device, app-version and retry performance, with date and payment-type slicers.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Key findings",
+        body: "Retry outcomes differ by the first attempt's status, and a few segments show weaker success rates. These differences are areas to investigate, not proven causes of payment failure.",
+        blocks: [
+          {
+            type: "table",
+            head: ["Retry group", "Eligible", "Recovered", "Recovery rate"],
+            rows: [
+              ["First attempt FAILED", "272", "88", "32.35%"],
+              ["First attempt PENDING", "47", "6", "12.77%"],
+              ["All eligible retries", "319", "94", "29.47%"],
+            ],
+            caption: "Retry recovery: transactions whose first attempt was FAILED or PENDING, and how many were later recovered.",
+          },
+          {
+            type: "table",
+            head: ["Segment", "Success rate", "Note"],
+            rows: [
+              ["Android", "89.37%", "Highest device success rate"],
+              ["iOS", "88.90%", ""],
+              ["Web", "86.11%", "Lowest device success rate, 3.26 pp below Android"],
+              ["App version 5.8.1", "90.50%", "Higher of the two versions compared"],
+              ["App version 5.8.2", "88.20%", "2.30 pp below 5.8.1"],
+            ],
+            caption: "Device and app-version success rates in the simulated data.",
+          },
+        ],
+      },
+      {
+        heading: "Product recommendation",
+        body: "Rather than retrying every unsuccessful payment automatically, the product should tell FAILED and PENDING outcomes apart, check the transaction status before another attempt, and give customers clear guidance. The aim is to improve successful payment completion while avoiding unnecessary retries and duplicate debits.",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Investigate retry eligibility, status-specific retry handling and payment-status communication.",
+              "Avoid indiscriminate retries, especially where a transaction may still be pending.",
+              "Evaluate any proposed change through a controlled experiment.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Metrics",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Primary metric: Retry Recovery Rate = successfully recovered eligible transactions ÷ total eligible retry transactions. Baseline: 29.47% (94 of 319).",
+              "Guardrail: duplicate payment or duplicate debit rate.",
+              "Guardrail: reversal rate.",
+              "Guardrail: time taken to reach a final transaction outcome.",
+            ],
+          },
+          {
+            type: "text",
+            text: "The synthetic analysis sets a baseline for the case study. It is not evidence of causal product impact, so any improvement needs a controlled experiment.",
+          },
+        ],
+      },
+      {
+        heading: "Limitations",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "All transaction data is synthetic and does not represent real customer or market behaviour.",
+              "The retry analysis covers the 319 eligible records in the retry-outcome dataset, not every payment segment.",
+              "Segment-level differences are observational and do not establish causation.",
+              "The recommendations need validation with real-world data and controlled testing.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "PM takeaway & next steps",
+        body: "This project strengthened my ability to separate transaction-level and attempt-level metrics, validate SQL outputs, build analytical dashboards, and turn findings into measurable product decisions.\n\nNext, I would validate these patterns with production data, investigate the underlying failure causes, and test the proposed retry changes.",
+      },
+      {
+        heading: "Project files",
+        blocks: [
+          {
+            type: "downloads",
+            items: [
+              { label: "Product brief", href: `${U}/downloads/UPI_Product_Brief.pdf`, detail: "PDF · 58 KB" },
+              { label: "SQL query script", href: `${U}/downloads/UPI-SQL_query_script.sql`, detail: "SQL · 7 KB" },
+              { label: "Excel analysis workbook", href: `${U}/downloads/UPI_Customer_Behaviour_and_Transaction_Analysis.xlsx`, detail: "XLSX · 1.2 MB" },
+              { label: "Power BI dashboard", href: `${U}/downloads/UPI_PowerBI_dashboard.pbix`, detail: "PBIX · 407 KB, opens in Power BI Desktop" },
+              { label: "Product recommendation", href: `${U}/downloads/UPI_Product_Recommendation.pdf`, detail: "PDF · 84 KB" },
+            ],
+          },
+        ],
+      },
+    ],
   },
 ];
 

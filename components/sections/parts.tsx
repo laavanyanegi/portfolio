@@ -77,6 +77,30 @@ export function UnderConstruction({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * The GitHub tab at the very end of a case study. It sits on a line like a folder tab and
+ * leaves the site, so it carries an up-right arrow and opens in a new tab.
+ */
+export function GithubTab({ href }: { href: string }) {
+  return (
+    <div className="mt-12 border-b border-line">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-pixel -mb-px inline-flex items-center gap-2 rounded-t-md border border-b-0 border-strong bg-surface px-5 py-3 text-sm uppercase tracking-wide text-primary transition-colors hover:bg-subtle hover:text-link"
+      >
+        GitHub
+        <span className="sr-only-text">(opens in a new tab)</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 17 17 7" />
+          <path d="M8 7h9v9" />
+        </svg>
+      </a>
+    </div>
+  );
+}
+
 export function ComingSoon({ children }: { children: ReactNode }) {
   return (
     <div className="rounded-sm border border-dashed border-strong p-6 text-center text-muted">

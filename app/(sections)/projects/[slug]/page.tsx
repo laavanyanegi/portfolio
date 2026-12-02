@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedProjects } from "@/content/projects";
 import Image from "next/image";
-import { ProjectTitle, SectionHeading } from "@/components/sections/parts";
+import { GithubTab, ProjectTitle, SectionHeading } from "@/components/sections/parts";
 import ProjectBlocks from "@/components/sections/ProjectBlocks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -99,6 +99,8 @@ async function Project({ params }: Props) {
             {s.blocks && <ProjectBlocks blocks={s.blocks} />}
           </section>
         ))}
+
+      {p.github && <GithubTab href={p.github} />}
     </article>
   );
 }

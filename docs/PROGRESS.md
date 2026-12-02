@@ -230,6 +230,12 @@ _(each phase appends: date, what was done, anything left over)_
 - **Possible later:** slim the biggest first-load files (mandala 471 KB, standing sprite 219 KB, 3D library 245 KB) only if first load feels slow on a real phone; a real-phone check of battery over time.
 - **Next:** ongoing content (new projects and blogs), per the roadmap.
 
+### 2026-12-02: Case study 2 (SchnellPe UPI analysis)
+- Filled the "Next case study" placeholder in `content/projects.ts` (order 2, published): `schnellpe-upi-payment-analysis`. Sources: the PA-UPI project folder (project.md, brief, recommendation, SQL, Excel, Power BI). Banner in `public/case-studies/schnellpe-upi-payment-analysis/banner.webp`.
+- Project files: `public/case-studies/schnellpe-upi-payment-analysis/downloads/` (brief, SQL, Excel, Power BI, recommendation, in that order). Shown by the new `downloads` block (`components/sections/ProjectBlocks.tsx`).
+- New optional `github` field on a project: renders a GitHub tab with an up-right arrow at the very end of the case study (`GithubTab` in `components/sections/parts.tsx`).
+- Not done: no share image (`share`), so link previews use the site picture. Not committed or pushed.
+
 ### 2026-12-02: Section zoom brought back into view
 - Laavanya: the camera did not seem to zoom to each section's spot. The camera code was unchanged since Phase 5; the move was being hidden or frozen.
 - **Causes:** (1) switching sections from the top bar moved the camera behind the page, which stayed up (against VISION 5.4); (2) on a first visit the browser froze mid-zoom while drawing the page for the first time; (3) on phones, About only turned and never zoomed; (4) after a direct visit, the first camera move froze about 1 s while the room prepared parts it had not seen.
