@@ -77,7 +77,7 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
       <nav
         ref={nav}
         aria-label="Sections"
-        className="pointer-events-auto absolute inset-x-4 bottom-6 grid grid-cols-2 gap-3 md:inset-x-auto md:bottom-auto md:right-6 md:top-1/2 md:w-52 md:-translate-y-1/2 md:grid-cols-1"
+        className="pointer-events-auto absolute inset-x-4 bottom-6 grid grid-cols-1 gap-3 md:inset-x-auto md:bottom-auto md:right-6 md:top-1/2 md:w-52 md:-translate-y-1/2"
       >
         {sections.map((s) => (
           <Link
@@ -97,7 +97,7 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
 
       {/* phones: the 360° look-around orb, over the floor and clear of her face */}
       {phone && (
-        <div className="pointer-events-auto absolute bottom-[9.5rem] left-1/2 -translate-x-1/2">
+        <div className="pointer-events-auto absolute bottom-[13.25rem] left-1/2 -translate-x-1/2">
           <LookOrb />
         </div>
       )}
