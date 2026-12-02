@@ -165,10 +165,10 @@ export const projects: Project[] = [
     title: "UPI Payment Reliability & Customer Behaviour Analysis",
     status: "published",
     order: 2,
-    company: "SchnellPe (fictional fintech case study)",
+    company: "SchnellPe (Fictional Fintech Case Study)",
     role: "Product Analyst",
     timeline: "2 weeks",
-    team: "Solo portfolio project (simulated)",
+    team: "Simulated solo portfolio project",
     tools: "MySQL 8, Microsoft Excel, Power BI",
     problem:
       "Investigated payment failures, transaction outcomes and retry behaviour in a simulated UPI payments product.",
@@ -183,20 +183,20 @@ export const projects: Project[] = [
       { label: "Overall retry recovery rate", value: "29.47%" },
       { label: "Failed first-attempt recovery", value: "32.35%" },
       { label: "Pending first-attempt recovery", value: "12.77%" },
-      { label: "Device success-rate gap (Android vs Web)", value: "3.26 pp" },
+      { label: "Device success-rate gap", value: "3.26 pp" },
     ],
     sections: [
       {
         heading: "TL;DR",
-        body: "I analysed 3,500 synthetic UPI transactions for SchnellPe, a fictional fintech app, to find out where payments fail and how well failed payments recover on retry. I used MySQL for the analysis, Excel to check the numbers, and Power BI for an interactive dashboard. The retry data points to a clear next step: investigate retry eligibility and payment-status communication before adding more retries.",
+        body: "Analysed 3,500 synthetic UPI transactions for SchnellPe, a fictional fintech application, to investigate payment reliability and customer transaction behaviour.\n\nUsed MySQL, Excel and Power BI to evaluate transaction outcomes, identify failure patterns, quantify retry recovery and recommend a measurable product improvement.",
       },
       {
         heading: "Context",
-        body: "SchnellPe is a fictional UPI fintech application. The objective was to identify reliability gaps and turn the findings into a measurable product recommendation.\n\nData disclaimer: all transaction-level data is synthetic and was created for this portfolio case study. The company, bank and merchant names are fictional. The findings show simulated patterns, not real market performance.",
+        body: "A product analytics case study investigating payment failures, transaction outcomes and retry behaviour for SchnellPe, a fictional UPI fintech app. The objective was to identify reliability gaps and translate analytical findings into a measurable product recommendation.\n\nData disclaimer: All transaction-level data is synthetic and created exclusively for this portfolio case study. The company, bank and merchant names are fictional. Findings represent simulated analytical patterns, not actual market performance.",
       },
       {
         heading: "Problem",
-        body: "An overall transaction success rate can hide differences in payment failures and recovery behaviour. The analysis focused on where transactions failed, how retries performed, and which segments needed a closer look.",
+        body: "An overall transaction success rate can conceal differences in payment failures and recovery behaviour. The analysis focused on understanding where transactions failed, how retries performed and which segments warranted further investigation.",
       },
       {
         heading: "My approach",
@@ -277,17 +277,17 @@ export const projects: Project[] = [
           {
             type: "list",
             items: [
-              "All transaction data is synthetic and does not represent real customer or market behaviour.",
-              "The retry analysis covers the 319 eligible records in the retry-outcome dataset, not every payment segment.",
+              "All transaction data is synthetic and does not represent actual customer or market behaviour.",
+              "Retry recovery analysis covers 319 eligible records in the available retry-outcome dataset, not every payment segment.",
               "Segment-level differences are observational and do not establish causation.",
-              "The recommendations need validation with real-world data and controlled testing.",
+              "Recommendations require validation through real-world data and controlled testing.",
             ],
           },
         ],
       },
       {
-        heading: "PM takeaway & next steps",
-        body: "This project strengthened my ability to separate transaction-level and attempt-level metrics, validate SQL outputs, build analytical dashboards, and turn findings into measurable product decisions.\n\nNext, I would validate these patterns with production data, investigate the underlying failure causes, and test the proposed retry changes.",
+        heading: "PM Takeaway & Next Steps",
+        body: "This project strengthened my ability to distinguish transaction-level and attempt-level metrics, validate SQL outputs, build analytical dashboards and translate findings into measurable product decisions.\n\nNext, I would validate the identified patterns using production data, investigate underlying failure causes and test the proposed retry improvements.",
       },
       {
         heading: "Project files",
@@ -295,11 +295,11 @@ export const projects: Project[] = [
           {
             type: "downloads",
             items: [
-              { label: "Product brief", href: `${U}/downloads/UPI_Product_Brief.pdf`, detail: "PDF · 58 KB" },
-              { label: "SQL query script", href: `${U}/downloads/UPI-SQL_query_script.sql`, detail: "SQL · 7 KB" },
-              { label: "Excel analysis workbook", href: `${U}/downloads/UPI_Customer_Behaviour_and_Transaction_Analysis.xlsx`, detail: "XLSX · 1.2 MB" },
-              { label: "Power BI dashboard", href: `${U}/downloads/UPI_PowerBI_dashboard.pbix`, detail: "PBIX · 407 KB, opens in Power BI Desktop" },
-              { label: "Product recommendation", href: `${U}/downloads/UPI_Product_Recommendation.pdf`, detail: "PDF · 84 KB" },
+              { label: "Product Brief", href: `${U}/downloads/UPI_Product_Brief.pdf`, detail: "PDF · 58 KB" },
+              { label: "SQL Query Script", href: `${U}/downloads/UPI-SQL_query_script.sql`, detail: "SQL · 7 KB" },
+              { label: "Excel Analysis Workbook", href: `${U}/downloads/UPI_Customer_Behaviour_and_Transaction_Analysis.xlsx`, detail: "XLSX · 1.2 MB" },
+              { label: "Power BI Dashboard", href: `${U}/downloads/UPI_PowerBI_dashboard.pbix`, detail: "PBIX · 407 KB" },
+              { label: "Product Recommendation", href: `${U}/downloads/UPI_Product_Recommendation.pdf`, detail: "PDF · 84 KB" },
             ],
           },
         ],
