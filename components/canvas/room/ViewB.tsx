@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { ROOM } from "@/lib/roomPalette";
 import { creamRugTexture, mirrorTexture } from "../textures";
 import { ENTRY_DOOR, FLOOR_LAMP, LIGHT_SWITCH, MIRROR, T, W } from "./dims";
-import { useIntro } from "@/store/intro";
+import { introElapsed, useIntro } from "@/store/intro";
 import { Box, Cyl, Glow, NightGlow } from "./parts";
 import { CutWall } from "./Shell";
 
@@ -305,8 +305,8 @@ function LightSwitch({ night, onToggle, enabled }: { night: boolean; onToggle: (
 
 /** How far the entry door is open, in radians (it swings into the room on hinges at its south edge). */
 function doorAngle(now: number) {
-  const { stage, since } = useIntro.getState();
-  const e = (now - since) / 1000;
+  const { stage } = useIntro.getState();
+  const e = introElapsed(now);
   const OPEN = 1.62;
   if (stage === "opening") {
     if (e < 0.24) return Math.sin(e * 80) * 0.006; // the knock rattles it

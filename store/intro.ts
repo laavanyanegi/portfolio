@@ -13,6 +13,10 @@ type IntroState = {
   stage: IntroStage;
   /** when the current stage began (performance.now() ms) */
   since: number;
+  /** 1 normally; ENTRY_SPEEDUP once the visitor has tapped to hurry the entrance along */
+  speed: number;
+  /** tap / click / Enter during the entrance: play the rest of it much faster */
+  speedUp: () => void;
   /** the 3D room has drawn its first frame, so the door can be knocked */
   ready: boolean;
   setReady: () => void;
@@ -23,6 +27,15 @@ type IntroState = {
   walk: () => void;
   finish: () => void;
 };
+
+/** how many times faster the entrance plays after a tap */
+export const ENTRY_SPEEDUP = 3;
+
+/** Seconds into the current entrance stage, at the current speed. */
+export function introElapsed(now: number = performance.now()) {
+  const { since, speed } = useIntro.getState();
+  return ((now - since) / 1000) * speed;
+}
 
 let glSupport: boolean | null = null;
 /** Can this browser draw 3D? (checked once) */
@@ -43,6 +56,18 @@ export function webgl() {
 export const useIntro = create<IntroState>((set, get) => ({
   stage: "pending",
   since: 0,
+  speed: 1,
+  speedUp: () => {
+    const { stage, speed, since } = get();
+    if (stage !== "opening" && stage !== "greeting" && stage !== "walking") return;
+    const now = performance.now();
+    if (speed === 1) {
+      // re-base the clock so the animation carries on from exactly where it is (no jump), only faster
+      set({ speed: ENTRY_SPEEDUP, since: now - (now - since) / ENTRY_SPEEDUP });
+    }
+    // while she is still greeting, a tap also ends the wait and sends her on in
+    if (stage === "greeting") set({ stage: "walking", since: now });
+  },
   ready: false,
   setReady: () => {
     if (!get().ready) set({ ready: true });
@@ -61,7 +86,7 @@ export const useIntro = create<IntroState>((set, get) => ({
   walk: () => {
     if (get().stage === "greeting") set({ stage: "walking", since: performance.now() });
   },
-  finish: () => set({ stage: "done", since: performance.now() }),
+  finish: () => set({ stage: "done", since: performance.now(), speed: 1 }),
 }));
 
 /** Is the entrance on screen (room UI, labels and the home camera wait until it ends)? */

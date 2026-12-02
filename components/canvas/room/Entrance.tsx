@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { PerspectiveCamera, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { ROOM } from "@/lib/roomPalette";
-import { useIntro } from "@/store/intro";
+import { introElapsed, useIntro } from "@/store/intro";
 import { BED_EYE, CENTER, ENTRY_DOOR, T, W } from "./dims";
 import {
   BED_FACE,
@@ -96,7 +96,7 @@ export function StandingLaavanya({ visible }: { visible: boolean }) {
             : "right";
     const frames = WALK_FRAMES[side];
     const tile = standing.walking
-      ? frames[Math.floor(clock.elapsedTime * STEP_FPS) % frames.length]
+      ? frames[Math.floor(clock.elapsedTime * STEP_FPS * useIntro.getState().speed) % frames.length]
       : STAND[side];
     if (m.map)
       m.map.offset.set(
@@ -319,8 +319,8 @@ export function EntryCamera({
     const intro = useIntro.getState();
     const c = cam.current;
     if (!c || !active) return;
-    const { stage, since } = intro;
-    const e = (performance.now() - since) / 1000;
+    const { stage } = intro;
+    const e = introElapsed();
     if (stage === "opening" && e > 0.85) intro.greet();
     if (stage === "greeting" && e > GREET_TIME) intro.walk();
 
@@ -419,7 +419,7 @@ export function EntryCamera({
     }
     const goal = stage === "opening" || stage === "greeting" ? NEAR_X : FAR_X;
     // a slow, smooth step forward as the door opens
-    x.current += (goal - x.current) * Math.min(1, dt * 1.8);
+    x.current += (goal - x.current) * Math.min(1, dt * 1.8 * intro.speed);
     const k = (FAR_X - x.current) / (FAR_X - NEAR_X); // 0 → 1 as she comes into frame
     c.position.set(x.current, EYE, DOOR_Z);
     c.lookAt(look.set(W - 0.4 * k, 1.12 + 0.16 * k, DOOR_Z));

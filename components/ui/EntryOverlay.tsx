@@ -34,7 +34,8 @@ function KnockHand() {
 
 /**
  * The entrance's 2D layer: "knock knock" over the door (and over the page while the room loads),
- * then (while she says hello) a full-screen button that skips straight to her leading the way in.
+ * then, from the moment the door opens until she sits down, a full-screen button: one tap, click or Enter
+ * plays the rest of the entrance about 3x faster (and ends her greeting at once), for visitors in a hurry.
  * If the room hasn't loaded after 10 seconds, a link lets the visitor come straight in.
  */
 const SLOW_MS = 10000;
@@ -43,7 +44,7 @@ export default function EntryOverlay() {
   const stage = useIntro((s) => s.stage);
   const ready = useIntro((s) => s.ready);
   const knock = useIntro((s) => s.knock);
-  const walk = useIntro((s) => s.walk);
+  const speedUp = useIntro((s) => s.speedUp);
   const finish = useIntro((s) => s.finish);
   const btn = useRef<HTMLButtonElement>(null);
   const [slow, setSlow] = useState(false);
@@ -57,14 +58,14 @@ export default function EntryOverlay() {
   }, [loadingNow]);
 
   useEffect(() => {
-    if (stage === "knock" || stage === "greeting") btn.current?.focus();
+    if (stage === "knock" || stage === "opening") btn.current?.focus();
   }, [stage, ready]);
 
   if (stage !== "knock" && stage !== "opening" && stage !== "greeting" && stage !== "walking") return null;
   const loading = stage === "knock" && !ready;
 
   return (
-    <div className={`fixed inset-0 z-40 ${stage === "walking" ? "pointer-events-none" : ""}`}>
+    <div className="fixed inset-0 z-40">
       {/* while the room loads, cover the page; afterwards the 3D door shows through */}
       <div
         className="absolute inset-0 bg-canvas transition-opacity duration-500"
@@ -117,12 +118,12 @@ export default function EntryOverlay() {
         </button>
       )}
 
-      {stage === "greeting" && (
+      {(stage === "opening" || stage === "greeting" || stage === "walking") && (
         <button
           ref={btn}
           type="button"
-          onClick={walk}
-          aria-label="Follow Laavanya into the room"
+          onClick={speedUp}
+          aria-label="Speed up the entrance"
           className="absolute inset-0 cursor-pointer focus:outline-none"
         />
       )}
