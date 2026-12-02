@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedProjects } from "@/content/projects";
 import Image from "next/image";
-import { GithubTab, ProjectTitle, SectionHeading } from "@/components/sections/parts";
+import { BoxedTab, GithubTab,ProjectTitle, SectionHeading } from "@/components/sections/parts";
 import ProjectBlocks from "@/components/sections/ProjectBlocks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -92,13 +92,25 @@ async function Project({ params }: Props) {
 
       {p.sections
         .filter((s) => s.body || s.blocks?.length)
-        .map((s) => (
-          <section key={s.heading}>
-            <SectionHeading>{s.heading}</SectionHeading>
-            {s.body && <p className="max-w-prose whitespace-pre-line leading-relaxed">{s.body}</p>}
-            {s.blocks && <ProjectBlocks blocks={s.blocks} />}
-          </section>
-        ))}
+        .map((s) => {
+          const content = (
+            <>
+              {s.body && <p className="max-w-prose whitespace-pre-line leading-relaxed">{s.body}</p>}
+              {s.blocks && <ProjectBlocks blocks={s.blocks} />}
+            </>
+          );
+          // the summary is boxed so a skimming reader finds it first
+          return s.heading === "TL;DR" ? (
+            <BoxedTab key={s.heading} heading={s.heading}>
+              {content}
+            </BoxedTab>
+          ) : (
+            <section key={s.heading}>
+              <SectionHeading>{s.heading}</SectionHeading>
+              {content}
+            </section>
+          );
+        })}
 
       {p.github && <GithubTab href={p.github} />}
     </article>

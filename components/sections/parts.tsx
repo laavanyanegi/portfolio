@@ -19,6 +19,20 @@ export function SectionHeading({ children }: { children: ReactNode }) {
   );
 }
 
+/** A section that stands out from the page: its heading is a folder tab on top of a framed box. */
+export function BoxedTab({ heading, children }: { heading: string; children: ReactNode }) {
+  return (
+    <section className="mt-10">
+      <h2 className="font-pixel w-fit rounded-t-md bg-(--text-primary) px-5 py-2 text-lg uppercase tracking-wide text-canvas">
+        {heading}
+      </h2>
+      <div className="rounded-md rounded-tl-none border-2 border-(--text-primary) bg-surface p-5 shadow-raised md:p-6">
+        {children}
+      </div>
+    </section>
+  );
+}
+
 export function CardRow({ children, label }: { children: ReactNode; label: string }) {
   return (
     <ul aria-label={label} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -259,3 +259,4 @@ _(each phase appends: date, what was done, anything left over)_
 - "Project files": Case study first as a featured card, then 1-pager, PRD and teardown, each with its own icon (`downloads` block, `DocIcon`).
 - Not done: not committed or pushed.
 - 2026-12-03 (later): Airtel page text now follows `project.md` line by line (checked against the live page). Changes: tweet link, video, search-bar gallery and the outcome placeholder removed; gallery captions removed (the screens keep their alt text); headings match `project.md` (The problem, Proposed Solutions, Solution, PM Takeaways & Learnings, Project Artefacts); artefact tabs use `project.md` labels. Metric tiles keep 49.81% and −35% by decision. Unused Airtel media deleted (video, search screens).
+- 2026-12-03 (later 2): **TL;DR is a boxed folder tab** on case-study pages, so it stands out (`BoxedTab` in `components/sections/parts.tsx`). Applies to any section headed "TL;DR".
