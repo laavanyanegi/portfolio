@@ -11,7 +11,7 @@ import { isCut } from "./Shell";
 
 export type LabelEls = { current: Partial<Record<Spot, HTMLAnchorElement | null>> };
 
-const BUILT: Spot[] = ["projects", "about", "creatives", "contact"];
+const BUILT: Spot[] = ["projects", "about", "contact"];
 
 /**
  * Floating pixel signs above each section's spot. They are ordinary links laid over the canvas

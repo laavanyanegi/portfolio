@@ -27,7 +27,6 @@ A rectangular bedroom with a wooden plank floor. Seen top-down:
 | Section | Spot |
 |---|---|
 | Projects (was Work, renamed 2026-12-02) | the desk / laptop |
-| Creatives | the photo gallery above the bed |
 | About | the bookshelf / glass cabinet |
 | Contact | the entry door |
 
@@ -49,7 +48,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 ### 5.2 Home (desktop)
 - Room fills the screen.
 - **`@laavanyanegi` at the top-LEFT corner**, which opens the ID card.
-- **WORK / CREATIVES / ABOUT / CONTACT** stacked on the right as boxed buttons: UPPERCASE, all equal, no dimming.
+- **PROJECTS / ABOUT / CONTACT** stacked on the right as boxed buttons: UPPERCASE, all equal, no dimming.
 - A brown gradient rising from the bottom helps the nav stand out without hiding the room.
 - Flip arrows at the bottom-right. Floating labels in the room.
 
@@ -68,7 +67,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 
 ### 5.5 Inner page top bar (folder-tab style)
 - **Far left:** room icon (pixel house). Clicking it returns to home.
-- Then `work  creatives  about  contact`. The **active** tab is UPPERCASE at 100% opacity, styled as a raised folder tab with a subtle wave/underline. **Inactive** tabs are lowercase and quieter, in muted but readable text (changed in Phase 7 for accessibility).
+- Then `projects  about  contact`. The **active** tab is UPPERCASE at 100% opacity, styled as a raised folder tab with a subtle wave/underline. **Inactive** tabs are lowercase and quieter, in muted but readable text (changed in Phase 7 for accessibility).
 - **`@laavanyanegi` at the top-RIGHT, outside the folder tab**, which opens the ID card.
 
 ## 6. Pages (from sketches)
@@ -77,9 +76,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
   - **ARTEFACTS:** (was "Product artefacts") shows the placeholder template until the first artefact exists.
   - **BLOGS:** cards linking to published **Medium** articles, using each article's preview image as the feature image. They open on Medium in a new tab.
 - **Project detail `/projects/[slug]`:** a full case study. Content structure is in `docs/content-templates/project.md`.
-- **Creatives:** what Laavanya posts on social media, passion projects, portrait photography, anything artistic.
-  - **SIDE PROJECTS:** a row of cards.
-  - **ART & MORE:** a row of cards.
+- **Creatives:** removed 2026-12-02. The gallery above the bed stays as room decor with no sign. Once Laavanya is employed it may come back as a WORK section (to be discussed).
 - **About:**
   - **EXPERIENCE** as a vertical timeline with dots
   - **EDUCATION**
@@ -105,10 +102,9 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 
 ## 9. Content model
 - Everything lives in `content/` as data files. A project has a `status` of `published`, `in-progress` ("case study coming soon") or `hidden`.
-- Adding a project, blog or creative means adding one file.
+- Adding a project or blog means adding one file.
 - Templates for Laavanya to fill are in `docs/content-templates/`.
 
 ## 10. Still open (decide in the relevant phase)
 - Carrd URL, social URLs, email display, CV and ID-card PDFs
-- Whether Creatives cards link out (Instagram etc.) or open a lightbox gallery
 - Loading-screen details, analytics

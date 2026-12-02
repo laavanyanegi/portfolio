@@ -5,13 +5,6 @@
 - url:
   title:            # optional, auto-filled from Medium if blank
 
-## CREATIVES (one block per item)
-- title:
-  category:         # side-project | art-and-more
-  description:      # one line
-  image:            # filename
-  link:             # Instagram/Behance/YouTube URL, optional
-
 ## ABOUT: EXPERIENCE (newest first)
 - role:
   company:

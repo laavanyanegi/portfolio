@@ -376,7 +376,7 @@ const PICTURES: { x: number; y: number; w: number; h: number; kind: PictureKind;
   { x: 1.35, y: 1.99, w: 0.14, h: 0.14, kind: "portrait", gold: true },
 ];
 
-/** The gallery of small framed pictures on the balcony wall, above the bed (the Creatives spot). */
+/** The gallery of small framed pictures on the balcony wall, above the bed. */
 function Gallery() {
   const tex = useMemo(() => PICTURES.map((p, i) => pictureTexture(p.kind, i + 3)), []);
   return (
@@ -508,9 +508,7 @@ function ViewA() {
         <Glow spot="about">
           <Bookshelf />
         </Glow>
-        <Glow spot="creatives">
-          <Gallery />
-        </Glow>
+        <Gallery />
         <Dresser />
       </CutWall>
       {/* the bed sits in the corner: it hides only when both its walls are cut away */}

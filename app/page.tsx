@@ -29,7 +29,7 @@ export default function Home() {
       <h1 className="sr-only-text">Laavanya Negi, Product Manager</h1>
       <p className="sr-only-text">
         Laavanya Negi is a Product Manager based in Delhi and Bengaluru. Use the section links to read her projects,
-        creative work, background and contact details.
+        background and contact details.
       </p>
     </>
   );

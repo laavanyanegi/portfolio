@@ -47,16 +47,6 @@ export type Blog = {
   published?: string;
 };
 
-export type CreativeGroup = "side-projects" | "art";
-
-export type Creative = {
-  title: string;
-  group: CreativeGroup;
-  description: string;
-  url?: string;
-  image?: string;
-};
-
 export type TimelineEntry = {
   title: string;
   org: string;

@@ -1,6 +1,6 @@
 # Laavanya Negi — Portfolio
 
-Hiring-manager-first PM portfolio set inside a pixel-art 3D version of Laavanya's bedroom. Visitors knock, enter, and open sections (Projects, Creatives, About, Contact) from the room.
+Hiring-manager-first PM portfolio set inside a pixel-art 3D version of Laavanya's bedroom. Visitors knock, enter, and open sections (Projects, About, Contact) from the room.
 
 ## Read at session start
 - `docs/PROGRESS.md`: what's done, decisions, what's next. Always read.
@@ -18,11 +18,11 @@ Windows, PowerShell 5.1: chain commands with `;`, because `&&` does not work.
 - `npm run lint`
 
 ## Structure
-- `app/`: routes `/`, `/projects`, `/projects/[slug]`, `/creatives`, `/about`, `/contact`
+- `app/`: routes `/`, `/projects`, `/projects/[slug]`, `/about`, `/contact`
 - `components/canvas/`: 3D only (room, camera, character, effects)
 - `components/ui/`: 2D chrome (nav, top bar, ID card, toggles)
 - `components/sections/`: page bodies for each section
-- `content/`: all site content as data files (projects, blogs, creatives, about, contact)
+- `content/`: all site content as data files (projects, blogs, about, contact)
 - `store/`: Zustand stores (intro stage, wall view, ID card open, day/night)
 - `lib/`: helpers and types
 

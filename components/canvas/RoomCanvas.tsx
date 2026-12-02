@@ -135,7 +135,7 @@ export default function RoomCanvas({
           <EntryCamera active={entering} reducedMotion={reducedMotion} phone={phone} />
           {/* stays mounted (light switched off) after the entrance: removing a light makes three.js rebuild every material at once */}
           <DoorOutside on={entering} />
-          <Lights softAmber={section === "creatives"} lite={lite} />
+          <Lights lite={lite} />
           {/* the still parts of the room are merged into a few big pieces once mounted (much faster to draw) */}
           <StaticBatch>
             <Shell />

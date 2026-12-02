@@ -16,11 +16,10 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
  * Every light always exists and only its intensity/colour fades, so switching never stutters.
  */
 /**
- * `softAmber`: the Creatives close-up is open, right next to the amber bedside lamp, so it glides down a little.
  * `lite` (phones, low-end devices): a smaller sun shadow and no desk-lamp shadow (a lamp's shadow means
  * drawing the room six more times each frame).
  */
-export default function Lights({ softAmber = false, lite = false }: { softAmber?: boolean; lite?: boolean }) {
+export default function Lights({ lite = false }: { lite?: boolean }) {
   const t = useNight();
   const target = useMemo(() => {
     const o = new THREE.Object3D();
@@ -35,7 +34,6 @@ export default function Lights({ softAmber = false, lite = false }: { softAmber?
   const fill = useRef<THREE.PointLight>(null);
   const floorLamp = useRef<THREE.PointLight>(null);
   const mirror = useRef<THREE.PointLight>(null);
-  const amberDim = useRef(1);
   const c = useMemo(
     () => ({
       sun: new THREE.Color(ROOM.sun),
@@ -49,7 +47,7 @@ export default function Lights({ softAmber = false, lite = false }: { softAmber?
   );
 
   const frame = useRef(0);
-  useFrame(({ gl, scene, camera }, dt) => {
+  useFrame(({ gl, scene, camera }) => {
     const n = t.current;
     // The lamps are dark all day, but a dark light still costs every pixel, so they are hidden by day.
     // Showing/hiding lights makes the browser prepare each material again (a visible stall), so both
@@ -69,7 +67,6 @@ export default function Lights({ softAmber = false, lite = false }: { softAmber?
     }
     // its shadow (drawing the room six more times a frame) and its light only while a lamp is actually on
     for (const l of lamps) if (l) l.visible = on;
-    amberDim.current += ((softAmber ? 0.55 : 1) - amberDim.current) * Math.min(1, dt * 2.5);
     if (sun.current) {
       sun.current.intensity = lerp(6, 0.35, n);
       sun.current.color.copy(c.sun).lerp(c.moon, n);
@@ -80,7 +77,7 @@ export default function Lights({ softAmber = false, lite = false }: { softAmber?
       hemi.current.groundColor.copy(c.gndD).lerp(c.gndN, n);
     }
     if (desk.current) desk.current.intensity = 3.2 * n;
-    if (amber.current) amber.current.intensity = 2.4 * n * amberDim.current;
+    if (amber.current) amber.current.intensity = 2.4 * n;
     if (screen.current) screen.current.intensity = 0.6 * n;
     if (fill.current) fill.current.intensity = 1.1 * n;
     if (floorLamp.current) floorLamp.current.intensity = 2.6 * n;

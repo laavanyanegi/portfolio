@@ -39,6 +39,5 @@ export type V3 = [number, number, number];
 export const SPOTS: Record<Spot, { pos: V3; wall: Wall }> = {
   projects: { pos: [3.1, 1.75, D - 0.35], wall: "south" },
   about: { pos: [0.3, 1.86, 2.0], wall: "west" },
-  creatives: { pos: [0.05, 2.5, 0.55], wall: "west" },
   contact: { pos: [W - 0.05, 2.26, 4.25], wall: "east" },
 };

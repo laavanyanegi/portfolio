@@ -11,7 +11,7 @@
 | 5 | Entrance + motion: knock screen, first-person welcome, camera choreography, section zoom | Opus | ✅ done 2026-11-24 (`docs/phases/05-entrance-and-motion.md`) |
 | 6 | Mobile world: bed point of view, 360° orb, ID icon, haptics, lighter scene | Opus | ✅ done 2026-11-25 (`docs/phases/06-mobile-world.md`) |
 | 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | ✅ done 2026-12-02 (`docs/phases/07-brand-and-polish.md`) |
-| ∞ | Ongoing content: projects, blogs, creatives | Haiku/Sonnet | — |
+| ∞ | Ongoing content: projects, blogs | Haiku/Sonnet | — |
 
 Specs for phases 2–7 are written at the start of each phase, after discussing it with Laavanya.
 
@@ -28,7 +28,6 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - Redacted CV PDF (no phone number), to come once her Data Analytics project is live
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits, confirm blog summaries (written from titles only)
 - About: years for the two awards, two certificates, and school dates
-- Creatives: all items (still placeholders)
 - After Phase 7: check the link preview on LinkedIn/WhatsApp, try the site on a real phone
 - Optional: visitor analytics (not part of Phase 7)
 
@@ -188,3 +187,4 @@ _(each phase appends: date, what was done, anything left over)_
 - 2026-12-02 (later 3, local): headings renamed: "Work experience" is now "Experience" (About) and "Case study" is now "Case studies" (Projects). Type sizes made uniform and smaller: body text 16px everywhere (About intro was 19px), page titles and project titles 24px (30px on desktop, were 30/36), section headings 18px (were 20), card titles 16px (were 18), small text 14px, figure captions 12px.
 - 2026-12-02 (later 4, local, not yet pushed): **placeholder animation.** A tiny pixel desk scene (laptop typing three lines with a blinking cursor, purple lamp glowing, mug steaming) fills every "coming soon" placeholder: the dashed boxes (`ComingSoon`) and the picture tiles on empty cards (`Thumb art`). Code: `components/sections/PlaceholderArt.tsx` (SVG) and `.pxa` rules in `app/globals.css` (colours from `--art-*` tokens, so day and night both work). Objects only, no likeness of Laavanya (her choice). Under it, a pixel caption from `site.placeholderCaption` in `content/site.ts`, currently "Fresh pixels loading…" (awaiting her approval). With reduced motion it is a still picture. Dev note: after editing `globals.css`, if the preview shows old styles, stop it, delete `.next`, start again.
 - 2026-12-02 (later 5, local): "Product artefacts" is now "Artefacts". **Placeholder template (standing rule, also in CLAUDE.md):** desk animation + "<Thing> under construction." + "Fresh pixels loading…". Applied to the Artefacts box and the "Next case study" card (its Problem/Decision/Outcome "Coming soon" filler is gone; the card shows "Case study under construction."). Components: `ComingSoon`, `UnderConstruction`, `PlaceholderCaption` in `components/sections/parts.tsx`.
+- 2026-12-02 (later 6): **Creatives section removed** (Laavanya's call; once she is employed it may return as a WORK section, to be discussed then). Gone: the `/creatives` page (now a 404, like any unknown address), its tab and home button, the floating room sign, the camera close-up and her walk to the bed, the bedside lamp dimming for that close-up, `content/creatives.ts`, its types, its search description and the Creatives block in the content template. The framed gallery above the bed stays as plain room decor (no sign, no hover glow). Site description now says "case studies and writing". Earlier notes above still mention Creatives.
