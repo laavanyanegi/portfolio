@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { visibleProjects } from "@/content/projects";
 import { getBlogs } from "@/lib/medium";
-import { ComingSoon, ScrollRow, PageTitle, SectionHeading, Thumb } from "@/components/sections/parts";
+import { ComingSoon, ScrollRow, PageTitle, SectionHeading, Thumb, UnderConstruction } from "@/components/sections/parts";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -20,7 +20,7 @@ export default async function ProjectsPage() {
 
       <SectionHeading>Case studies</SectionHeading>
       {visibleProjects.length === 0 ? (
-        <ComingSoon>Case studies are on the way.</ComingSoon>
+        <ComingSoon>Case studies under construction.</ComingSoon>
       ) : (
         <ScrollRow label="Case studies">
           {visibleProjects.map((p) => {
@@ -36,24 +36,27 @@ export default async function ProjectsPage() {
                     className="aspect-video w-full rounded-sm object-cover"
                   />
                 ) : (
-                  <Thumb label={p.status === "published" ? "Case study" : "Coming soon"} />
+                  <Thumb label={p.status === "published" ? "Case study" : "Coming soon"} art={p.status !== "published"} />
                 )}
                 <h3 className="mt-3 text-base font-semibold">{p.title}</h3>
-                {p.status === "in-progress" && <p className="text-sm text-muted">Case study coming soon</p>}
-                <dl className="mt-2 space-y-1 text-sm">
-                  <div>
-                    <dt className="inline font-semibold text-primary">Problem → </dt>
-                    <dd className="inline">{p.problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-semibold text-primary">Decision → </dt>
-                    <dd className="inline">{p.decision}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-semibold text-primary">Outcome → </dt>
-                    <dd className="inline">{p.outcome}</dd>
-                  </div>
-                </dl>
+                {p.status === "published" ? (
+                  <dl className="mt-2 space-y-1 text-sm">
+                    <div>
+                      <dt className="inline font-semibold text-primary">Problem → </dt>
+                      <dd className="inline">{p.problem}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold text-primary">Decision → </dt>
+                      <dd className="inline">{p.decision}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold text-primary">Outcome → </dt>
+                      <dd className="inline">{p.outcome}</dd>
+                    </div>
+                  </dl>
+                ) : (
+                  <UnderConstruction>Case study under construction.</UnderConstruction>
+                )}
               </>
             );
             return (
@@ -71,8 +74,8 @@ export default async function ProjectsPage() {
         </ScrollRow>
       )}
 
-      <SectionHeading>Product artefacts</SectionHeading>
-      <ComingSoon>Product artefacts are on the way.</ComingSoon>
+      <SectionHeading>Artefacts</SectionHeading>
+      <ComingSoon>Artefacts under construction.</ComingSoon>
 
       <SectionHeading>Blogs</SectionHeading>
       {blogs.length === 0 ? (

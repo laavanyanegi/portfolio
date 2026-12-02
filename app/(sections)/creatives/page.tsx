@@ -37,7 +37,7 @@ export default function CreativesPage() {
                 {items.map((c) => {
                   const inner = (
                     <>
-                      <Thumb label="Coming soon" />
+                      <Thumb label="Coming soon" art />
                       <h3 className="mt-3 text-base font-semibold">{c.title}</h3>
                       <p className="text-sm text-muted">{c.description}</p>
                     </>

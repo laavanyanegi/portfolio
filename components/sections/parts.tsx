@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { site } from "@/content/site";
+import PlaceholderArt from "./PlaceholderArt";
 
 export function PageTitle({ children }: { children: ReactNode }) {
   return <h1 className="font-pixel mb-8 text-2xl md:text-3xl">{children}</h1>;
@@ -41,17 +43,46 @@ export function ScrollRow({ children, label }: { children: ReactNode; label: str
   );
 }
 
-export function Thumb({ label }: { label: string }) {
+/** A picture tile. `art` swaps the plain label for the desk animation (for "coming soon" tiles). */
+export function Thumb({ label, art = false }: { label: string; art?: boolean }) {
   return (
     <div
-      className="font-pixel grid aspect-video place-items-center rounded-sm bg-subtle text-xs uppercase text-primary"
+      className="font-pixel grid aspect-video place-items-center content-center gap-2 rounded-sm bg-subtle text-xs uppercase text-primary"
       aria-hidden="true"
     >
+      {art && <PlaceholderArt className="w-28" />}
       {label}
     </div>
   );
 }
 
+/**
+ * THE PLACEHOLDER TEMPLATE (Laavanya's standing choice; use it whenever a placeholder is added):
+ *   1. the pixel desk animation (PlaceholderArt)
+ *   2. a line saying what is coming, written "<Thing> under construction."  e.g. "Artefacts under construction."
+ *   3. the pixel caption from site.placeholderCaption ("Fresh pixels loading…")
+ * Big dashed box: <ComingSoon>. Card on a row: <Thumb art /> + <UnderConstruction>.
+ */
+export function PlaceholderCaption() {
+  return <p className="font-pixel mt-2 text-xs uppercase tracking-wide text-primary">{site.placeholderCaption}</p>;
+}
+
+/** The text part of the template, for use inside a card (below its <Thumb art />). */
+export function UnderConstruction({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <p className="mt-2 text-sm text-muted">{children}</p>
+      <PlaceholderCaption />
+    </>
+  );
+}
+
 export function ComingSoon({ children }: { children: ReactNode }) {
-  return <p className="rounded-sm border border-dashed border-strong p-6 text-center text-muted">{children}</p>;
+  return (
+    <div className="rounded-sm border border-dashed border-strong p-6 text-center text-muted">
+      <PlaceholderArt className="mx-auto mb-3 w-40" />
+      <p>{children}</p>
+      <PlaceholderCaption />
+    </div>
+  );
 }

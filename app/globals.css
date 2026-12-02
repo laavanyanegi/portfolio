@@ -27,6 +27,10 @@
   --hardware: #94a3b8;
   --neutral-button: #475569;
   --orb-dot: #9aa6f0;
+  /* the little desk scene on "coming soon" placeholders */
+  --art-ink: #301800;
+  --art-wood: #8f6a43; /* coffee-500 */
+  --art-lamp: #6d55b5; /* her purple desk lamp */
   /* sideways scroll line: the heading colour (coffee by day, ivory at night), softened */
   --scroll-thumb: color-mix(in srgb, var(--text-primary) 40%, transparent);
   --scroll-track: color-mix(in srgb, var(--text-primary) 12%, transparent);
@@ -55,6 +59,9 @@
   --chrome: #1c1006;
   --chrome-hover: #3a2a17;
   --frame: #8a7a62;
+  --art-ink: #fffaec;
+  --art-wood: #b8946b; /* coffee-400 */
+  --art-lamp: #b9a4f0;
 
   --room-top: #2a2150;
   --room-mid: #3a2a3e;
@@ -171,6 +178,65 @@ body {
 }
 .hscroll::-webkit-scrollbar-button {
   display: none;
+}
+
+/* the desk scene: still picture first (what reduced-motion visitors see), motion added on top */
+.pxa {
+  display: block;
+  height: auto;
+}
+.pxa-glow {
+  opacity: 0.2;
+  animation: pxa-pulse 3.2s ease-in-out infinite;
+}
+.pxa-line {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: pxa-type 6s steps(6, end) infinite;
+}
+.pxa-cursor {
+  animation: pxa-blink 1s steps(1, end) infinite;
+}
+.pxa-steam {
+  opacity: 0.5;
+  animation: pxa-rise 2.4s steps(4, end) infinite;
+}
+@keyframes pxa-pulse {
+  50% {
+    opacity: 0.38;
+  }
+}
+@keyframes pxa-type {
+  0% {
+    transform: scaleX(0);
+  }
+  30%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes pxa-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes pxa-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-3px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pxa * {
+    animation: none !important;
+  }
 }
 
 /* keyboard users: jump past the top bar */
