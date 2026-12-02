@@ -73,7 +73,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 
 ## 6. Pages (from sketches)
 - **Projects** (was "Work"; real work pieces will be added once Laavanya is employed). Each category is a row of cards that scrolls sideways:
-  - **CASE STUDY:** project cards. Each shows a thumbnail and a short **Problem → Decision → Outcome** preview, and opens `/projects/[slug]`.
+  - **CASE STUDIES:** project cards. Each shows a thumbnail and a short **Problem → Decision → Outcome** preview, and opens `/projects/[slug]`.
   - **PRODUCT ARTEFACTS:** "coming soon" until the first artefact exists.
   - **BLOGS:** cards linking to published **Medium** articles, using each article's preview image as the feature image. They open on Medium in a new tab.
 - **Project detail `/projects/[slug]`:** a full case study. Content structure is in `docs/content-templates/project.md`.
@@ -81,7 +81,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
   - **SIDE PROJECTS:** a row of cards.
   - **ART & MORE:** a row of cards.
 - **About:**
-  - **WORK EXPERIENCE** as a vertical timeline with dots
+  - **EXPERIENCE** as a vertical timeline with dots
   - **EDUCATION**
   - **ACTIVITIES & AWARDS**
   - **CERTIFICATES & BADGES**

@@ -12,7 +12,7 @@
   image:            # filename
   link:             # Instagram/Behance/YouTube URL, optional
 
-## ABOUT: WORK EXPERIENCE (newest first)
+## ABOUT: EXPERIENCE (newest first)
 - role:
   company:
   location:

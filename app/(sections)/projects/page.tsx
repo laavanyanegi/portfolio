@@ -18,11 +18,11 @@ export default async function ProjectsPage() {
     <>
       <PageTitle>Projects</PageTitle>
 
-      <SectionHeading>Case study</SectionHeading>
+      <SectionHeading>Case studies</SectionHeading>
       {visibleProjects.length === 0 ? (
         <ComingSoon>Case studies are on the way.</ComingSoon>
       ) : (
-        <ScrollRow label="Case study">
+        <ScrollRow label="Case studies">
           {visibleProjects.map((p) => {
             const body = (
               <>
@@ -38,7 +38,7 @@ export default async function ProjectsPage() {
                 ) : (
                   <Thumb label={p.status === "published" ? "Case study" : "Coming soon"} />
                 )}
-                <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
+                <h3 className="mt-3 text-base font-semibold">{p.title}</h3>
                 {p.status === "in-progress" && <p className="text-sm text-muted">Case study coming soon</p>}
                 <dl className="mt-2 space-y-1 text-sm">
                   <div>
@@ -94,7 +94,7 @@ export default async function ProjectsPage() {
                 ) : (
                   <Thumb label="Medium" />
                 )}
-                <h3 className="mt-3 text-lg font-semibold">
+                <h3 className="mt-3 text-base font-semibold">
                   {b.title} <span className="sr-only-text">(opens in a new tab)</span>
                   <span aria-hidden="true"> ↗</span>
                 </h3>

@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
 
 export function PageTitle({ children }: { children: ReactNode }) {
-  return <h1 className="font-pixel mb-8 text-3xl md:text-4xl">{children}</h1>;
+  return <h1 className="font-pixel mb-8 text-2xl md:text-3xl">{children}</h1>;
 }
 
 /** A project's title: plain readable font (long titles are hard to read in the pixel font). */
 export function ProjectTitle({ children }: { children: ReactNode }) {
-  return <h1 className="mb-8 text-3xl font-semibold leading-tight md:text-4xl">{children}</h1>;
+  return <h1 className="mb-8 text-2xl font-semibold leading-tight md:text-3xl">{children}</h1>;
 }
 
 export function SectionHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="font-pixel mb-4 mt-10 border-b border-line pb-2 text-xl uppercase tracking-wide">
+    <h2 className="font-pixel mb-4 mt-10 border-b border-line pb-2 text-lg uppercase tracking-wide">
       {children}
     </h2>
   );

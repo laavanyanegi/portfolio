@@ -38,7 +38,7 @@ export default function CreativesPage() {
                   const inner = (
                     <>
                       <Thumb label="Coming soon" />
-                      <h3 className="mt-3 text-lg font-semibold">{c.title}</h3>
+                      <h3 className="mt-3 text-base font-semibold">{c.title}</h3>
                       <p className="text-sm text-muted">{c.description}</p>
                     </>
                   );

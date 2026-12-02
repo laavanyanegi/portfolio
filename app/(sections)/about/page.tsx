@@ -40,7 +40,7 @@ export default function AboutPage() {
   return (
     <>
       <PageTitle>About</PageTitle>
-      <div className="max-w-prose space-y-4 leading-relaxed md:text-[1.1875rem] md:leading-8">
+      <div className="max-w-prose space-y-4 leading-relaxed">
         <p>
           I am a product-minded professional who likes turning user friction into better experiences. Two years in
           digital media taught me how people use platforms and how data shows what to fix. I bring user research,
@@ -54,8 +54,8 @@ export default function AboutPage() {
         </p>
       </div>
       <p className="mt-4 text-sm text-muted">CV download coming soon.</p>
-      <SectionHeading>Work experience</SectionHeading>
-      <Timeline items={about.experience} label="Work experience" />
+      <SectionHeading>Experience</SectionHeading>
+      <Timeline items={about.experience} label="Experience" />
       <SectionHeading>Skills</SectionHeading>
       <dl className="grid gap-4 sm:grid-cols-2">
         {about.skills.map((s) => (
