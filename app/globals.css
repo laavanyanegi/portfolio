@@ -27,6 +27,9 @@
   --hardware: #94a3b8;
   --neutral-button: #475569;
   --orb-dot: #9aa6f0;
+  /* sideways scroll line: the heading colour (coffee by day, ivory at night), softened */
+  --scroll-thumb: color-mix(in srgb, var(--text-primary) 40%, transparent);
+  --scroll-track: color-mix(in srgb, var(--text-primary) 12%, transparent);
 
   /* the CSS room shown until the 3D room loads (part of the room art, not the design system) */
   --room-top: #f3e4c4;
@@ -142,6 +145,32 @@ body {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* sideways scroll bars (project rows, galleries, tables): a thin, quiet line instead of the system bar */
+/* (Chrome, Edge and Safari ignore the custom look below if the standard scrollbar-* settings are also set, and then show arrows;
+   so those are only used where the custom look is not supported, e.g. Firefox) */
+.hscroll {
+  position: relative; /* keeps hidden screen-reader text inside the row, so it can't widen the page */
+}
+@supports not selector(::-webkit-scrollbar) {
+  .hscroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+.hscroll::-webkit-scrollbar {
+  height: 6px;
+}
+.hscroll::-webkit-scrollbar-track {
+  background: linear-gradient(transparent 2px, var(--scroll-track) 2px 4px, transparent 4px);
+}
+.hscroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(transparent 1px, var(--scroll-thumb) 1px 5px, transparent 5px);
+  border-radius: 3px;
+}
+.hscroll::-webkit-scrollbar-button {
+  display: none;
 }
 
 /* keyboard users: jump past the top bar */

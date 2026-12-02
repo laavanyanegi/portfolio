@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type Spot = "work" | "creatives" | "about" | "contact";
+export type Spot = "projects" | "creatives" | "about" | "contact";
 export type Wall = "south" | "west" | "north" | "east";
 
 /**

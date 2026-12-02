@@ -2,7 +2,7 @@
 
 ## 1. Goal and audience
 - **Who:** Laavanya Negi, a career switcher from digital media (~21 months) to **Product Manager**. Based in DEL/BLR.
-- **Audience:** hiring managers first. Work is reachable in one click from home, and every page works as a direct link.
+- **Audience:** hiring managers first. Projects are reachable in one click from home, and every page works as a direct link.
 - **Personality:** the site *is* her room. Visitors knock, get welcomed in, and explore. The entrance gives the site its meaning, so it is not skippable from `/`. Deep links skip it.
 
 ## 2. Visual style
@@ -26,7 +26,7 @@ A rectangular bedroom with a wooden plank floor. Seen top-down:
 **Section ↔ room spot (approved):**
 | Section | Spot |
 |---|---|
-| Work | the desk / laptop |
+| Projects (was Work, renamed 2026-12-02) | the desk / laptop |
 | Creatives | the photo gallery above the bed |
 | About | the bookshelf / glass cabinet |
 | Contact | the entry door |
@@ -72,10 +72,11 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 - **`@laavanyanegi` at the top-RIGHT, outside the folder tab**, which opens the ID card.
 
 ## 6. Pages (from sketches)
-- **Work:**
-  - **PROJECTS:** a row of project cards. Each shows a thumbnail and a short **Problem → Decision → Outcome** preview, and opens `/work/[slug]`.
+- **Projects** (was "Work"; real work pieces will be added once Laavanya is employed). Each category is a row of cards that scrolls sideways:
+  - **CASE STUDY:** project cards. Each shows a thumbnail and a short **Problem → Decision → Outcome** preview, and opens `/projects/[slug]`.
+  - **PRODUCT ARTEFACTS:** "coming soon" until the first artefact exists.
   - **BLOGS:** cards linking to published **Medium** articles, using each article's preview image as the feature image. They open on Medium in a new tab.
-- **Project detail `/work/[slug]`:** a full case study. Content structure is in `docs/content-templates/project.md`.
+- **Project detail `/projects/[slug]`:** a full case study. Content structure is in `docs/content-templates/project.md`.
 - **Creatives:** what Laavanya posts on social media, passion projects, portrait photography, anything artistic.
   - **SIDE PROJECTS:** a row of cards.
   - **ART & MORE:** a row of cards.
@@ -89,9 +90,9 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 
 ## 7. ID card overlay
 - Opened from `@laavanyanegi` (desktop) or the ID icon (mobile). It drops down from the top on a **lanyard clip** and dims the background.
-- **Left:** headshot. **Right:** **LAAVANYA NEGI**, **Product Manager**, **DEL/BLR**, **Languages:** Hindi, English, German (A2), Garhwali.
-- **Connect:** a hyperlink to Laavanya's Carrd page (URL to be provided).
-- **Download icon** next to the card, which downloads a PDF of the ID card (designed later; placeholder until then).
+- **Left:** headshot. **Right:** **LAAVANYA NEGI** (pixel font, the only pixel text on the card) with **Product Manager & Creative** under it (never wider than the name), then a boxed list: **City:** DEL/BLR, **Email:** (mailto link), **Languages:** Hindi, English, German (A2), Garhwali (Native), a dividing line, and **Connect** with a link icon. Everything except the name is in the standard font. Redone 2026-12-02 from Laavanya's sketch.
+- **Connect:** a hyperlink to https://laavanyanegi.carrd.co.
+- **Download icon** next to the card, which downloads a PDF of the ID card (Laavanya's own PDFs: `public/id-card-light.pdf` in day mode, `public/id-card-dark.pdf` in night mode).
 - **Grey ✕ button outside the card.** It closes the overlay and returns to the current page. A click outside the card and the Esc key also close it.
 - **Never shown:** DOB, gender, phone number.
 

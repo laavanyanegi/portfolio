@@ -37,7 +37,7 @@ export type V3 = [number, number, number];
 
 /** Floating label anchor for each section, and the wall it is on (its sign shows whenever that wall does). */
 export const SPOTS: Record<Spot, { pos: V3; wall: Wall }> = {
-  work: { pos: [3.1, 1.75, D - 0.35], wall: "south" },
+  projects: { pos: [3.1, 1.75, D - 0.35], wall: "south" },
   about: { pos: [0.3, 1.86, 2.0], wall: "west" },
   creatives: { pos: [0.05, 2.5, 0.55], wall: "west" },
   contact: { pos: [W - 0.05, 2.26, 4.25], wall: "east" },

@@ -16,11 +16,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = publishedProjects.find((x) => x.slug === slug);
-  if (!p) return { title: "Work" };
+  if (!p) return { title: "Projects" };
   return {
     title: p.title,
     description: p.outcome || p.problem,
-    alternates: { canonical: `/work/${p.slug}` },
+    alternates: { canonical: `/projects/${p.slug}` },
   };
 }
 
@@ -48,8 +48,8 @@ async function Project({ params }: Props) {
 
   return (
     <article>
-      <Link href="/work" className="text-sm text-link underline">
-        ← Back to work
+      <Link href="/projects" className="text-sm text-link underline">
+        ← Back to projects
       </Link>
       <div className="mt-4">
         <ProjectTitle>{p.title}</ProjectTitle>

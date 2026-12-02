@@ -1,6 +1,6 @@
 import type { GalleryImage, Project } from "@/lib/types";
 
-const A = "/work/airtel";
+const A = "/case-studies/airtel";
 
 const shot = (file: string, width: number, height: number, alt: string, caption: string): GalleryImage => ({
   src: `${A}/${file}.webp`,

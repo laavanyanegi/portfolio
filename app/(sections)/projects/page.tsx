@@ -4,25 +4,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { visibleProjects } from "@/content/projects";
 import { getBlogs } from "@/lib/medium";
-import { CardRow, ComingSoon, PageTitle, SectionHeading, Thumb } from "@/components/sections/parts";
+import { ComingSoon, ScrollRow, PageTitle, SectionHeading, Thumb } from "@/components/sections/parts";
 
 export const metadata: Metadata = {
-  title: "Work",
-  description: site.pages.work,
-  alternates: { canonical: "/work" },
+  title: "Projects",
+  description: site.pages.projects,
+  alternates: { canonical: "/projects" },
 };
 
-export default async function WorkPage() {
+export default async function ProjectsPage() {
   const blogs = await getBlogs();
   return (
     <>
-      <PageTitle>Work</PageTitle>
+      <PageTitle>Projects</PageTitle>
 
-      <SectionHeading>Projects</SectionHeading>
+      <SectionHeading>Case study</SectionHeading>
       {visibleProjects.length === 0 ? (
         <ComingSoon>Case studies are on the way.</ComingSoon>
       ) : (
-        <CardRow label="Projects">
+        <ScrollRow label="Case study">
           {visibleProjects.map((p) => {
             const body = (
               <>
@@ -59,7 +59,7 @@ export default async function WorkPage() {
             return (
               <li key={p.slug} className="rounded-md border border-line bg-surface p-3 transition-shadow hover:shadow-raised has-[a:hover]:border-strong">
                 {p.status === "published" ? (
-                  <Link href={`/work/${p.slug}`} className="block">
+                  <Link href={`/projects/${p.slug}`} className="block">
                     {body}
                   </Link>
                 ) : (
@@ -68,14 +68,17 @@ export default async function WorkPage() {
               </li>
             );
           })}
-        </CardRow>
+        </ScrollRow>
       )}
+
+      <SectionHeading>Product artefacts</SectionHeading>
+      <ComingSoon>Product artefacts are on the way.</ComingSoon>
 
       <SectionHeading>Blogs</SectionHeading>
       {blogs.length === 0 ? (
         <ComingSoon>Articles coming soon.</ComingSoon>
       ) : (
-        <CardRow label="Blogs">
+        <ScrollRow label="Blogs">
           {blogs.map((b) => (
             <li key={b.url + b.title} className="rounded-md border border-line bg-surface p-3 transition-shadow hover:shadow-raised has-[a:hover]:border-strong">
               <a href={b.url} target="_blank" rel="noopener noreferrer" className="block">
@@ -99,7 +102,7 @@ export default async function WorkPage() {
               </a>
             </li>
           ))}
-        </CardRow>
+        </ScrollRow>
       )}
     </>
   );

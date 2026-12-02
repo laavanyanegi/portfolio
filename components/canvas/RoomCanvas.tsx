@@ -144,7 +144,7 @@ export default function RoomCanvas({
           </StaticBatch>
           <FairyLights />
           <Suspense fallback={null}>
-            <Character spinning={home && !reducedMotion} faceDesk={section === "work"} />
+            <Character spinning={home && !reducedMotion} faceDesk={section === "projects"} />
             <StandingLaavanya visible={loaded} />
           </Suspense>
           {home && <LabelTracker elsRef={labelEls} />}

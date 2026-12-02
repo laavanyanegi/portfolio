@@ -647,7 +647,7 @@ function Body() {
 
 /**
  * While `spinning`, she lazily swivels round (a push with her feet, then coasting), easing into it
- * after she sits down. Otherwise she turns to face the visitor (or her laptop, with Work open) and
+ * after she sits down. Otherwise she turns to face the visitor (or her laptop, with Projects open) and
  * stays still. While she is on her feet only the chair shows; as she sits down (`standing.seat` going
  * 0 → 1) she fades in, and the chair turns to meet her (`standing.chairFace`).
  */

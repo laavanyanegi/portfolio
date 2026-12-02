@@ -86,8 +86,11 @@ export type IdCard = {
   name: string;
   title: string;
   location: string;
+  email: string;
   languages: string[];
   headshot?: string;
   connectUrl: string;
-  pdf: string;
+  /** downloadable ID card, one for each mode */
+  pdfLight: string;
+  pdfDark: string;
 };

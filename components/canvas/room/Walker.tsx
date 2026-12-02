@@ -11,7 +11,7 @@ import { JUNCTION, ROUTES, type P2 } from "./sections";
  * Moves Laavanya when a section opens or closes (after the entrance). To leave her chair she turns it
  * to face the room, gets up and steps forward; she walks a route to the section's spot and turns to
  * face the visitor. Going home she walks back to the spot in front of the chair, turns her back to it
- * and sits down, facing the camera, before her spin eases in. Work keeps her seated (she swivels to
+ * and sits down, facing the camera, before her spin eases in. Projects keeps her seated (she swivels to
  * the laptop, see Character). Deep links and reduced motion put her straight in place.
  */
 
@@ -20,7 +20,7 @@ const TURN = 10; // how quickly she turns towards where she's going
 const RISE = 0.45; // seconds to get up or sit down
 const UP_FACE = Math.PI; // she gets up facing north, towards the room
 
-type Goal = Exclude<Spot, "work"> | "chair";
+type Goal = Exclude<Spot, "projects"> | "chair";
 type Phase = "seated" | "rising" | "walking" | "sitting" | "standing";
 
 /** The way she sits down, facing the camera's corner (phones: the visitor on the bed) but never towards the desk. */
@@ -64,7 +64,7 @@ export default function Walker({
   useFrame(({ camera }, rawDt) => {
     if (entering) return; // the entrance moves her itself
     const dt = Math.min(rawDt, 0.1); // a stalled frame shouldn't make her jump
-    const want: Goal = section && section !== "work" ? section : "chair";
+    const want: Goal = section && section !== "projects" ? section : "chair";
 
     if (goal.current !== want) {
       const first = goal.current === null;

@@ -11,7 +11,7 @@ export const site = {
     "Portfolio of Laavanya Negi, a Product Manager in Delhi and Bengaluru: case studies, writing and creative work, set inside a pixel-art bedroom.",
   twitter: "@laavanyanegi",
   pages: {
-    work: "Product case studies and articles by Laavanya Negi, including a redesign of an Airtel Payments Bank recharge journey.",
+    projects: "Case studies, product artefacts and articles by Laavanya Negi, including a redesign of an Airtel Payments Bank recharge journey.",
     creatives: "Side projects, art and creative work by Laavanya Negi.",
     about: "Laavanya Negi's work experience, skills, education, awards and certificates.",
     contact: "Get in touch with Laavanya Negi by email, LinkedIn, GitHub and other profiles.",

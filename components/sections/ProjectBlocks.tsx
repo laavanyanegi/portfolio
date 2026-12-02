@@ -4,7 +4,7 @@ import { ComingSoon } from "@/components/sections/parts";
 
 function Table({ head, rows, caption }: { head: string[]; rows: string[][]; caption?: string }) {
   return (
-    <div className="my-6 overflow-x-auto rounded-md border border-line" tabIndex={0} role="region" aria-label={caption ?? "Table"}>
+    <div className="hscroll my-6 overflow-x-auto rounded-md border border-line" tabIndex={0} role="region" aria-label={caption ?? "Table"}>
       <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
         {caption && <caption className="p-2 text-left text-xs text-muted">{caption}</caption>}
         <thead className="bg-subtle text-primary">
@@ -64,7 +64,7 @@ export default function ProjectBlocks({ blocks }: { blocks: ProjectBlock[] }) {
               <figure key={i} className="my-6">
                 <figcaption className="mb-2 text-sm font-semibold">{b.label}</figcaption>
                 <ul
-                  className="flex gap-4 overflow-x-auto rounded-md border border-line bg-subtle p-3"
+                  className="hscroll flex gap-4 overflow-x-auto rounded-md border border-line bg-subtle p-3"
                   tabIndex={0}
                   aria-label={b.label}
                 >

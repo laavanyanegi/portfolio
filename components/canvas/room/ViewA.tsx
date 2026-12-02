@@ -230,7 +230,7 @@ function WallClock() {
   );
 }
 
-/** Purple desk lamp (outside the Work glow so its own night glow is kept). */
+/** Purple desk lamp (outside the Projects glow so its own night glow is kept). */
 function DeskLamp() {
   const x = DESK_X - 0.53;
   const z = D - 0.2;
@@ -495,7 +495,7 @@ function ViewA() {
         <Box p={[DESK_X + 1.15, 1.05, D - 0.005]} s={[0.1, 0.14, 0.01]} c={ROOM.frame} cast={false} />
       </CutWall>
       {/* the desk set stays in every view */}
-      <Glow spot="work">
+      <Glow spot="projects">
         <Desk />
       </Glow>
       <DeskLamp />

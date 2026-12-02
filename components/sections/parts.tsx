@@ -25,6 +25,22 @@ export function CardRow({ children, label }: { children: ReactNode; label: strin
   );
 }
 
+/**
+ * A category's cards in one row that scrolls sideways (swipe, trackpad, scroll bar, or arrow keys once focused).
+ * Cards keep a fixed width and snap into place; the next card peeks in to show there is more.
+ */
+export function ScrollRow({ children, label }: { children: ReactNode; label: string }) {
+  return (
+    <ul
+      aria-label={label}
+      tabIndex={0}
+      className="hscroll flex snap-x snap-proximity gap-4 overflow-x-auto pb-3 [&>li]:w-[17rem] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-80"
+    >
+      {children}
+    </ul>
+  );
+}
+
 export function Thumb({ label }: { label: string }) {
   return (
     <div

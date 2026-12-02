@@ -34,7 +34,7 @@ export function bedFov(aspect: number) {
 
 /** Opening a section from the bed: where to look, and how many metres should fit across the screen. */
 const BED_SHOTS: Record<Spot, { look: V3; width: number }> = {
-  work: { look: [3.1, 1.0, 4.55], width: 1.4 }, // the laptop, her in front of it
+  projects: { look: [3.1, 1.0, 4.55], width: 1.4 }, // the laptop, her in front of it
   about: { look: [0.45, 1.05, 1.85], width: 1.6 }, // the bookshelf, her beside it
   creatives: { look: [0.15, 1.95, 0.62], width: 1.9 }, // the gallery over the bed, behind the visitor
   contact: { look: [6.0, 1.1, 4.25], width: 1.7 }, // the entry door, her inside it

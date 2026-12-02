@@ -4,7 +4,7 @@
 
 ---
 title:            # e.g. Rolling out a new CMS across 4 editorial teams (shown in a plain, readable font)
-slug:             # short URL name, e.g. cms-rollout  →  /work/cms-rollout
+slug:             # short URL name, e.g. cms-rollout  →  /projects/cms-rollout
 status:           # published | in-progress | hidden
 order:            # 1 = shown first
 company:          # where this happened
@@ -13,7 +13,7 @@ timeline:         # e.g. Mar–Aug 2025 (6 months)
 team:             # who you worked with, e.g. 2 PMs, 4 devs, 1 designer
 tools:            # e.g. Jira, Figma, Google Analytics
 
-# ── CARD (shown on the Work page) ──
+# ── CARD (shown on the Projects page) ──
 problem:          # one sentence
 decision:         # one sentence
 outcome:          # one sentence, with a number if possible

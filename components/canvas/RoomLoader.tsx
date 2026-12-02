@@ -39,8 +39,8 @@ class RoomBoundary extends Component<
 
 const RM = "(prefers-reduced-motion: reduce)";
 
-const SECTIONS: Spot[] = ["work", "creatives", "about", "contact"];
-/** "/work/some-case-study" → "work"; home and other pages → null */
+const SECTIONS: Spot[] = ["projects", "creatives", "about", "contact"];
+/** "/projects/some-case-study" → "projects"; home and other pages → null */
 function sectionOf(pathname: string): Spot | null {
   const first = pathname.split("/")[1] as Spot;
   return SECTIONS.includes(first) ? first : null;
