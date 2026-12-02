@@ -197,3 +197,8 @@ _(each phase appends: date, what was done, anything left over)_
 - **Accessibility (axe, WCAG A/AA 2.0–2.2 + best practices):** no issues on About, Projects, the case study, Contact, the 404 page, home after the entrance, and the open ID card, in day and night, at desktop and phone size (28 checks).
 - Scripts for these checks are in the session scratchpad, not in the repo.
 - **Next:** make the first Projects card image load right away, then slow or pause the room behind an open section; re-measure.
+
+### 2026-12-02: Optimisation session, part 2: two speed fixes
+- **First Projects card image** now loads right away (`preload` on the first case-study thumbnail in `app/(sections)/projects/page.tsx`; it was lazy). Lighthouse mobile on `/projects`: largest paint 10.8 s → 3.6 s, performance 36 → 53 (same slowed-CPU, no-GPU test as before; desktop unchanged within noise).
+- **Room draws at ~30 fps behind an open page** (`slowRef` in `components/canvas/PixelPass.tsx`, set from `RoomCanvas.tsx`): once a section has been open for 4 s it only redraws every other frame, halving GPU work and phone battery. Full speed returns at once for anything that moves: opening or leaving a section, the day/night fade, resizing to phone, the entrance. Home is untouched (60 fps: she spins, you can look around). Checked: final-pass count 60/s → 30/s behind a section, 60/s during the night fade, back to 30/s after; picture intact in day and night. Not checked on a real phone.
+- Build and lint pass.

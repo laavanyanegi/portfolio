@@ -70,6 +70,18 @@ export default function RoomCanvas({
 
   const dragging = useRef(false);
 
+  // behind an open page nothing much moves, so once the camera has settled (and after a day/night fade) the room is
+  // drawn at ~30 fps instead of 60: half the work for the phone's battery. A ref, so it never re-renders the room.
+  const slow = useRef(false);
+  useEffect(() => {
+    slow.current = false;
+    if (!section || entering) return;
+    const id = window.setTimeout(() => {
+      slow.current = true;
+    }, 4000);
+    return () => window.clearTimeout(id);
+  }, [section, night, phone, entering]);
+
   // phones: the visitor stays inside the room, so no wall is cut away and the ceiling shows
   useEffect(() => {
     cameraMotion.inside = phone;
@@ -149,7 +161,7 @@ export default function RoomCanvas({
           </Suspense>
           {home && <LabelTracker elsRef={labelEls} />}
           {entering && <SpeechBubbleTracker />}
-          <PixelPass mode={night ? "night" : "day"} animate={!reducedMotion} blend={t} />
+          <PixelPass mode={night ? "night" : "day"} animate={!reducedMotion} blend={t} slowRef={slow} />
         </NightCtx.Provider>
       </Canvas>
       {home && <RoomLabels elsRef={labelEls} navigate={navigate} />}

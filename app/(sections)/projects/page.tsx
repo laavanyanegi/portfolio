@@ -23,7 +23,7 @@ export default async function ProjectsPage() {
         <ComingSoon>Case studies under construction.</ComingSoon>
       ) : (
         <ScrollRow label="Case studies">
-          {visibleProjects.map((p) => {
+          {visibleProjects.map((p, i) => {
             const body = (
               <>
                 {p.thumbnail ? (
@@ -33,6 +33,8 @@ export default async function ProjectsPage() {
                     width={1280}
                     height={640}
                     sizes="(min-width: 1024px) 300px, 50vw"
+                    // the first card is the biggest thing on screen: fetch it right away, not when the browser gets round to it
+                    preload={i === 0}
                     className="aspect-video w-full rounded-sm object-cover"
                   />
                 ) : (

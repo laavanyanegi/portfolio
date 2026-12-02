@@ -71,11 +71,14 @@ export default function PixelPass({
   mode,
   animate,
   blend,
+  slowRef,
 }: {
   mode: Mode;
   animate: boolean;
   /** When given, the look fades between the day and night values by blend.current (0…1). */
   blend?: { current: number };
+  /** When slowRef.current is true the room is only redrawn about 30 times a second (saves battery behind an open page). */
+  slowRef?: { current: boolean };
 }) {
   const { size } = useThree();
   const pixelSize = useLab((s) => s.settings[mode].pixelSize);
@@ -132,6 +135,7 @@ export default function PixelPass({
     [target, post],
   );
 
+  const lastDraw = useRef(0);
   const postRef = useRef<typeof post | null>(null);
   useEffect(() => {
     postRef.current = post;
@@ -139,6 +143,12 @@ export default function PixelPass({
 
   // priority 1 = we take over rendering from R3F
   useFrame((state) => {
+    if (slowRef?.current) {
+      // draw every other frame on a 60 Hz screen (the canvas keeps the last picture in between)
+      const now = state.clock.elapsedTime;
+      if (now - lastDraw.current < 1 / 30 - 0.004) return;
+      lastDraw.current = now;
+    }
     const all = useLab.getState().settings;
     const s = blend ? mix(all.day, all.night, blend.current) : all[mode];
     const p = postRef.current;
