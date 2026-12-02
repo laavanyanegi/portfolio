@@ -6,7 +6,7 @@
 title:            # e.g. Rolling out a new CMS across 4 editorial teams (shown in a plain, readable font)
 slug:             # short URL name, e.g. cms-rollout  →  /projects/cms-rollout
 status:           # published | in-progress | hidden
-order:            # 1 = shown first
+order:            # newest first: give each new project the next number up (highest number is shown first)
 company:          # where this happened
 role:             # your role, e.g. Digital Media Associate (product-facing)
 timeline:         # e.g. Mar–Aug 2025 (6 months)

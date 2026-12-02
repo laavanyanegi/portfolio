@@ -101,7 +101,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 - Designed and iterated live in the preview together with Laavanya.
 
 ## 9. Content model
-- Everything lives in `content/` as data files. A project has a `status` of `published`, `in-progress` ("case study coming soon") or `hidden`.
+- Everything lives in `content/` as data files. A project has a `status` of `published`, `in-progress` ("case study coming soon") or `hidden`. Whenever a new project is started, an `in-progress` placeholder card is added for it (placeholder template); case studies are shown newest first (highest `order` number first).
 - Adding a project or blog means adding one file.
 - Templates for Laavanya to fill are in `docs/content-templates/`.
 

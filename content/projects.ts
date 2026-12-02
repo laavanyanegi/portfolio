@@ -264,6 +264,7 @@ export const projects: Project[] = [
 
 export const visibleProjects = projects
   .filter((p) => p.status !== "hidden")
-  .sort((a, b) => a.order - b.order);
+  // newest first: the higher the `order` number, the later the project was added, so it is shown first
+  .sort((a, b) => b.order - a.order);
 
 export const publishedProjects = visibleProjects.filter((p) => p.status === "published");
