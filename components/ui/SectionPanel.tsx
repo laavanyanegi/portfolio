@@ -1,35 +1,29 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
 import { useUI } from "@/store/ui";
 
 /**
- * The ~90% panel a section's page sits on. Whenever the camera has somewhere to go (from the room, or
- * from another section), the panel steps aside and fades in once the camera has closed in on the spot;
- * on a direct visit it is there from the first paint. Going home from the top bar's room icon, or on to
- * another section, it fades out first (see TopBar); with the browser's Back button to the room a
- * snapshot of it fades out.
+ * The ~90% panel a section's page sits on. Opened from the room (coming from home), it fades in
+ * after the camera has closed in on the spot; on a direct visit it is there from the first paint.
+ * Moving between sections keeps it in place (the layout stays mounted). Going home from the top bar's
+ * room icon, it fades out first (see TopBar); with the browser's Back button a snapshot of it fades out.
  *
  * Next keeps a left page alive in the background and shows it again on return, so the fade-in is
  * restarted every time the panel is shown, not only when it is first built.
  */
 export default function SectionPanel({ children }: { children: React.ReactNode }) {
   const leaving = useUI((s) => s.leaving);
-  const switching = useUI((s) => s.switching);
-  const section = usePathname().split("/")[1];
   const el = useRef<HTMLDivElement>(null);
 
-  // runs when the panel is shown and when the section changes, before it is painted
+  // runs each time the panel is shown, before it is painted
   useLayoutEffect(() => {
     const d = el.current;
-    const from = useUI.getState().lastPath; // still the page being left
-    // nothing to wait for: a direct visit, or moving within the same section (list ↔ case study)
-    if (!d || from === null || from.split("/")[1] === section) return;
+    if (!d || useUI.getState().lastPath !== "/") return;
     d.classList.remove("panel-arrive");
     void d.offsetWidth; // restart the animation
     d.classList.add("panel-arrive");
-  }, [section]);
+  }, []);
 
   // browser Back/Forward to the room swaps the page at once: fade out a snapshot of it and the top bar
   useEffect(() => {
@@ -95,7 +89,7 @@ export default function SectionPanel({ children }: { children: React.ReactNode }
       className="fixed inset-x-2 bottom-2 top-[6.25rem] scroll-pt-24 overflow-y-auto rounded-md border border-line text-body md:inset-x-4 md:bottom-4 md:top-16"
       style={{
         background: "color-mix(in srgb, var(--bg-canvas) 90%, transparent)",
-        opacity: leaving || switching ? 0 : undefined,
+        opacity: leaving ? 0 : undefined,
         transform: leaving ? "translateY(0.75rem)" : undefined,
         transition: "opacity 0.3s ease, transform 0.3s ease",
       }}

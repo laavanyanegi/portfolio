@@ -97,8 +97,8 @@ export default function BedCamera({
       gFov = base;
     }
     // following a drag is quick; turning to a section (and back) is slower, like the desktop close-ups
-    const k = jump ? 1 : 1 - Math.exp(-dt * (section ? 4 : 9));
-    const kz = jump ? 1 : 1 - Math.exp(-dt * 4);
+    const k = jump ? 1 : 1 - Math.exp(-dt * (section ? 3.2 : 9));
+    const kz = jump ? 1 : 1 - Math.exp(-dt * 3.2);
     yaw.current += wrap(gYaw - yaw.current) * k;
     pitch.current += (gPitch - pitch.current) * k;
     fov.current = Math.exp(Math.log(fov.current) + (Math.log(gFov) - Math.log(fov.current)) * kz);

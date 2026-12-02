@@ -77,8 +77,7 @@ export default function CameraRig({
     if (snap.current > 0) snap.current--;
     const base = VIEW_A + turns * (Math.PI / 2);
     const k = jump ? 1 : 1 - Math.exp(-dt * 5);
-    // closing in / pulling back: a little slower than a turn, but there well before the page covers the spot
-    const kz = jump ? 1 : 1 - Math.exp(-dt * 4);
+    const kz = jump ? 1 : 1 - Math.exp(-dt * 3.2); // closing in / pulling back: a little slower than a turn
     turnAz.current += (base - turnAz.current) * k;
     dragAz.current += (dragRef.current.az - dragAz.current) * k;
     cameraMotion.turning = Math.abs(base - turnAz.current);

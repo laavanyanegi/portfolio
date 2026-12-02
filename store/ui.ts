@@ -25,8 +25,6 @@ type UIState = {
   lastPath: string | null;
   /** the section panel is fading out on its way back to the room */
   leaving: boolean;
-  /** the section panel is fading out so the camera can be seen moving to another section */
-  switching: boolean;
   idCardOpen: boolean;
   openIdCard: () => void;
   closeIdCard: () => void;
@@ -43,7 +41,6 @@ type UIState = {
 export const useUI = create<UIState>((set) => ({
   lastPath: null,
   leaving: false,
-  switching: false,
   idCardOpen: false,
   openIdCard: () => set({ idCardOpen: true }),
   closeIdCard: () => set({ idCardOpen: false }),

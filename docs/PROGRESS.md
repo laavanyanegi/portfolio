@@ -241,6 +241,13 @@ _(each phase appends: date, what was done, anything left over)_
 - **Causes:** (1) switching sections from the top bar moved the camera behind the page, which stayed up (against VISION 5.4); (2) on a first visit the browser froze mid-zoom while drawing the page for the first time; (3) on phones, About only turned and never zoomed; (4) after a direct visit, the first camera move froze about 1 s while the room prepared parts it had not seen.
 - **Fixes:** a tab click fades the page out (0.2 s), the camera moves, the page returns (`TopBar`, `SectionPanel`, `switching` in `store/ui.ts`); the page stays `visibility: hidden` until 0.95 s so it is not drawn mid-move (`.panel-arrive`); the camera closes in a little quicker (3.2 → 4); phone close-ups zoom at least 1.35x (`MIN_ZOOM`, About re-aimed); `Lights.tsx` also prepares the current lighting version in its background passes.
 - **Measured** (production build, headless Chrome on this PC's graphics, cold): freeze while the camera moves on a first Projects opening 534 → 72 ms desktop, 657 → 135 ms phone; Contact 303 → 22 ms; direct visit then tab click about 1 s → 0.1 s worst frame. Load-time blocking unchanged (within 3%). Entrance timings and 30 fps behind sections unchanged. 16 tab-switch cases passed (keyboard, Back, quick double clicks, reduced motion, ctrl-click).
-- **Rule to keep:** anything that shows a section page must not draw it while the camera is moving.
+- ~~Rule: the section page must not be drawn while the camera is moving.~~ Withdrawn on 12-03, see the next entry.
 - **Left as is:** a first visit still pauses about 0.5 s after the camera arrives, before the page fades in; About and Contact: she is still walking when the page arrives; direct links still start already zoomed.
 - **Possible later:** on a cold first load, building the room's graphics keeps the browser busy for several seconds in this test (true before this change too).
+
+### 2026-12-03: Section page box put back as it was
+- Laavanya: after the 12-02 zoom change the box arrived too late and vanished on every section switch, which broke the flow. It was changed without their OK; restored.
+- **As before again:** from home the box fades in at 0.85 s; on section switches (tabs, Back/Forward) it stays in place; camera pace back to 3.2. Files restored: `globals.css`, `SectionPanel.tsx`, `TopBar.tsx`, `RoomLoader.tsx`, `store/ui.ts`, `CameraRig.tsx`, camera pace in `BedCamera.tsx`.
+- **Kept from 12-02** (neither touches the box): phone About zooms (1.35x); `Lights.tsx` prepares the room in the background.
+- **Known again:** on tab switches the camera moves behind the box (only faintly seen); a first visit freezes mid-zoom (Projects about 0.6 s, Contact 0.3 s) while the browser draws the page.
+- **Rule:** do not change how or when the box appears without showing Laavanya first and getting a yes.
