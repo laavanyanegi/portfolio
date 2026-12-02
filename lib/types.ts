@@ -16,6 +16,8 @@ export type Project = {
   metrics: { label: string; value: string }[];
   thumbnail?: string;
   cover?: string;
+  /** 1200×630 JPG used when the case-study link is shared (LinkedIn, WhatsApp); JPG because WebP previews are unreliable */
+  share?: string;
   /** Case-study sections, in reading order. A section with no body and no blocks is skipped. */
   sections: ProjectSection[];
 };

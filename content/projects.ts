@@ -28,6 +28,7 @@ export const projects: Project[] = [
     outcome: "In guerrilla usability testing with 8 users, mean recharge time-on-task fell by 49.81%.",
     thumbnail: `${A}/banner.webp`,
     cover: `${A}/banner.webp`,
+    share: `${A}/share.jpg`,
     metrics: [
       { label: "Reduction in mean recharge time-on-task (8 users)", value: "49.81%" },
       { label: "Baseline median time, unassisted (8 users)", value: "~267 s" },

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-/** Look-test (/lab) post-processing settings. One set per mode. */
+/** Pixel-filter look settings (locked values from the Phase 2 look test). One set per mode. */
 export type LookSettings = {
   pixelSize: number; // screen px per room pixel
   levels: number; // colour steps per channel

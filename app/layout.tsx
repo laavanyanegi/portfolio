@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Pixelify_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import RoomLoader from "@/components/canvas/RoomLoader";
 import RoomSlot from "@/components/canvas/RoomSlot";
@@ -40,6 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <IdCardOverlay />
         </ThemeProvider>
+        {/* Vercel Web Analytics (page views only, no cookies). Speed Insights is left off to stay within the free plan. */}
+        <Analytics />
       </body>
     </html>
   );

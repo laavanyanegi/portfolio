@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.title,
     description: p.outcome || p.problem,
     alternates: { canonical: `/projects/${p.slug}` },
+    // a project without its own share picture falls back to the site-wide room picture
+    ...(p.share ? { openGraph: { images: [{ url: p.share, width: 1200, height: 630, alt: p.title }] }, twitter: { images: [p.share] } } : {}),
   };
 }
 

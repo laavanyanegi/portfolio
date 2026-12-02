@@ -5,13 +5,16 @@
 |---|---|---|---|
 | 0 | Planning: CLAUDE.md, VISION.md, specs | Opus | ✅ done |
 | 1 | Shell + live link: all 5 screens on Vercel | Sonnet | ✅ done — live at https://laavanyanegi.vercel.app/ |
-| 2 | Look test: one room corner in pixel style, day/night prototype at `/lab` (approval gate) | Opus | ✅ approved 2026-11-23 (values locked in `store/lab.ts`) |
+| 2 | Look test: one room corner in pixel style, day/night prototype (approval gate) | Opus | ✅ approved 2026-11-23 (values locked in `store/lab.ts`; the `/lab` test page was removed 2026-12-02) |
 | 3 | Content v1: first case study, About, Contact, ID card → **start applying** | Sonnet | ✅ done 2026-11-23 (placeholders remain, see below) |
-| 4 | The room: full 3D room, both views, flip arrows, floating labels, spinning character, day/night lighting | Opus | ✅ done 2026-11-24 (`docs/phases/04-the-room.md`); four views, room keeps getting tweaks |
+| 4 | The room: full 3D room, both views, flip arrows, floating labels, spinning character, day/night lighting | Opus | ✅ done 2026-11-24 (`docs/phases/04-the-room.md`); four views, room keeps getting tweaks (the Creatives sign was later removed) |
 | 5 | Entrance + motion: knock screen, first-person welcome, camera choreography, section zoom | Opus | ✅ done 2026-11-24 (`docs/phases/05-entrance-and-motion.md`) |
 | 6 | Mobile world: bed point of view, 360° orb, ID icon, haptics, lighter scene | Opus | ✅ done 2026-11-25 (`docs/phases/06-mobile-world.md`) |
 | 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | ✅ done 2026-12-02 (`docs/phases/07-brand-and-polish.md`) |
+| 8 | Optimisation: measure, speed fixes, analytics, share images | Sonnet | ✅ done 2026-12-02 (see the last session-log entries) |
 | ∞ | Ongoing content: projects, blogs | Haiku/Sonnet | — |
+
+**Naming note:** the log below is history. Later changes renamed **Work → Projects** (`/projects`), removed the **Creatives** section and deleted the **`/lab`** test page. Read old "Work", "Creatives" and "/lab" mentions with that in mind. Current structure: Projects, About, Contact.
 
 Specs for phases 2–7 are written at the start of each phase, after discussing it with Laavanya.
 
@@ -19,7 +22,7 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - 2026-11-22: Stack locked (see CLAUDE.md). Git identity uses the GitHub noreply email. The repo is public.
 - 2026-11-22: The handle is top-left on home and top-right on inner pages. Section↔room-spot mapping approved. Deep links skip the entry. No sound, mobile haptics only. DOB, gender and phone removed from the ID card.
 - 2026-11-22: The room is built as low-poly 3D with a pixel/dither post-process (style: kitchen reference). Approval is required via the Phase 2 look test.
-- 2026-11-22: Look test corner = desk + balcony (south-west). Tuned with live sliders on `/lab` (separate day/night values). `/lab` is live but unlinked and noindex. No character in the look test.
+- 2026-11-22: Look test corner = desk + balcony (south-west). Tuned with live sliders on `/lab` (separate day/night values). `/lab` was live but unlinked and noindex (removed 2026-12-02). No character in the look test.
 
 - 2026-11-23: Airtel case study is a solo, self-initiated project, June–Nov 2026. The resume PDF is NOT published because it contains a phone number; a redacted CV is needed. Review screenshots are not published (they show real users' names/handles); findings are paraphrased.
 - 2026-11-23: Phase 4 decisions: View A first with a review checkpoint, then View B. Two views, 180° flip (~1s) (changed in review round 6: four views, 90° per turn). Labels = pixel sign with pointer. Character swivels continuously (~3s per turn). Day/night fades over ~1s. Details in the phase spec.
@@ -29,7 +32,8 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits, confirm blog summaries (written from titles only)
 - About: years for the two awards, two certificates, and school dates
 - After Phase 7: check the link preview on LinkedIn/WhatsApp, try the site on a real phone
-- Optional: visitor analytics (not part of Phase 7)
+- Turn on Web Analytics for the project in the Vercel dashboard (Analytics tab → Enable); the site already sends page views
+- Nothing else outstanding. The ID card PDFs keep "Product Manager | Creative" (her call)
 
 ## Session log
 _(each phase appends: date, what was done, anything left over)_
@@ -207,3 +211,10 @@ _(each phase appends: date, what was done, anything left over)_
 - 2026-12-02 (later 10): **one scroll bar style site-wide.** The thin line from the Projects rows now styles every scroll bar (the page panel that scrolls up and down, project rows, case-study galleries and tables, anything added later): rules in `app/globals.css` apply to all elements, not only `.hscroll`. Checked on the Airtel case study.
 - 2026-12-02 (optimisation, re-check after the orb removal, stacked phone buttons and global scroll-bar commits): fresh production build. Accessibility (axe) still clean on all 28 page/theme/size checks; the room still draws 30/s behind a section and 60/s during the night fade; steady 60 fps at desktop and phone size. The two speed fixes are already live (pushed with those commits).
 - 2026-12-02 (later 11): **standing rules.** (1) Whenever a new project is started, a placeholder card for it goes in its Projects category (`status: "in-progress"`, placeholder template); flip to `published` when ready. (2) Case studies are sorted newest first: highest `order` number shows first (`content/projects.ts`). Today's effect: the "Next case study" placeholder (order 2) now sits before the Airtel case study (order 1). Recorded in CLAUDE.md, VISION.md and the project template.
+
+### 2026-12-02: Optimisation session, part 3: clean-up
+- **`/lab` removed** (page, `components/canvas/lab/`, `LabPanel`, and the two `/lab` checks in `RoomLoader`/`Chrome`). `store/lab.ts` stays: the room's pixel filter reads its locked look values from it. `/lab` now returns 404; the sitemap never listed it.
+- **Per-project share image:** `Project.share` (type in `lib/types.ts`), the Airtel one is `public/case-studies/airtel/share.jpg` (its banner as a 1200×630 JPG, since WebP previews are unreliable). Case-study pages use it for Open Graph and Twitter; a project without `share` falls back to the room picture. Checked in the page source. New projects: add a `share.jpg` the same way.
+- **Analytics:** `@vercel/analytics` (`<Analytics />` in `app/layout.tsx`): page views only, no cookies, nothing sent from localhost. Speed Insights deliberately left off to stay inside the Hobby plan limits. Needs Analytics switched on in the Vercel dashboard.
+- Notes tidied (roadmap, decisions, waiting list). Build and lint pass; accessibility (28 checks) still clean; room still 30 fps behind a section, 60 during the day/night fade, 60 fps overall.
+- Decisions: ID card PDFs keep "Product Manager | Creative"; no Search Console needed.

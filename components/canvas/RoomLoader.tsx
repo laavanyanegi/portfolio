@@ -81,8 +81,8 @@ export default function RoomLoader() {
     () => true,
     () => false,
   );
-  // /lab has its own canvas; without 3D support the CSS room stays and pages work as normal
-  if (!mounted || pathname.startsWith("/lab") || !webgl()) return null;
+  // without 3D support the pages work as normal, just without the room
+  if (!mounted || !webgl()) return null;
 
   return (
     <div
