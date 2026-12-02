@@ -56,7 +56,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 - View from the bed facing Laavanya.
 - **ID icon at the top-left** replaces the text handle.
 - WCAC nav stacked in an accessible, thumb-friendly way.
-- No flip arrows. A **20%-opacity orb** in the middle of the room: dragging it gives a 360° look around from the bed.
+- No flip arrows. Dragging the room itself gives a 360° look around from the bed (the orb was removed 2026-12-02 so nothing covers her chair).
 - One short vibration on key taps (knock, section open). Note: iOS Safari does not support vibration, so it silently does nothing there.
 
 ### 5.4 Opening a section

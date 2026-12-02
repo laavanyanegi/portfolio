@@ -6,7 +6,6 @@ import { sections } from "@/content/nav";
 import { useUI, VIEW_NAMES, type Spot } from "@/store/ui";
 import HandleButton from "./HandleButton";
 import ThemeToggle from "./ThemeToggle";
-import LookOrb from "./LookOrb";
 import { buzz, usePhone } from "@/lib/device";
 import { useLook } from "@/store/look";
 import { site } from "@/content/site";
@@ -94,13 +93,6 @@ export default function HomeUI({ hidden = false }: { hidden?: boolean }) {
           </Link>
         ))}
       </nav>
-
-      {/* phones: the 360° look-around orb, over the floor and clear of her face */}
-      {phone && (
-        <div className="pointer-events-auto absolute bottom-[13.25rem] left-1/2 -translate-x-1/2">
-          <LookOrb />
-        </div>
-      )}
 
       <div className={`pointer-events-auto absolute bottom-6 right-6 hidden items-center gap-2 ${phone ? "" : "md:flex"}`}>
         <span className="sr-only-text" aria-live="polite">
