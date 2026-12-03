@@ -263,3 +263,14 @@ _(each phase appends: date, what was done, anything left over)_
 - 2026-12-03 (later 3): **Resume added to About.** "Download resume" button under the intro (`about.resume` in `content/about.ts`; file `public/laavanya-negi-resume.pdf`). Checked before adding: no phone number, address, DOB or gender in the text or the PDF links. To update it, replace that file and re-check for private details.
 - 2026-12-03 (later 4): **About Skills now match the resume** (added Product Analytics, MySQL 8, Power BI and a Languages card; removed User Stories, Prioritisation, Agile Methodologies, Scrum). Swapped in the updated resume PDF ("UPI PSPs"), re-checked for private details. Experience keeps all six roles; the resume lists only Jagran.
 - 2026-12-03 (later 5): Agile Methodologies and Scrum are back in About Skills (she holds certificates for them), though the resume PDF does not list them. The site resume must stay the copy without a phone number: Downloads also holds a near-identically named version that has one.
+
+### 2026-12-03: First-visit freeze, graphics warm-up (box unchanged)
+- Laavanya approved going live after seeing the test results. The box's look, timing and behaviour are untouched.
+- **Cause:** the first time a browser draws the top bar and page box it prepares its drawing programs, which froze the room mid-zoom.
+- **Fix:** `components/ui/PaintWarmUp.tsx` (added in `app/layout.tsx`) draws an all but invisible sample of both once, while the room is loading. Only when the entrance plays: not on section links, not with reduced motion. It cannot be clicked, tabbed to or read out.
+- **Keep in step:** the sample copies the box classes from `SectionPanel` (including `overflow-y-auto`, without which it helps much less). If the box's styling changes, change the sample too.
+- **Measured** (production build, headless Chrome on this PC's graphics, cold, 3 runs): first Projects opening 0.59 → 0.25 s frozen during the camera move and 0.18 → 0 s after on desktop; 0.53 → 0.12 s and 0.16 → 0 s at phone size. Box checks 16/16 on desktop and phone size.
+- **Cost:** "knock knock" appears about 0.6 s later on a first load (0.1–1.1 s across cases).
+- **Why while loading:** drawing it after the prompt made a quick knock open the door with a stutter.
+- **Left as is:** desktop Projects and Contact still pause about 0.25 s during the move. Not checked on a real phone.
+- **Noticed, not changed:** the knock button's spoken name does not include its visible words "knock knock" (axe `label-content-name-mismatch`).

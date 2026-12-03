@@ -7,7 +7,9 @@ import RoomLoader from "@/components/canvas/RoomLoader";
 import RoomSlot from "@/components/canvas/RoomSlot";
 import Chrome from "@/components/ui/Chrome";
 import IdCardOverlay from "@/components/ui/IdCardOverlay";
+import PaintWarmUp from "@/components/ui/PaintWarmUp";
 import ThemeInit from "@/components/ui/ThemeInit";
+import { visibleProjects } from "@/content/projects";
 import { site } from "@/content/site";
 
 const pixel = Pixelify_Sans({ variable: "--font-pixel", subsets: ["latin"] });
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Chrome />
           <main id="main">{children}</main>
           <IdCardOverlay />
+          <PaintWarmUp picture={visibleProjects.find((p) => p.thumbnail)?.thumbnail} />
         </ThemeProvider>
         {/* Vercel Web Analytics (page views only, no cookies). Speed Insights is left off to stay within the free plan. */}
         <Analytics />
