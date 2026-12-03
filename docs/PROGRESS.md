@@ -274,3 +274,13 @@ _(each phase appends: date, what was done, anything left over)_
 - **Why while loading:** drawing it after the prompt made a quick knock open the door with a stutter.
 - **Left as is:** desktop Projects and Contact still pause about 0.25 s during the move. Not checked on a real phone.
 - **Noticed, not changed:** the knock button's spoken name does not include its visible words "knock knock" (axe `label-content-name-mismatch`).
+
+### 2026-12-03: Link pictures for every page, and the background-tab gap
+- Laavanya approved going live after reviewing it on localhost.
+- **Cause of the LinkedIn problem:** the UPI project had no `share` picture, so its link used the home one. Projects, About and Contact did too.
+- **Fix:** every page now has its own 1200×630 JPG. UPI: its banner (`share.jpg`). Projects, About, Contact: `public/share/*.jpg`, the room at that section's spot beside the page name, in the home picture's layout (`site.sharePictures`). Airtel and home unchanged.
+- **Uniform tags:** all pages except home go through `lib/share.ts`. This also restores site name, type, language and X handle on case studies, which the old code dropped.
+- **Cannot be missed again:** a published project without `share` now fails the build (`lib/types.ts`). CLAUDE.md and the project template say so.
+- **Background-tab gap (warm-up):** the sample was removed before a background tab ever drew it. Its countdown now starts at the first drawn frame. Background-tab visit, Projects: 599 → 304 ms frozen during the move, 534 → 101 ms after.
+- **Checked** on a production build: all 6 pages' tags and pictures, box 16/16 desktop and phone, warm-up safety checks, type check fails when `share` is removed. Build and lint pass.
+- **After going live:** LinkedIn keeps old previews; run each link through LinkedIn Post Inspector. Published posts keep their old picture.

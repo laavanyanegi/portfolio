@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { sharePicture } from "@/lib/share";
 import { about } from "@/content/about";
 import { ComingSoon, DownloadIcon, PageTitle, SectionHeading } from "@/components/sections/parts";
 import type { TimelineEntry } from "@/lib/types";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: "About",
   description: site.pages.about,
   alternates: { canonical: "/about" },
+  ...sharePicture(site.sharePictures.about.src, site.sharePictures.about.alt),
 };
 
 function Timeline({ items, label }: { items: TimelineEntry[]; label: string }) {

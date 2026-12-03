@@ -3,7 +3,6 @@ export type ProjectStatus = "published" | "in-progress" | "hidden";
 export type Project = {
   slug: string;
   title: string;
-  status: ProjectStatus;
   order: number;
   company: string;
   role: string;
@@ -16,13 +15,18 @@ export type Project = {
   metrics: { label: string; value: string }[];
   thumbnail?: string;
   cover?: string;
-  /** 1200×630 JPG used when the case-study link is shared (LinkedIn, WhatsApp); JPG because WebP previews are unreliable */
-  share?: string;
   /** Repository with the project files; shown as a tab at the very end of the case study. */
   github?: string;
   /** Case-study sections, in reading order. A section with no body and no blocks is skipped. */
   sections: ProjectSection[];
-};
+} & (
+  /**
+   * `share` is the 1200×630 JPG shown when the case-study link is pasted (LinkedIn, WhatsApp).
+   * A published project must have one, or the build fails: without it the link would show the home picture.
+   */
+  | { status: Extract<ProjectStatus, "published">; share: string }
+  | { status: Exclude<ProjectStatus, "published">; share?: string }
+);
 
 export type ProjectSection = {
   heading: string;

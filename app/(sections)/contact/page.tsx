@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { sharePicture } from "@/lib/share";
 import type { ReactNode } from "react";
 import {
   FaBehance,
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description: site.pages.contact,
   alternates: { canonical: "/contact" },
+  ...sharePicture(site.sharePictures.contact.src, site.sharePictures.contact.alt),
 };
 
 const ICONS: Record<string, ReactNode> = {

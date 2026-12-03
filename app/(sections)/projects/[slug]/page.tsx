@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedProjects } from "@/content/projects";
+import { sharePicture } from "@/lib/share";
 import Image from "next/image";
 import { BoxedTab, GithubTab,ProjectTitle, SectionHeading } from "@/components/sections/parts";
 import ProjectBlocks from "@/components/sections/ProjectBlocks";
@@ -21,8 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.title,
     description: p.outcome || p.problem,
     alternates: { canonical: `/projects/${p.slug}` },
-    // a project without its own share picture falls back to the site-wide room picture
-    ...(p.share ? { openGraph: { images: [{ url: p.share, width: 1200, height: 630, alt: p.title }] }, twitter: { images: [p.share] } } : {}),
+    ...sharePicture(p.share, p.title),
   };
 }
 

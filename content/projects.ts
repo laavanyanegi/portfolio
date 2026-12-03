@@ -178,6 +178,7 @@ export const projects: Project[] = [
       "Delivered a SQL-led analysis, Excel-validated findings, an interactive two-page Power BI dashboard and a measurable product recommendation.",
     thumbnail: `${U}/banner.webp`,
     cover: `${U}/banner.webp`,
+    share: `${U}/share.jpg`,
     github: "https://github.com/laavanyanegi/UPI-Customer-Behaviour-and-Transaction-Analysis",
     metrics: [
       { label: "Overall retry recovery rate", value: "29.47%" },

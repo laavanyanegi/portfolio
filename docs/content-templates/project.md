@@ -26,6 +26,7 @@ metrics:
 # ── IMAGES (put files in a folder named after the slug and list the filenames) ──
 thumbnail:        # card image, landscape
 cover:            # top-of-page image, wide
+# The picture shown when the link is pasted (LinkedIn, WhatsApp) is made from the banner as share.jpg (1200×630).
 ---
 
 ## TL;DR

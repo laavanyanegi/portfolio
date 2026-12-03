@@ -33,6 +33,7 @@ Windows, PowerShell 5.1: chain commands with `;`, because `&&` does not work.
 - Route = section state. Zustand holds world/UI state only. Keep 3D state out of UI components and vice versa.
 - One persistent `<Canvas>` in the root layout, loaded client-only. Page content must render and be readable without WebGL.
 - Deep links (e.g. `/projects`) skip the entry sequence. The entry plays from `/` once per session.
+- Every page has its own link picture (1200×630 JPG). A published project needs `share` (`public/case-studies/<folder>/share.jpg`, made from its banner); the build fails without it. Section pages use `site.sharePictures`, home uses `app/opengraph-image.jpg`. A new page gets its own through `sharePicture` (`lib/share.ts`).
 - Placeholders ("coming soon" areas) always use one template: the pixel desk animation, a line "<Thing> under construction.", then the caption "Fresh pixels loading…" (`site.placeholderCaption`). Components: `ComingSoon` for a box, `Thumb art` + `UnderConstruction` for a card (`components/sections/parts.tsx`). No "Problem / Decision / Outcome: Coming soon" filler.
 - Whenever Laavanya starts working on a new project, add a placeholder card for it in the matching Projects category (`status: "in-progress"` in `content/projects.ts`, using the placeholder template). When it is ready, flip it to `published`. Case studies are sorted newest first: the highest `order` number shows first, so each new project gets the next number up.
 - Respect `prefers-reduced-motion`. No sound anywhere. Haptics: one short vibration on mobile only.

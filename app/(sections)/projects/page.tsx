@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { sharePicture } from "@/lib/share";
 import Link from "next/link";
 import Image from "next/image";
 import { visibleProjects } from "@/content/projects";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description: site.pages.projects,
   alternates: { canonical: "/projects" },
+  ...sharePicture(site.sharePictures.projects.src, site.sharePictures.projects.alt),
 };
 
 export default async function ProjectsPage() {

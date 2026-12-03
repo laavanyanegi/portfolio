@@ -35,8 +35,16 @@ export default function PaintWarmUp({ picture }: { picture?: string }) {
 
   useEffect(() => {
     if (phase !== "drawing") return;
-    const t = window.setTimeout(() => setPhase("done"), pictureIn ? HOLD_MS : MAX_MS);
-    return () => window.clearTimeout(t);
+    let t = 0;
+    // animation frames only run while the page is on screen, so the countdown to removal waits for one:
+    // opened in a background tab, the sample stays until the browser can really draw it
+    const frame = window.requestAnimationFrame(() => {
+      t = window.setTimeout(() => setPhase("done"), pictureIn ? HOLD_MS : MAX_MS);
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(t);
+    };
   }, [phase, pictureIn]);
 
   if (phase !== "drawing") return null;
