@@ -76,6 +76,8 @@ export type TimelineEntry = {
 };
 
 export type About = {
+  /** The downloadable CV. `fileName` is what the visitor's saved copy is called. */
+  resume: { href: string; fileName: string; label: string };
   experience: TimelineEntry[];
   education: TimelineEntry[];
   activities: TimelineEntry[];

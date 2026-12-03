@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { about } from "@/content/about";
-import { ComingSoon, PageTitle, SectionHeading } from "@/components/sections/parts";
+import { ComingSoon, DownloadIcon, PageTitle, SectionHeading } from "@/components/sections/parts";
 import type { TimelineEntry } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -53,7 +53,15 @@ export default function AboutPage() {
           habit, I am happiest when learning a new skill and building something people actually enjoy using.
         </p>
       </div>
-      <p className="mt-4 text-sm text-muted">CV download coming soon.</p>
+      <a
+        href={about.resume.href}
+        download={about.resume.fileName}
+        className="font-pixel mt-6 inline-flex min-h-11 items-center gap-3 rounded-sm border-2 border-(--text-primary) bg-surface px-5 py-2 text-sm uppercase tracking-wide text-primary transition-colors hover:bg-subtle hover:text-link"
+      >
+        {about.resume.label}
+        <span className="sr-only-text">(PDF)</span>
+        <DownloadIcon />
+      </a>
       <SectionHeading>Experience</SectionHeading>
       <Timeline items={about.experience} label="Experience" />
       <SectionHeading>Skills</SectionHeading>

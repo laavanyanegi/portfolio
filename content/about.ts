@@ -2,6 +2,8 @@ import type { About } from "@/lib/types";
 
 // Source: resume + project-assets/other-section-details.md.
 export const about: About = {
+  // To update the CV: replace public/laavanya-negi-resume.pdf. Never publish one with a phone number or address.
+  resume: { href: "/laavanya-negi-resume.pdf", fileName: "Resumé-Laavanya_Negi.pdf", label: "Download resume" },
   experience: [
     {
       title: "Editorial Executive",
@@ -138,21 +140,21 @@ export const about: About = {
       category: "Product",
       items: [
         "Product Strategy",
+        "Product Analytics",
         "User Research",
-        "User Stories",
         "Writing PRDs",
         "Growth Strategy",
         "GTM Strategy",
-        "Prioritisation",
         "Agile Methodologies",
         "Scrum",
         "Prototyping",
       ],
     },
-    { category: "Analytics", items: ["SQL", "GA4", "Excel / Google Sheets"] },
+    { category: "Analytics", items: ["MySQL 8", "GA4", "Excel / Google Sheets", "Power BI"] },
     { category: "Design", items: ["Figma", "Framer", "Miro", "draw.io", "Canva"] },
-    { category: "GenAI", items: ["Lovable AI", "Notion AI", "Claude", "ChatGPT", "Gemini"] },
+    { category: "GenAI", items: ["Claude", "ChatGPT", "Gemini", "Lovable AI", "Notion AI"] },
     { category: "Tools", items: ["Google Workspace", "MS Office", "Adobe CC"] },
+    { category: "Languages", items: ["Hindi", "English", "German (A2)", "Garhwali (Native)"] },
   ],
   certificates: [
     {

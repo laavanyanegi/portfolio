@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import type { DocKind, ProjectBlock } from "@/lib/types";
-import { ArrowUpRight, ComingSoon } from "@/components/sections/parts";
+import { ArrowUpRight, ComingSoon, DownloadIcon } from "@/components/sections/parts";
 
 function Table({ head, rows, caption }: { head: string[]; rows: string[][]; caption?: string }) {
   return (
@@ -91,26 +91,6 @@ function DocIcon({ kind, large }: { kind: DocKind; large: boolean }) {
         {shapes[kind]}
       </svg>
     </span>
-  );
-}
-
-/** A down arrow onto a tray: marks a file that downloads. */
-function DownloadIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-5 w-5 shrink-0 text-link"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 4v11" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 20h14" />
-    </svg>
   );
 }
 
@@ -207,7 +187,7 @@ export default function ProjectBlocks({ blocks }: { blocks: ProjectBlock[] }) {
                         </span>
                         <span className="block text-sm text-muted">{f.detail}</span>
                       </span>
-                      <DownloadIcon />
+                      <DownloadIcon className="text-link" />
                     </a>
                   </li>
                 ))}
