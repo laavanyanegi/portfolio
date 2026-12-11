@@ -12,6 +12,7 @@
 | 6 | Mobile world: bed point of view, 360° orb, ID icon, haptics, lighter scene | Opus | ✅ done 2026-11-25 (`docs/phases/06-mobile-world.md`) |
 | 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | ✅ done 2026-12-02 (`docs/phases/07-brand-and-polish.md`) |
 | 8 | Optimisation: measure, speed fixes, analytics, share images, entrance speed-up | Sonnet | ✅ done 2026-12-02 (see the last session-log entries, summary at the end) |
+| 9 | Polish: first-visit freeze, link pictures, design system sync | Sonnet | ✅ done 2026-12-11 (session log, last entries) |
 | ∞ | Ongoing content: projects, blogs | Haiku/Sonnet | — |
 
 **Naming note:** the log below is history. Later changes renamed **Work → Projects** (`/projects`), removed the **Creatives** section and deleted the **`/lab`** test page. Read old "Work", "Creatives" and "/lab" mentions with that in mind. Current structure: Projects, About, Contact.
@@ -30,8 +31,8 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 ## Waiting on Laavanya
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits, confirm blog summaries (written from titles only)
 - About: years for the two awards, two certificates, and school dates
-- After Phase 7: check the link preview on LinkedIn/WhatsApp, try the site on a real phone
-- Turn on Web Analytics for the project in the Vercel dashboard (Analytics tab → Enable); the site already sends page views
+- Try the site on a real phone (entrance, first Projects opening, Contact). Not yet tested on one.
+- If DESIGN.md changes: update all three copies (assets folder, `docs/DESIGN.md`, PORTFOLIO-DS artifact) and re-check the site's exceptions with her
 - Nothing else outstanding. The ID card PDFs keep "Product Manager | Creative" (her call)
 
 ## Session log
@@ -291,3 +292,11 @@ _(each phase appends: date, what was done, anything left over)_
 - **Icons:** the DS's eight line icons are `components/ui/Icon.tsx` (1.5px stroke). Download and up-right arrows now use them; the download-card document drawings went from 1.8 to 1.5px stroke.
 - **Contact and ID card:** brand logos removed (DS rule). Each contact row is the name plus a mail icon (email) or the up-right arrow; the ID card's Connect link uses the up-right arrow. `react-icons` uninstalled.
 - **Decided (Laavanya):** pixel font stays for headings and buttons; page layouts stay as they are. Exceptions listed in CLAUDE.md.
+- Live 2026-12-11 (commit b4e42f5). Checked on the live site: accessibility (axe) clean on Contact with the ID card open, About and the Airtel case study, day and night.
+
+### 2026-12-11: Session wrap-up (freeze, link pictures, design system)
+- **Live:** first-visit drawing warm-up (`PaintWarmUp`, also for background tabs); every page has its own link picture (LinkedIn confirmed by Laavanya for the UPI link); design system synced (DS icons, no brand logos, `docs/DESIGN.md`).
+- **Unchanged on purpose:** the section page box (look, timing, behaviour); pixel headings; night mode; room layout.
+- **Known, left as is:** desktop Projects and Contact still pause about 0.25 s during the first camera move; the knock button's spoken name does not contain its visible words "knock knock" (axe `label-content-name-mismatch`).
+- **Not verified:** a real phone. All timings come from headless Chrome on this laptop's graphics.
+- **Next:** ongoing content (projects, blogs), per the roadmap.
