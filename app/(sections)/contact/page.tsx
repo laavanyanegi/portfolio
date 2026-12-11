@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { sharePicture } from "@/lib/share";
-import type { ReactNode } from "react";
-import {
-  FaBehance,
-  FaEnvelope,
-  FaGithub,
-  FaInstagram,
-  FaLinkedinIn,
-  FaMedium,
-  FaXTwitter,
-} from "react-icons/fa6";
 import { contactLinks } from "@/content/contact";
 import { PageTitle } from "@/components/sections/parts";
+import Icon from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -21,16 +12,8 @@ export const metadata: Metadata = {
   ...sharePicture(site.sharePictures.contact.src, site.sharePictures.contact.alt),
 };
 
-const ICONS: Record<string, ReactNode> = {
-  email: <FaEnvelope />,
-  linkedin: <FaLinkedinIn />,
-  github: <FaGithub />,
-  x: <FaXTwitter />,
-  instagram: <FaInstagram />,
-  medium: <FaMedium />,
-  behance: <FaBehance />,
-};
-
+// design system: no brand logos. Each row is the platform name, then a mail icon (email) or the
+// up-right arrow (a link that leaves the site).
 export default function ContactPage() {
   return (
     <>
@@ -38,12 +21,16 @@ export default function ContactPage() {
       <ul className="grid max-w-xl gap-3">
         {contactLinks.map((c) => {
           const row = (
-            <span className="flex items-center gap-4">
-              <span className="grid h-10 w-10 place-items-center rounded-sm bg-subtle text-xl text-primary" aria-hidden="true">
-                {ICONS[c.id] ?? c.label.slice(0, 2)}
-              </span>
+            <span className="flex min-h-10 items-center gap-2">
               <span className="font-semibold text-primary">{c.label}</span>
-              {!c.url && <span className="ml-auto text-sm text-muted">coming soon</span>}
+              {c.url ? (
+                <span className="ml-auto text-primary">
+                  <Icon name={c.id === "email" ? "mail" : "arrow-up-right"} />
+                </span>
+              ) : (
+                <span className="ml-auto text-sm text-muted">coming soon</span>
+              )}
+              {c.url && c.id !== "email" && <span className="sr-only-text">(opens in a new tab)</span>}
             </span>
           );
           return (

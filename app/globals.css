@@ -17,6 +17,14 @@
   --accent: #0018a8; /* "you are here" */
   --focus: #0018a8;
   --elevation-1: 0 1px 2px #3018000f, 0 1px 1px #3018000a;
+  /* from DESIGN.md, not used yet: night values come from the full DS when first needed */
+  --bg-inverse: #301800; /* footer band, tooltip */
+  --text-inverse: #fffaec; /* text on bg-inverse */
+  --success: #17602f; /* always with a word and ✓ */
+  --error: #a3170c; /* always with a word and × */
+  /* corners (DESIGN.md): buttons and inputs sm, cards md, dots full */
+  --radius-sm: 4px;
+  --radius-md: 6px;
 
   /* site additions: the buttons and signs laid over the 3D room (coffee in both modes) */
   --chrome: #301800;

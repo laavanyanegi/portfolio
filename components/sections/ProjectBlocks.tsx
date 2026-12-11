@@ -84,7 +84,7 @@ function DocIcon({ kind, large }: { kind: DocKind; large: boolean }) {
         className={large ? "h-9 w-9" : "h-7 w-7"}
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       >

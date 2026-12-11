@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { FaLink } from "react-icons/fa6";
+import Icon from "./Icon";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { useUI } from "@/store/ui";
@@ -133,7 +133,7 @@ export default function IdCardOverlay() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Connect <FaLink aria-hidden="true" />
+                      Connect <Icon name="arrow-up-right" size={16} />
                       <span className="sr-only-text">(opens in a new tab)</span>
                     </a>
                   ) : (

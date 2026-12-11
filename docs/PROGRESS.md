@@ -284,3 +284,10 @@ _(each phase appends: date, what was done, anything left over)_
 - **Background-tab gap (warm-up):** the sample was removed before a background tab ever drew it. Its countdown now starts at the first drawn frame. Background-tab visit, Projects: 599 → 304 ms frozen during the move, 534 → 101 ms after.
 - **Checked** on a production build: all 6 pages' tags and pictures, box 16/16 desktop and phone, warm-up safety checks, type check fails when `share` is removed. Build and lint pass.
 - **After going live:** LinkedIn keeps old previews; run each link through LinkedIn Post Inspector. Published posts keep their old picture.
+
+### 2026-12-11: Design system synced (DESIGN.md, PORTFOLIO-DS artifact)
+- Laavanya's DESIGN.md ("Laavanya Negi DS Lite" v1.0) and the PORTFOLIO-DS artifact were checked: identical. The original moved to `portfolio-assets/design_and_definitions/DESIGN.md`; a copy is `docs/DESIGN.md`.
+- Site day colours already matched it. Added the missing tokens (`bg-inverse`, `text-inverse`, `success`, `error`, `radius-sm/md`) in `app/globals.css`; not used yet, and night values still to come from the full DS. The focus ring already matched.
+- **Icons:** the DS's eight line icons are `components/ui/Icon.tsx` (1.5px stroke). Download and up-right arrows now use them; the download-card document drawings went from 1.8 to 1.5px stroke.
+- **Contact and ID card:** brand logos removed (DS rule). Each contact row is the name plus a mail icon (email) or the up-right arrow; the ID card's Connect link uses the up-right arrow. `react-icons` uninstalled.
+- **Decided (Laavanya):** pixel font stays for headings and buttons; page layouts stay as they are. Exceptions listed in CLAUDE.md.

@@ -6,6 +6,7 @@ Hiring-manager-first PM portfolio set inside a pixel-art 3D version of Laavanya'
 - `docs/PROGRESS.md`: what's done, decisions, what's next. Always read.
 - The phase spec the user names: `docs/phases/NN-*.md`. Stay inside its scope.
 - `docs/VISION.md`: full product and UX spec. Read the sections relevant to the task.
+- `docs/DESIGN.md`: the design system ("Laavanya Negi DS Lite"). Read it before any visual change; the site's exceptions are under Rules. Original: `portfolio-assets/design_and_definitions/DESIGN.md`; the same file is in the PORTFOLIO-DS artifact (claude.ai). Keep all three identical.
 - `docs/reference/` holds images (gitignored, local only). Open one only when the phase spec says to; VISION.md already describes them in words.
 
 ## Stack
@@ -30,6 +31,8 @@ Windows, PowerShell 5.1: chain commands with `;`, because `&&` does not work.
 - The user is not a coder. Explain choices briefly and in plain language. Ask before building, and confirm scope at the start of a phase.
 - Content lives in `content/`, never hardcoded in components. Projects have `status: published | in-progress | hidden`.
 - Colours and fonts come only from tokens in `app/globals.css`. They follow the "Laavanya Negi DS Lite" design system by day and the dark theme of "Laavanya Negi DS" at night. Royal blue is only for links, focus and the current tab. Page headings and buttons use the pixel font; project titles and metric numbers use the plain body font (`ProjectTitle` in `components/sections/parts.tsx`).
+- Design-system exceptions (Laavanya's decisions): pixel font instead of Fraunces for headings and buttons; a night theme (DS Lite has none); the room-based layout instead of DESIGN.md's page recipes (no sticky header, footer band or contact form); pixel-art icons on the room chrome (home, ID card, day/night) and the four document drawings on download cards. Everything else follows DESIGN.md.
+- Icons: only the eight DS icons (`components/ui/Icon.tsx`), 1.5px stroke. No brand logos: social links are the platform name plus `arrow-up-right`.
 - Route = section state. Zustand holds world/UI state only. Keep 3D state out of UI components and vice versa.
 - One persistent `<Canvas>` in the root layout, loaded client-only. Page content must render and be readable without WebGL.
 - Deep links (e.g. `/projects`) skip the entry sequence. The entry plays from `/` once per session.
