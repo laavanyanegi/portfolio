@@ -96,7 +96,7 @@ export default function EntryOverlay() {
             knock();
           }}
           disabled={loading}
-          aria-label={loading ? "The room is loading" : "Knock on the door to come in"}
+          aria-label={loading ? intro.knockLabelLoading : intro.knockLabel}
           className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-4 focus:outline-none disabled:cursor-wait"
         >
           <span className="knock-cue flex flex-col items-center gap-3" data-ready={ready ? "true" : "false"}>

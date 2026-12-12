@@ -274,7 +274,7 @@ _(each phase appends: date, what was done, anything left over)_
 - **Cost:** "knock knock" appears about 0.6 s later on a first load (0.1–1.1 s across cases).
 - **Why while loading:** drawing it after the prompt made a quick knock open the door with a stutter.
 - **Left as is:** desktop Projects and Contact still pause about 0.25 s during the move. Not checked on a real phone.
-- **Noticed, not changed:** the knock button's spoken name does not include its visible words "knock knock" (axe `label-content-name-mismatch`).
+- **Noticed, not changed:** the knock button's spoken name does not include its visible words "knock knock" (axe `label-content-name-mismatch`; fixed later the same day, below).
 
 ### 2026-12-03: Link pictures for every page, and the background-tab gap
 - Laavanya approved going live after reviewing it on localhost.
@@ -297,6 +297,7 @@ _(each phase appends: date, what was done, anything left over)_
 ### 2026-12-11: Session wrap-up (freeze, link pictures, design system)
 - **Live:** first-visit drawing warm-up (`PaintWarmUp`, also for background tabs); every page has its own link picture (LinkedIn confirmed by Laavanya for the UPI link); design system synced (DS icons, no brand logos, `docs/DESIGN.md`).
 - **Unchanged on purpose:** the section page box (look, timing, behaviour); pixel headings; night mode; room layout.
-- **Known, left as is:** desktop Projects and Contact still pause about 0.25 s during the first camera move; the knock button's spoken name does not contain its visible words "knock knock" (axe `label-content-name-mismatch`).
+- **Known, left as is:** desktop Projects and Contact still pause about 0.25 s during the first camera move; the knock button's spoken name does not contain its visible words "knock knock" (axe `label-content-name-mismatch`; fixed later the same day, below).
 - **Not verified:** a real phone. All timings come from headless Chrome on this laptop's graphics.
 - **Next:** ongoing content (projects, blogs), per the roadmap.
+- 2026-12-11 (later): **knock button's spoken name fixed.** It now starts with its visible words: "knock knock: knock on the door to come in" (while loading: "knock knock: the room is loading"), so voice control ("click knock knock") reaches it. Wording in `content/intro.ts` (`knockLabel`, `knockLabelLoading`). Nothing visible changed. Accessibility check (axe) on the knock screen: clean, day and night, desktop and phone size (the old `label-content-name-mismatch` is gone); knocking still opens the door.
