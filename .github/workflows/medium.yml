@@ -1,0 +1,44 @@
+# Once a day, saves new Medium posts into content/medium-archive.json so none are lost when they drop out of
+# Medium's feed. Runs on GitHub (free for a public repo). A commit here makes Vercel publish the site again.
+# Run it by hand: GitHub > Actions > Save Medium posts > Run workflow.
+name: Save Medium posts
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # 03:17 UTC, 8:47 am in India
+  workflow_dispatch:
+  push: # also run once whenever the job itself changes, so a broken edit shows up right away
+    branches: [main]
+    paths: [.github/workflows/medium.yml, scripts/sync-medium.mjs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medium-posts
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read the Medium feed
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-medium.mjs
+      - name: Commit
+        # GitHub switches off scheduled jobs after 60 days with no commits, so after 50 quiet days
+        # this makes an empty one to keep itself running.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- content/medium-archive.json; then
+            git commit -m "Save new Medium posts" -- content/medium-archive.json
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 4320000 ]; then
+            git commit --allow-empty -m "Keep the daily Medium check switched on"
+          else
+            exit 0
+          fi
+          git push

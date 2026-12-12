@@ -30,6 +30,7 @@ Windows, PowerShell 5.1: chain commands with `;`, because `&&` does not work.
 ## Rules
 - The user is not a coder. Explain choices briefly and in plain language. Ask before building, and confirm scope at the start of a phase.
 - Content lives in `content/`, never hardcoded in components. Projects have `status: published | in-progress | hidden`.
+- Medium posts show under Blogs on their own (live feed plus `content/medium-archive.json`). A daily GitHub job (`.github/workflows/medium.yml`) commits new posts to `main`, so run `git pull` before changing or committing anything.
 - Colours and fonts come only from tokens in `app/globals.css`. They follow the "Laavanya Negi DS Lite" design system by day and the dark theme of "Laavanya Negi DS" at night. Royal blue is only for links, focus and the current tab. Page headings and buttons use the pixel font; project titles and metric numbers use the plain body font (`ProjectTitle` in `components/sections/parts.tsx`).
 - Design-system exceptions (Laavanya's decisions): pixel font instead of Fraunces for headings and buttons; a night theme (DS Lite has none); the room-based layout instead of DESIGN.md's page recipes (no sticky header, footer band or contact form); pixel-art icons on the room chrome (home, ID card, day/night) and the four document drawings on download cards. Everything else follows DESIGN.md.
 - Icons: only the eight DS icons (`components/ui/Icon.tsx`), 1.5px stroke. No brand logos: social links are the platform name plus `arrow-up-right`.
