@@ -274,7 +274,7 @@ _(each phase appends: date, what was done, anything left over)_
 - **Cost:** "knock knock" appears about 0.6 s later on a first load (0.1–1.1 s across cases).
 - **Why while loading:** drawing it after the prompt made a quick knock open the door with a stutter.
 - **Left as is:** desktop Projects and Contact still pause about 0.25 s during the move. Not checked on a real phone.
-- **Noticed, not changed:** the knock button's spoken name does not include its visible words "knock knock" (axe `label-content-name-mismatch`; fixed later the same day, below).
+- **Noticed, not changed:** the knock button's spoken name does not include its visible words "knock knock" (axe `label-content-name-mismatch`; fixed 2026-12-11, see the end of the log).
 
 ### 2026-12-03: Link pictures for every page, and the background-tab gap
 - Laavanya approved going live after reviewing it on localhost.
