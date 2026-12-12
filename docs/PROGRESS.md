@@ -13,6 +13,7 @@
 | 7 | Brand + polish: design system swap, accessibility, performance, SEO/OG | Sonnet | ✅ done 2026-12-02 (`docs/phases/07-brand-and-polish.md`) |
 | 8 | Optimisation: measure, speed fixes, analytics, share images, entrance speed-up | Sonnet | ✅ done 2026-12-02 (see the last session-log entries, summary at the end) |
 | 9 | Polish: first-visit freeze, link pictures, design system sync | Sonnet | ✅ done 2026-12-11 (session log, last entries) |
+| 10 | Upkeep: Medium posts kept for good, knock button's spoken name | Sonnet | ✅ done 2026-12-12 (session log, last entries) |
 | ∞ | Ongoing content: projects, blogs | Haiku/Sonnet | — |
 
 **Naming note:** the log below is history. Later changes renamed **Work → Projects** (`/projects`), removed the **Creatives** section and deleted the **`/lab`** test page. Read old "Work", "Creatives" and "/lab" mentions with that in mind. Current structure: Projects, About, Contact.
@@ -29,10 +30,11 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - 2026-11-23: Phase 4 decisions: View A first with a review checkpoint, then View B. Two views, 180° flip (~1s) (changed in review round 6: four views, 90° per turn). Labels = pixel sign with pointer. Character swivels continuously (~3s per turn). Day/night fades over ~1s. Details in the phase spec.
 
 ## Waiting on Laavanya
-- Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits, confirm blog summaries (written from titles only)
+- Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits
 - About: years for the two awards, two certificates, and school dates
 - Try the site on a real phone (entrance, first Projects opening, Contact). Not yet tested on one.
 - If DESIGN.md changes: update all three copies (assets folder, `docs/DESIGN.md`, PORTFOLIO-DS artifact) and re-check the site's exceptions with her
+- Medium: the REST API post's title is missing its opening quote mark (`Ring Ring”`); fix it on Medium and the site follows
 - Nothing else outstanding. The ID card PDFs keep "Product Manager | Creative" (her call)
 
 ## Session log
@@ -301,4 +303,10 @@ _(each phase appends: date, what was done, anything left over)_
 - **Not verified:** a real phone. All timings come from headless Chrome on this laptop's graphics.
 - **Next:** ongoing content (projects, blogs), per the roadmap.
 - 2026-12-11 (later): **knock button's spoken name fixed.** It now starts with its visible words: "knock knock: knock on the door to come in" (while loading: "knock knock: the room is loading"), so voice control ("click knock knock") reaches it. Wording in `content/intro.ts` (`knockLabel`, `knockLabelLoading`). Nothing visible changed. Accessibility check (axe) on the knock screen: clean, day and night, desktop and phone size (the old `label-content-name-mismatch` is gone); knocking still opens the door.
-- 2026-12-12: **Medium posts are kept for good** . Medium's feed only carries the latest 10, so a daily GitHub job (`.github/workflows/medium.yml`, `scripts/sync-medium.mjs`) saves every post to `content/medium-archive.json`; the site shows the saved posts plus the live feed (new posts still appear within about an hour) and shows the saved ones if Medium is down (replaces the hand-written fallback). The job makes an empty commit after 50 quiet days so GitHub does not switch its schedule off. To remove a post: delete it on Medium and remove its entry from the archive. Tested locally: merging, a Medium outage, the commit step, build and lint. **Verified live:** the first GitHub run read the feed, added the Myntra post in its own commit, Vercel published that commit, and the Projects page shows all 3 posts.
+- 2026-12-12: **Medium posts are kept for good.** Medium's feed only carries the latest 10, so a daily GitHub job (`.github/workflows/medium.yml`, `scripts/sync-medium.mjs`) saves every post to `content/medium-archive.json`; the site shows the saved posts plus the live feed (new posts still appear within about an hour) and shows the saved ones if Medium is down (replaces the hand-written fallback). The job makes an empty commit after 50 quiet days so GitHub does not switch its schedule off. To remove a post: delete it on Medium and remove its entry from the archive. Tested locally: merging, a Medium outage, the commit step, build and lint. **Verified live:** the first GitHub run read the feed, added the Myntra post in its own commit, Vercel published that commit, and the Projects page shows all 3 posts.
+
+### 2026-12-12: Session wrap-up (knock button, Medium archive)
+- **Live:** the knock button's spoken name; all Medium posts kept for good through a daily GitHub job (details in the two entries above).
+- **Working on this repo now:** the job commits to `main` by itself, so `git pull` first.
+- **Not verified:** the job's daily timer has not fired yet (its first run was started by the push). If GitHub emails that "Save Medium posts" failed, check that run's log. Still no test on a real phone.
+- **Next:** ongoing content (projects, blogs), per the roadmap. New Medium posts need no work.
