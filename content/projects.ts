@@ -33,7 +33,7 @@ export const projects: Project[] = [
     share: `${A}/share.jpg`,
     metrics: [
       { label: "Reduction in mean recharge time, redesigned prototype vs the live app (8 users)", value: "49.81%" },
-      { label: "Observed median recharge time", value: "~267 seconds" },
+      { label: "Observed mean recharge time (live app)", value: "~267 seconds" },
       { label: "Usability observations", value: "8 users" },
       { label: "Transaction-time improvement target", value: "−35%" },
     ],
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Users & Research",
-        body: "The research combined usability observations, user interviews and secondary research. I observed 8 users attempting to recharge through two entry points: the homepage NCMC icon and the app's search functionality. The observed median unassisted transaction time was approximately 267 seconds.\n\nI also interviewed 3 participants aged 18–55 and reviewed user feedback from Reddit, X and Google Play Store to identify recurring pain points.\n\nThree user profiles helped frame the requirements: Rohan, a college student and frequent commuter who values quick, affordable micro-recharges; Anitha, a working parent who prioritises transparency and planned recharges; and Ramesh, an occasional commuter who needs a simple, accessible and secure experience. Rohan was selected as the primary persona.",
+        body: "The research combined usability observations, user interviews and secondary research. I observed 8 users attempting to recharge through two entry points: the homepage NCMC icon and the app's search functionality. The observed mean unassisted transaction time was approximately 267 seconds.\n\nI also interviewed 3 participants aged 18–55 and reviewed user feedback from Reddit, X and Google Play Store to identify recurring pain points.\n\nThree user profiles helped frame the requirements: Rohan, a college student and frequent commuter who values quick, affordable micro-recharges; Anitha, a working parent who prioritises transparency and planned recharges; and Ramesh, an occasional commuter who needs a simple, accessible and secure experience. Rohan was selected as the primary persona.",
       },
       {
         heading: "Proposed Solutions",
@@ -112,7 +112,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Outcome",
-        body: "The project resulted in a research-backed product redesign, prioritised feature requirements, user journey maps, a PRD and an interactive prototype.\n\nIn a guerrilla usability test, 8 participants completed the same recharge in the live app and in the redesigned prototype. Mean completion time fell from 267 to 134 seconds (49.81%). The live app's slow loading and screen freezing are part of that gap, so this is early usability evidence, not a production result.\n\nProposed success measures include reducing median transaction time, improving first-attempt payment completion and increasing returning-user engagement. The project uses a 35% transaction-time improvement target, which requires a clearly defined measurement baseline and calculation method before being treated as a formal KPI.\n\nThese are proposed targets, not measured post-launch results. The redesign has not been implemented or tested in production.",
+        body: "The project resulted in a research-backed product redesign, prioritised feature requirements, user journey maps, a PRD and an interactive prototype.\n\nIn guerrilla usability testing across 8 users, the redesign achieved a 49.81% reduction in mean recharge time on task, from 267 seconds in the live app to 134 seconds in the prototype. The live app's slow loading and screen freezing are part of that gap, so this is early usability evidence, not a production result.\n\nProposed success measures include reducing median transaction time, improving first-attempt payment completion and increasing returning-user engagement. The project uses a 35% transaction-time improvement target, which requires a clearly defined measurement baseline and calculation method before being treated as a formal KPI.\n\nThese are proposed targets, not measured post-launch results. The redesign has not been implemented or tested in production.",
       },
       {
         heading: "PM Takeaways & Learnings",
