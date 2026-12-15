@@ -82,7 +82,7 @@ Last updated: Sun 13 Dec 2026 · Target: **rebrand done and vetted by Mon 14 Dec
   - The 49.81% compares a prototype with the live app, which had loading and freezing problems. Make that clear.
   - The learnings section still lists prototype testing as a next step. Correct it.
   - The galleries show one screen fewer after the redesign. Do not claim more than that.
-- [ ] Vet both product case studies.
+- [x] Vet both product case studies. (15 Dec: page fixes applied; PDF fixes are Laavanya's, listed in the log)
 
 ## Stage 3: finish off assets
 - [x] New ID card PDFs, day and night (**from Laavanya**, swapped in 15 Dec)
@@ -104,3 +104,4 @@ Last updated: Sun 13 Dec 2026 · Target: **rebrand done and vetted by Mon 14 Dec
 - 15 Dec 2026: About done (Version C intro in `content/about.ts`, 1–2 marketing bullets per role, India Today = Cosmopolitan India, marketing-first Skills without Competitive Analysis, Google certificate first). Four link pictures redrawn. CLAUDE.md, VISION.md, templates and all DESIGN.md copies updated (claude.ai Project copy is Laavanya's). Only deliberate "Product Manager" left on the site: the Airtel role and the product case-study PDFs. The ID card PDFs still say "Product Manager | Creative" (Stage 3). Committed, not pushed.
 - 15 Dec 2026 (later): Laavanya's new ID card PDFs ("Product Marketing & Growth", day and night) swapped in after a privacy check. Stage 1 pushed live. Next: Stage 2.
 - 15 Dec 2026 (Stage 2): Airtel fixes applied. 49.81% labelled as prototype vs live app, with an Outcome paragraph (267s to 134s, live app's loading and freezing named as part of the gap). Learnings no longer list prototype testing as a next step. One caption toned down (redesign reaches processing in 5 screens vs 6; no larger claim). 267 s confirmed as the live app's mean (267 to 134 s = 49.81%); "median" corrected to "mean". Outcome line uses Laavanya's wording, with the loading and freezing caveat kept.
+- 15 Dec 2026 (vetting): Airtel −35% target box replaced by "134 seconds: mean recharge time in the redesigned prototype"; last "median" in Outcome now "mean". UPI role "Product Analyst (Simulated)"; reversal-rate guardrail shows 1.23%. "PM Takeaway(s)" headings now "Key Takeaways & …" on both (and in both project.md). UPI timeline left as "2 weeks" until Laavanya gives a month. Laavanya's PDF fixes: Airtel case study p.13 says eight participants but lists 3+4+3=10; UPI recommendation PDF overclaims idempotency, divides by "eligible first-attempt failures" (should be all eligible retries), writes 2.30% for 2.30 pp, and has the phrase "seeking further probe thence improvement"; Airtel 1-Pager says "college scholar" and may lack ₹ before 50-100.

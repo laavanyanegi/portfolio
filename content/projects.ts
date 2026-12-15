@@ -35,7 +35,7 @@ export const projects: Project[] = [
       { label: "Reduction in mean recharge time, redesigned prototype vs the live app (8 users)", value: "49.81%" },
       { label: "Observed mean recharge time (live app)", value: "~267 seconds" },
       { label: "Usability observations", value: "8 users" },
-      { label: "Transaction-time improvement target", value: "−35%" },
+      { label: "Mean recharge time in the redesigned prototype", value: "134 seconds" },
     ],
     sections: [
       {
@@ -112,10 +112,10 @@ export const projects: Project[] = [
       },
       {
         heading: "Outcome",
-        body: "The project resulted in a research-backed product redesign, prioritised feature requirements, user journey maps, a PRD and an interactive prototype.\n\nIn guerrilla usability testing across 8 users, the redesign achieved a 49.81% reduction in mean recharge time on task, from 267 seconds in the live app to 134 seconds in the prototype. The live app's slow loading and screen freezing are part of that gap, so this is early usability evidence, not a production result.\n\nProposed success measures include reducing median transaction time, improving first-attempt payment completion and increasing returning-user engagement. The project uses a 35% transaction-time improvement target, which requires a clearly defined measurement baseline and calculation method before being treated as a formal KPI.\n\nThese are proposed targets, not measured post-launch results. The redesign has not been implemented or tested in production.",
+        body: "The project resulted in a research-backed product redesign, prioritised feature requirements, user journey maps, a PRD and an interactive prototype.\n\nIn guerrilla usability testing across 8 users, the redesign achieved a 49.81% reduction in mean recharge time on task, from 267 seconds in the live app to 134 seconds in the prototype. The live app's slow loading and screen freezing are part of that gap, so this is early usability evidence, not a production result.\n\nProposed success measures include reducing mean transaction time, improving first-attempt payment completion and increasing returning-user engagement. The project uses a 35% transaction-time improvement target, which requires a clearly defined measurement baseline and calculation method before being treated as a formal KPI.\n\nThese are proposed targets, not measured post-launch results. The redesign has not been implemented or tested in production.",
       },
       {
-        heading: "PM Takeaways & Learnings",
+        heading: "Key Takeaways & Learnings",
         body: "The project reinforced the importance of examining the complete transaction journey rather than optimising individual screens. Payment experiences require particular attention to system feedback, failure recovery and the distinction between payment completion and successful card synchronisation.\n\nWith further time, I would expand usability testing across a wider range of commuter segments, track where users drop off in the recharge journey and establish measurable baselines for each proposed success metric.",
       },
       {
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     status: "published",
     order: 2,
     company: "SchnellPe (Fictional Fintech Case Study)",
-    role: "Product Analyst",
+    role: "Product Analyst (Simulated)",
     timeline: "2 weeks",
     team: "Simulated solo portfolio project",
     tools: "MySQL 8, Microsoft Excel, Power BI",
@@ -262,7 +262,7 @@ export const projects: Project[] = [
             items: [
               "Primary metric: Retry Recovery Rate = successfully recovered eligible transactions ÷ total eligible retry transactions. Baseline: 29.47% (94 of 319).",
               "Guardrail: duplicate payment or duplicate debit rate.",
-              "Guardrail: reversal rate.",
+              "Guardrail: reversal rate (current: 1.23%).",
               "Guardrail: time taken to reach a final transaction outcome.",
             ],
           },
@@ -287,7 +287,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "PM Takeaway & Next Steps",
+        heading: "Key Takeaways & Next Steps",
         body: "This project strengthened my ability to distinguish transaction-level and attempt-level metrics, validate SQL outputs, build analytical dashboards and translate findings into measurable product decisions.\n\nNext, I would validate the identified patterns using production data, investigate underlying failure causes and test the proposed retry improvements.",
       },
       {
