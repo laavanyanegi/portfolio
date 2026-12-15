@@ -2,6 +2,11 @@ import type { About } from "@/lib/types";
 
 // Source: resume + project-assets/other-section-details.md.
 export const about: About = {
+  // Version C, chosen by Laavanya 2026-12-15. Marketing-led, enthusiast framing, light product mention.
+  intro: [
+    "I started in digital media, shaping stories for newsrooms and a radio station, and kept noticing that the stories that grew were built on a real understanding of the audience. That curiosity is taking me into marketing strategy, with a focus on product marketing and growth: understanding customers, telling a product's story clearly and growing its reach. My case studies add a product lens, and an interest in how products grow.",
+    "Beyond work, I'm a storyteller at heart. I speak Hindi, English and Garhwali, with German on the way.",
+  ],
   // To update the CV: replace public/laavanya-negi-resume.pdf. Never publish one with a phone number or address.
   resume: { href: "/laavanya-negi-resume.pdf", fileName: "Resumé-Laavanya_Negi.pdf", label: "Download resume" },
   experience: [
@@ -11,9 +16,8 @@ export const about: About = {
       location: "Noida",
       period: "Jan 2025 – Sept 2026",
       highlights: [
-        "Contributed to CMS usability testing and iterative product improvements; onboarded and trained 12+ authors.",
-        "Used GA4, Google Sheets, Chartbeat and CoreAxis to analyse pageviews, lifting average scroll depth from 4 to 12 seconds.",
-        "Accredited in Advanced SEO, Creative Writing and Advance Quality Check (in-house training).",
+        "Drove 16M+ page views in two months with a self-led editorial and content strategy.",
+        "Tripled average scroll depth time, from 4 to 12 seconds, over six months.",
       ],
     },
     {
@@ -21,10 +25,7 @@ export const about: About = {
       org: "India Today",
       location: "Noida",
       period: "Sept 2024 – Dec 2024",
-      highlights: [
-        "Supported editorial operations through research, content preparation and publication coordination across 7+ print assignments.",
-        "Researched artists, made youth magazine visuals in Photoshop and InDesign, and kept structured research notes.",
-      ],
+      highlights: ["Produced research and visuals for 7+ print assignments for Cosmopolitan India, a lifestyle magazine."],
     },
     {
       title: "Content Intern",
@@ -32,8 +33,8 @@ export const about: About = {
       location: "Noida",
       period: "May 2024 – Aug 2024",
       highlights: [
-        "Built SEO-led organic content strategy for the Indie'N Folk Project, growing YouTube views from 690K to 1M in 2 months.",
-        "Coordinated scripting, editing and scheduling for interview series with artists including Daler Mehndi, Kavita Seth and King.",
+        "Grew organic YouTube views 45%, from 690K to 1M in 60 days, with an SEO-led content strategy.",
+        "Ran a producer's workload end to end for an artist interview series featuring Daler Mehndi and Kavita Seth.",
       ],
     },
     {
@@ -41,10 +42,7 @@ export const about: About = {
       org: "ASER Centre",
       location: "Delhi",
       period: "July 2023 – Aug 2023",
-      highlights: [
-        "Turned field-level education survey data from government reports into publication-ready content for the 'Beyond Basics' campaign.",
-        "Supported report preparation and quality checks across research outputs.",
-      ],
+      highlights: ["Turned education survey data into campaign content for “Beyond Basics”."],
     },
     {
       title: "Marketing Intern",
@@ -52,7 +50,7 @@ export const about: About = {
       location: "Delhi",
       period: "June 2023 – July 2023",
       highlights: [
-        "Ran an SEO-led content strategy for an agritech company, contributing to a 12% rise in website traffic in 2 months.",
+        "Lifted website traffic 12% in two months with an SEO-led content plan for an agritech brand.",
       ],
     },
     {
@@ -61,7 +59,7 @@ export const about: About = {
       location: "Gurugram",
       period: "Jan 2023 – Apr 2023",
       highlights: [
-        "Managed Instagram and LinkedIn content and creatives, and tracked campaigns in an Excel content calendar.",
+        "Ran Instagram and LinkedIn content and creatives, and planned campaigns in a content calendar.",
       ],
     },
   ],
@@ -135,37 +133,39 @@ export const about: About = {
       summary: "Managed campaign documentation, joined welfare drives and supported cross-team coordination.",
     },
   ],
+  // Marketing first, product near the end (rebrand, approved by Laavanya 2026-12-15).
   skills: [
     {
-      category: "Product",
-      items: [
-        "Product Strategy",
-        "Product Analytics",
-        "User Research",
-        "Writing PRDs",
-        "Growth Strategy",
-        "GTM Strategy",
-        "Agile Methodologies",
-        "Scrum",
-        "Prototyping",
-      ],
+      category: "Product Marketing",
+      items: ["Go-to-Market Strategy", "Positioning & Messaging", "Customer Research"],
     },
-    { category: "Analytics", items: ["MySQL 8", "GA4", "Excel / Google Sheets", "Power BI"] },
-    { category: "Design", items: ["Figma", "Framer", "Miro", "draw.io", "Canva"] },
-    { category: "GenAI", items: ["Claude", "ChatGPT", "Gemini", "Lovable AI", "Notion AI"] },
-    { category: "Tools", items: ["Google Workspace", "MS Office", "Adobe CC"] },
+    {
+      category: "Growth",
+      items: ["Growth Strategy", "SEO", "Content Strategy", "Social Media Marketing", "Audience Analytics"],
+    },
+    { category: "Brand", items: ["Storytelling", "Copywriting", "Editorial Writing", "Campaign Design"] },
+    { category: "Analytics", items: ["GA4", "Chartbeat", "Excel / Google Sheets", "Power BI", "MySQL 8"] },
+    { category: "Design", items: ["Canva", "Adobe CC", "Figma", "Framer", "Miro", "draw.io"] },
+    {
+      category: "AI & Tools",
+      items: ["Claude", "ChatGPT", "Gemini", "Lovable AI", "Notion AI", "Google Workspace", "MS Office"],
+    },
+    {
+      category: "Product",
+      items: ["Product Strategy", "Product Analytics", "Writing PRDs", "Prototyping", "Agile & Scrum"],
+    },
     { category: "Languages", items: ["Hindi", "English", "German (A2)", "Garhwali (Native)"] },
   ],
   certificates: [
     {
-      title: "UI/UX Designer Professional Certificate",
-      org: "IBM",
-      period: "2026",
-    },
-    {
       title: "Fundamentals of Digital Marketing",
       org: "Google",
       period: "2024",
+    },
+    {
+      title: "UI/UX Designer Professional Certificate",
+      org: "IBM",
+      period: "2026",
     },
     { title: "Claude Code 101", org: "Claude Academy", period: "2026" },
     { title: "Introduction to Feature Journalism", org: "University of Cape Town", period: "2024" },

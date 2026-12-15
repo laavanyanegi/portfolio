@@ -4,7 +4,7 @@ version: 1.0
 updated: 2026-12-11
 theme: light
 owner: Laavanya Negi
-purpose: Design reference for Laavanya Negi's product / UX design portfolio website
+purpose: Design reference for Laavanya Negi's product marketing and growth portfolio website
 source: Laavanya Negi DS Lite design system board
 tokens:
   color:
@@ -86,7 +86,7 @@ tokens:
 
 # DESIGN.md — Laavanya Negi DS Lite
 
-This is the design reference for Laavanya Negi's product and UX design portfolio. Follow it exactly when you design or build any page, component or asset for the site. If a request needs something this file doesn't define, use the closest existing token and say so. Don't invent new colours, fonts, sizes or shadows.
+This is the design reference for Laavanya Negi's product marketing and growth portfolio. Follow it exactly when you design or build any page, component or asset for the site. If a request needs something this file doesn't define, use the closest existing token and say so. Don't invent new colours, fonts, sizes or shadows.
 
 ---
 

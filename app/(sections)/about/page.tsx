@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 function Timeline({ items, label }: { items: TimelineEntry[]; label: string }) {
-  if (items.length === 0) return <ComingSoon>Coming soon.</ComingSoon>;
+  if (items.length === 0) return <ComingSoon />;
   return (
     <ol aria-label={label} className="relative ml-2 border-l-2 border-accent pl-6">
       {items.map((e) => (
@@ -43,17 +43,9 @@ export default function AboutPage() {
     <>
       <PageTitle>About</PageTitle>
       <div className="max-w-prose space-y-4 leading-relaxed">
-        <p>
-          I am a product-minded professional who likes turning user friction into better experiences. Two years in
-          digital media taught me how people use platforms and how data shows what to fix. I bring user research,
-          prioritisation, PRD writing, analytics and prototyping to the problems I take on, with a particular interest
-          in learning consumer behaviour and strategising product growth through a user-first approach.
-        </p>
-        <p>
-          Away from work, I am a storyteller at heart: I write in the after hours and exercise my creative juices. I
-          speak Hindi, English and Garhwali, am learning German, and enjoy volunteering and community work. Curious by
-          habit, I am happiest when learning a new skill and building something people actually enjoy using.
-        </p>
+        {about.intro.map((para) => (
+          <p key={para}>{para}</p>
+        ))}
       </div>
       <a
         href={about.resume.href}

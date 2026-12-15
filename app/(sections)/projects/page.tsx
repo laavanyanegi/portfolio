@@ -22,11 +22,11 @@ export default async function ProjectsPage() {
     <>
       <PageTitle>Projects</PageTitle>
 
-      <SectionHeading>Case studies</SectionHeading>
+      <SectionHeading>Case Studies</SectionHeading>
       {visibleProjects.length === 0 ? (
-        <ComingSoon>Case studies under construction.</ComingSoon>
+        <ComingSoon />
       ) : (
-        <ScrollRow label="Case studies">
+        <ScrollRow label="Case Studies">
           {visibleProjects.map((p) => {
             const body = (
               <>
@@ -61,7 +61,7 @@ export default async function ProjectsPage() {
                     </div>
                   </dl>
                 ) : (
-                  <UnderConstruction>Case study under construction.</UnderConstruction>
+                  <UnderConstruction />
                 )}
               </>
             );
@@ -80,12 +80,12 @@ export default async function ProjectsPage() {
         </ScrollRow>
       )}
 
-      <SectionHeading>Artefacts</SectionHeading>
-      <ComingSoon>Artefacts under construction.</ComingSoon>
+      <SectionHeading>Campaigns &amp; Artefacts</SectionHeading>
+      <ComingSoon />
 
       <SectionHeading>Blogs</SectionHeading>
       {blogs.length === 0 ? (
-        <ComingSoon>Articles coming soon.</ComingSoon>
+        <ComingSoon />
       ) : (
         <ScrollRow label="Blogs">
           {blogs.map((b) => (

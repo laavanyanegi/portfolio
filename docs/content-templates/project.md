@@ -57,7 +57,7 @@ cover:            # top-of-page image, wide
 <!-- Results with numbers where possible. Qualitative wins count too. -->
 
 ## What I learned / would do differently
-<!-- Shows PM maturity: reflection, next steps. -->
+<!-- Shows maturity: reflection, next steps. -->
 
 ## Image captions
 <!-- filename: caption (one per line) -->

@@ -14,6 +14,7 @@
 | 8 | Optimisation: measure, speed fixes, analytics, share images, entrance speed-up | Sonnet | ✅ done 2026-12-02 (see the last session-log entries, summary at the end) |
 | 9 | Polish: first-visit freeze, link pictures, design system sync | Sonnet | ✅ done 2026-12-11 (session log, last entries) |
 | 10 | Upkeep: Medium posts kept for good, knock button's spoken name | Sonnet | ✅ done 2026-12-12 (session log, last entries) |
+| 11 | Rebrand to Product Marketing & Growth (`docs/REBRAND.md`) | Opus | Stage 1 done locally 2026-12-15, not yet live |
 | ∞ | Ongoing content: projects, blogs | Haiku/Sonnet | — |
 
 **Naming note:** the log below is history. Later changes renamed **Work → Projects** (`/projects`), removed the **Creatives** section and deleted the **`/lab`** test page. Read old "Work", "Creatives" and "/lab" mentions with that in mind. Current structure: Projects, About, Contact.
@@ -310,3 +311,14 @@ _(each phase appends: date, what was done, anything left over)_
 - **Working on this repo now:** the job commits to `main` by itself, so `git pull` first.
 - **Not verified:** the job's daily timer has not fired yet (its first run was started by the push). If GitHub emails that "Save Medium posts" failed, check that run's log. Still no test on a real phone.
 - **Next:** ongoing content (projects, blogs), per the roadmap. New Medium posts need no work.
+
+### 2026-12-14/15: Rebrand, Stage 1 (Product Marketing & Growth)
+- Plan and checklist: `docs/REBRAND.md` (Laavanya's file; read it first in rebrand sessions).
+- **Tagline** is "Product Marketing & Growth" everywhere (site title, `jobTitle`, descriptions, share alt texts, hidden home heading, home name box, ID card). Laavanya dropped "| Creative" on 12-14.
+- **Placeholders (rule changed):** desk animation plus one "Under construction" tag (`site.placeholderTag`), no sentence; "Fresh pixels loading…" removed. CLAUDE.md updated.
+- **Projects:** sections are Case Studies, Campaigns & Artefacts, Blogs. Airtel: role "Associate Product Manager (Simulated)", team "Solo simulated project…", 49.81% labelled "prototype test, 8 users".
+- **About:** intro moved to `content/about.ts` (`about.intro`), Version C chosen by Laavanya; each role cut to 1–2 marketing and growth bullets (India Today work was for Cosmopolitan India); Skills marketing first (Product Marketing, Growth, Brand, Analytics, Design, AI & Tools, then Product, Languages), skills confirmed by her; Google Digital Marketing certificate first. No headline number tiles (her call).
+- **Link pictures** redrawn: home and the Projects/About/Contact pictures keep the same room shots, with the dark left panel rebuilt (headless Chrome, site fonts). Old copies only in that session's scratchpad. Case-study pictures unchanged (Airtel's banner says "Product Management | UX Case Study" on purpose).
+- **Notes:** CLAUDE.md (positioning paragraph), VISION.md, content templates, DESIGN.md "purpose" line in the repo, the assets folder and the PORTFOLIO-DS artifact. The claude.ai Project copy is Laavanya's to update.
+- **Checked:** build and lint pass; preview at desktop and phone size; no private details; built pages contain "Product Manager" only in the Airtel role. Not checked: a real phone.
+- **Still says Product Manager:** the ID card PDFs ("Product Manager | Creative", new ones due from Laavanya), the product case-study PDFs (on purpose).

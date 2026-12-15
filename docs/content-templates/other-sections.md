@@ -10,7 +10,7 @@
   company:
   location:
   dates:            # e.g. Jan 2024 – Present
-  highlights:       # 2–3 bullet achievements, PM-flavoured
+  highlights:       # 1–2 crisp bullets, marketing and growth-focused, with a number where there is one
     -
 
 ## ABOUT: EDUCATION

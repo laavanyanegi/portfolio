@@ -1,8 +1,8 @@
 # VISION: Laavanya Negi Portfolio
 
 ## 1. Goal and audience
-- **Who:** Laavanya Negi, a career switcher from digital media (~21 months) to **Product Manager**. Based in DEL/BLR.
-- **Audience:** hiring managers first. Projects are reachable in one click from home, and every page works as a direct link.
+- **Who:** Laavanya Negi, a career switcher from digital media (~21 months) into **marketing strategy**: product marketing, growth and brand. Tagline "Product Marketing & Growth". Product case studies stay to show analytical strength; product is a light mention only. Based in DEL/BLR. (Repositioned from Product Manager in Dec 2026; see `docs/REBRAND.md`.)
+- **Audience:** hiring managers and recruiters for marketing roles first (B2B, Big Tech and tech startups, then D2C; fintech welcome). Projects are reachable in one click from home, and every page works as a direct link.
 - **Personality:** the site *is* her room. Visitors knock, get welcomed in, and explore. The entrance gives the site its meaning, so it is not skippable from `/`. Deep links skip it.
 
 ## 2. Visual style
@@ -87,7 +87,7 @@ Floating labels for each section bob gently at their spots and are clickable. Th
 
 ## 7. ID card overlay
 - Opened from `@laavanyanegi` (desktop) or the ID icon (mobile). It drops down from the top on a **lanyard clip** and dims the background.
-- **Left:** headshot. **Right:** **LAAVANYA NEGI** (pixel font, the only pixel text on the card) with **Product Manager & Creative** under it (never wider than the name), then a boxed list: **City:** DEL/BLR, **Email:** (mailto link), **Languages:** Hindi, English, German (A2), Garhwali (Native), a dividing line, and **Connect** with a link icon. Everything except the name is in the standard font. Redone 2026-12-02 from Laavanya's sketch.
+- **Left:** headshot. **Right:** **LAAVANYA NEGI** (pixel font, the only pixel text on the card) with **Product Marketing & Growth** under it (never wider than the name), then a boxed list: **City:** DEL/BLR, **Email:** (mailto link), **Languages:** Hindi, English, German (A2), Garhwali (Native), a dividing line, and **Connect** with a link icon. Everything except the name is in the standard font. Redone 2026-12-02 from Laavanya's sketch.
 - **Connect:** a hyperlink to https://laavanyanegi.carrd.co.
 - **Download icon** next to the card, which downloads a PDF of the ID card (Laavanya's own PDFs: `public/id-card-light.pdf` in day mode, `public/id-card-dark.pdf` in night mode).
 - **Grey ✕ button outside the card.** It closes the overlay and returns to the current page. A click outside the card and the Esc key also close it.

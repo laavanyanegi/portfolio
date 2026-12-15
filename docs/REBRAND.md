@@ -1,0 +1,104 @@
+# Portfolio rebrand: progress and to-dos
+
+Last updated: Sun 13 Dec 2026 · Target: **rebrand done and vetted by Mon 14 Dec 2026**
+
+## Order of work
+1. Rebrand
+2. Quality check of the existing projects
+3. Finish off assets
+4. Upload marketing case studies
+
+## How to use this file (for Claude Code)
+- Save it as `docs/REBRAND.md` in the portfolio repo and read it at the start of the session.
+- Run `git pull` first. Ask before building. Explain choices in plain language.
+- Tick items as they are done and add a line to the log at the bottom.
+- Preview locally, run `npm run build` and `npm run lint`, and push only after Laavanya approves (a push to `main` goes live).
+- Do not add new cards or entries to any section, including placeholders.
+- Do not give resume feedback. Laavanya will ask for it after the first marketing case study is live.
+
+## Positioning
+- **Core identity:** Marketing Strategy (the overarching discipline), with three branches:
+  - **Product Marketing:** customer insights, positioning, product value
+  - **Growth:** acquisition, analytics, experimentation
+  - **Brand:** identity, messaging, storytelling
+- **Tagline (confirmed):** `Product Marketing & Growth`, to serve both PMM and the later PM move. ("| Creative" dropped 14 Dec; the ID card is one line again.)
+- **Placeholders (14 Dec):** desk animation plus an "Under construction" tag only, no sentence.
+- **Path:** Marketing → Growth → PMM + Brand roles, then MBA, then Product Management.
+- **First roles:** Marketing Associate, or any role bridging content to marketing.
+- **Industries:** B2B, Big Tech and tech startups first; D2C second; fintech welcome.
+- **On the site:** light PM mention only ("interest in how products grow"). No MBA mention. No availability, relocation or work-mode details (LinkedIn only).
+- Product case studies stay, to show technical and analytical strength.
+- **Reference resume** (received 13 Dec, not for upload): keep site wording, titles and company names consistent with it.
+
+## Do not change
+- UI, design system, website architecture, entrance and room.
+- Case study content and order, apart from the two Airtel edits in Stage 1.
+
+## Stage 1: rebrand (by Monday)
+
+### Positioning text
+- [x] `content/site.ts`: title, jobTitle, tagline, description, share picture alt text, page descriptions
+- [x] `app/page.tsx`: hidden heading and intro (hardcoded "Product Manager")
+- [x] `app/opengraph-image.alt.txt`
+
+### Images and ID card layout
+- [x] Redraw `app/opengraph-image.jpg` and `public/share/{projects,about,contact}.jpg` (role is baked into the picture)
+- [x] Check both case study `share.jpg` files for old role text
+- [x] ID card: title over two lines (`components/ui/IdCardOverlay.tsx` keeps it on one line today)
+
+### About page
+- [x] Short intro built on Marketing Strategy and its three branches, product as a closing strength (text is in `app/(sections)/about/page.tsx`; move it to `content/`)
+- [x] Keep all six roles, shorten each to 1–2 bullets
+- [x] ~~Two headline numbers near the top~~ (dropped by Laavanya 15 Dec; the numbers stay in the bullets), reusing the existing metric tile style: **16M+ page views in 2 months**, **690K → 1M YouTube views in 60 days** (cleared to publish)
+- [x] Jagran: 16M+ page views in two months (Apr–May 2025), own editorial strategy and content
+- [x] Jagran: average scroll depth time from 4 to 12 seconds (monthly metric, raised over 6 months through content strategy)
+- [x] HT Media / Fever FM: title stays **Content Intern**; handled the producer's work end to end; organic YouTube views up 45%, 690K → 1M in 60 days
+- [x] Skills, in order: Product marketing, Growth, Brand, Analytics, Creative and design, AI and tools
+- [x] Certificates: Google Digital Marketing first
+
+### Projects page
+- [x] Sections in order: **Case Studies**, **Campaigns & Artefacts**, **Blogs**
+- [x] Rename the existing middle placeholder: "Campaigns & artefacts under construction."
+- [x] Update the Projects page description to match
+
+### Airtel (only these two edits for now)
+- [x] `content/projects.ts`: add "prototype test" beside 49.81% wherever it appears, e.g. "Reduction in mean recharge time-on-task (prototype test, 8 users)"
+- [x] `content/projects.ts`: role **Associate Product Manager (Simulated)**; team line starts "Solo simulated project"
+
+### Project notes (so later sessions don't revert to PM)
+- [x] `CLAUDE.md` and `docs/VISION.md`: audience and positioning
+- [x] `docs/DESIGN.md` "purpose" line, and its other copies (assets folder, PORTFOLIO-DS artifact, claude.ai Project)
+
+### Check before going live
+- [x] Search the whole repo for "Product Manager"; keep only deliberate uses
+- [x] No phone number, address, date of birth or gender published
+- [ ] Day and night, desktop and a real phone
+- [ ] After going live, refresh link previews with LinkedIn Post Inspector
+- [ ] LinkedIn headline and site say the same thing
+
+## Stage 2: quality check of existing projects
+**When Stage 1 is finished, remind Laavanya, starting with Airtel.**
+- [ ] **Airtel fixes, done together.**
+  - The 49.81% compares a prototype with the live app, which had loading and freezing problems. Make that clear.
+  - The learnings section still lists prototype testing as a next step. Correct it.
+  - The galleries show one screen fewer after the redesign. Do not claim more than that.
+- [ ] Vet both product case studies.
+
+## Stage 3: finish off assets
+- [ ] New ID card PDFs, day and night (**from Laavanya**; the current downloads still say "Product Manager")
+- [ ] Update the Carrd page (**Laavanya**)
+- [ ] Upload the final resume (**from Laavanya**, no phone number). The current one stays until then.
+- [ ] Streamline the About section.
+
+## Stage 4: marketing case studies
+- [ ] B2B SaaS Growth & Performance Marketing Strategy
+- [ ] Consumer Technology Brand Positioning & Integrated Marketing Strategy
+- [ ] Add deliverables as they are built, including campaign work and product artefacts.
+- [ ] After the first one is live, Laavanya reworks her resume and asks for feedback.
+- Ongoing: marketing and product posts on Medium (they appear on the site automatically).
+
+## Log
+- 12 Dec 2026: Positioning discussed and this plan written. No site changes yet.
+- 13 Dec 2026: Positioning, order of work and open questions settled. No site changes yet.
+- 14 Dec 2026: Stage 1 simple swaps done locally (tagline, titles, descriptions, ID card two lines, home name box splits on phones, Projects section names, two Airtel edits). Build and lint pass. Not committed or pushed. Next: About drafts, then pictures.
+- 15 Dec 2026: About done (Version C intro in `content/about.ts`, 1–2 marketing bullets per role, India Today = Cosmopolitan India, marketing-first Skills without Competitive Analysis, Google certificate first). Four link pictures redrawn. CLAUDE.md, VISION.md, templates and all DESIGN.md copies updated (claude.ai Project copy is Laavanya's). Only deliberate "Product Manager" left on the site: the Airtel role and the product case-study PDFs. The ID card PDFs still say "Product Manager | Creative" (Stage 3). Committed, not pushed.

@@ -18,9 +18,9 @@ export const projects: Project[] = [
     status: "published",
     order: 1,
     company: "Airtel Payments Bank | Airtel Thanks App",
-    role: "Product Manager",
+    role: "Associate Product Manager (Simulated)",
     timeline: "June-October 2026 (4 months)",
-    team: "Independently conducted; user research included 8 usability observations and 3 interviews",
+    team: "Solo simulated project; user research included 8 usability observations and 3 interviews",
     tools: "Figma, Miro, GitHub, Product Documentation",
     problem:
       "The Airtel Thanks app's NCMC recharge experience presents discoverability, navigation, loading and transaction-status challenges.",
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     cover: `${A}/banner.webp`,
     share: `${A}/share.jpg`,
     metrics: [
-      { label: "Reduction in mean recharge time-on-task (8 users)", value: "49.81%" },
+      { label: "Reduction in mean recharge time-on-task (prototype test, 8 users)", value: "49.81%" },
       { label: "Observed median recharge time", value: "~267 seconds" },
       { label: "Usability observations", value: "8 users" },
       { label: "Transaction-time improvement target", value: "−35%" },

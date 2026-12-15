@@ -26,10 +26,12 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
       />
       {/* name stays for screen readers and search; visitors see the handle + ID card instead */}
-      <h1 className="sr-only-text">Laavanya Negi, Product Manager</h1>
+      <h1 className="sr-only-text">
+        {site.name}, {site.jobTitle}
+      </h1>
       <p className="sr-only-text">
-        Laavanya Negi is a Product Manager based in Delhi and Bengaluru. Use the section links to read her projects,
-        background and contact details.
+        {site.name} works in product marketing and growth, based in Delhi and Bengaluru. Use the section links to read
+        her projects, background and contact details.
       </p>
     </>
   );

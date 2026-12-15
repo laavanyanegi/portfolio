@@ -1,6 +1,8 @@
 # Laavanya Negi — Portfolio
 
-Hiring-manager-first PM portfolio set inside a pixel-art 3D version of Laavanya's bedroom. Visitors knock, enter, and open sections (Projects, About, Contact) from the room.
+Hiring-manager-first portfolio for Product Marketing & Growth roles, set inside a pixel-art 3D version of Laavanya's bedroom. Visitors knock, enter, and open sections (Projects, About, Contact) from the room.
+
+**Positioning (rebrand, Dec 2026; details in `docs/REBRAND.md`):** marketing strategy, with three branches: product marketing, growth and brand. Tagline "Product Marketing & Growth". She is moving into marketing from digital media: write her as an enthusiast building these skills, not a seasoned professional. Product case studies stay to show analytical strength, but product is a light mention only ("an interest in how products grow"). Do not reposition the site as Product Manager again, and never mention an MBA, availability, relocation or work mode.
 
 ## Read at session start
 - `docs/PROGRESS.md`: what's done, decisions, what's next. Always read.
@@ -38,7 +40,7 @@ Windows, PowerShell 5.1: chain commands with `;`, because `&&` does not work.
 - One persistent `<Canvas>` in the root layout, loaded client-only. Page content must render and be readable without WebGL.
 - Deep links (e.g. `/projects`) skip the entry sequence. The entry plays from `/` once per session.
 - Every page has its own link picture (1200×630 JPG). A published project needs `share` (`public/case-studies/<folder>/share.jpg`, made from its banner); the build fails without it. Section pages use `site.sharePictures`, home uses `app/opengraph-image.jpg`. A new page gets its own through `sharePicture` (`lib/share.ts`).
-- Placeholders ("coming soon" areas) always use one template: the pixel desk animation, a line "<Thing> under construction.", then the caption "Fresh pixels loading…" (`site.placeholderCaption`). Components: `ComingSoon` for a box, `Thumb art` + `UnderConstruction` for a card (`components/sections/parts.tsx`). No "Problem / Decision / Outcome: Coming soon" filler.
+- Placeholders ("coming soon" areas) always use one template: the pixel desk animation and one small tag, "Under construction" (`site.placeholderTag`). No sentence about what is coming (Laavanya's call, 2026-12-14). Components: `ComingSoon` for a box, `Thumb art` + `UnderConstruction` for a card (`components/sections/parts.tsx`). No "Problem / Decision / Outcome: Coming soon" filler.
 - Whenever Laavanya starts working on a new project, add a placeholder card for it in the matching Projects category (`status: "in-progress"` in `content/projects.ts`, using the placeholder template). When it is ready, flip it to `published`. Case studies are sorted newest first: the highest `order` number shows first, so each new project gets the next number up.
 - Respect `prefers-reduced-motion`. No sound anywhere. Haptics: one short vibration on mobile only.
 - Accessibility: semantic HTML, keyboard reachable, alt text, AA contrast in day and night.

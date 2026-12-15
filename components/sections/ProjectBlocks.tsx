@@ -222,7 +222,7 @@ export default function ProjectBlocks({ blocks }: { blocks: ProjectBlock[] }) {
           case "placeholder":
             return (
               <div key={i} className="my-4">
-                <ComingSoon>{b.text}</ComingSoon>
+                <ComingSoon />
               </div>
             );
         }

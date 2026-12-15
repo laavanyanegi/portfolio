@@ -64,7 +64,7 @@ export default function PaintWarmUp({ picture }: { picture?: string }) {
       >
         <div className="mx-auto max-w-5xl px-4 py-8 md:px-10 md:py-12">
           <PageTitle>Projects</PageTitle>
-          <SectionHeading>Case studies</SectionHeading>
+          <SectionHeading>Case Studies</SectionHeading>
           <ScrollRow label="Sample">
             {picture && (
               <li className={card}>
@@ -83,11 +83,11 @@ export default function PaintWarmUp({ picture }: { picture?: string }) {
             )}
             <li className={card}>
               <Thumb label="Coming soon" art />
-              <UnderConstruction>Sample under construction.</UnderConstruction>
+              <UnderConstruction />
             </li>
           </ScrollRow>
-          <SectionHeading>Artefacts</SectionHeading>
-          <ComingSoon>Sample under construction.</ComingSoon>
+          <SectionHeading>Campaigns &amp; Artefacts</SectionHeading>
+          <ComingSoon />
         </div>
       </div>
     </div>

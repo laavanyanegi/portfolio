@@ -80,6 +80,8 @@ export type TimelineEntry = {
 };
 
 export type About = {
+  /** The intro at the top of the About page, one string per paragraph. */
+  intro: string[];
   /** The downloadable CV. `fileName` is what the visitor's saved copy is called. */
   resume: { href: string; fileName: string; label: string };
   experience: TimelineEntry[];

@@ -74,21 +74,14 @@ export function Thumb({ label, art = false }: { label: string; art?: boolean }) 
 /**
  * THE PLACEHOLDER TEMPLATE (Laavanya's standing choice; use it whenever a placeholder is added):
  *   1. the pixel desk animation (PlaceholderArt)
- *   2. a line saying what is coming, written "<Thing> under construction."  e.g. "Artefacts under construction."
- *   3. the pixel caption from site.placeholderCaption ("Fresh pixels loading…")
- * Big dashed box: <ComingSoon>. Card on a row: <Thumb art /> + <UnderConstruction>.
+ *   2. one small tag, site.placeholderTag ("Under construction"). No sentence about what is coming.
+ * Big dashed box: <ComingSoon />. Card on a row: <Thumb art /> + <UnderConstruction />.
  */
-export function PlaceholderCaption() {
-  return <p className="font-pixel mt-2 text-xs uppercase tracking-wide text-primary">{site.placeholderCaption}</p>;
-}
-
-/** The text part of the template, for use inside a card (below its <Thumb art />). */
-export function UnderConstruction({ children }: { children: ReactNode }) {
+export function UnderConstruction() {
   return (
-    <>
-      <p className="mt-2 text-sm text-muted">{children}</p>
-      <PlaceholderCaption />
-    </>
+    <span className="font-pixel mt-3 inline-block rounded-sm border border-strong bg-subtle px-2 py-1 text-xs uppercase tracking-wide text-primary">
+      {site.placeholderTag}
+    </span>
   );
 }
 
@@ -123,12 +116,11 @@ export function ArrowUpRight() {
   return <Icon name="arrow-up-right" size={16} />;
 }
 
-export function ComingSoon({ children }: { children: ReactNode }) {
+export function ComingSoon() {
   return (
     <div className="rounded-sm border border-dashed border-strong p-6 text-center text-muted">
-      <PlaceholderArt className="mx-auto mb-3 w-40" />
-      <p>{children}</p>
-      <PlaceholderCaption />
+      <PlaceholderArt className="mx-auto w-40" />
+      <UnderConstruction />
     </div>
   );
 }
