@@ -32,7 +32,7 @@ export const projects: Project[] = [
     cover: `${A}/banner.webp`,
     share: `${A}/share.jpg`,
     metrics: [
-      { label: "Reduction in mean recharge time-on-task (prototype test, 8 users)", value: "49.81%" },
+      { label: "Reduction in mean recharge time, redesigned prototype vs the live app (8 users)", value: "49.81%" },
       { label: "Observed median recharge time", value: "~267 seconds" },
       { label: "Usability observations", value: "8 users" },
       { label: "Transaction-time improvement target", value: "−35%" },
@@ -102,7 +102,7 @@ export const projects: Project[] = [
               shot("after-1-homescreen", 402, 874, "Redesigned Airtel Thanks home screen", "A clearer recharge entry on the home screen."),
               shot("after-2-card", 402, 945, "Redesigned card screen", "Card screen with a prominent Add Money button and renamed actions."),
               shot("after-3-add-balance", 402, 874, "Redesigned add balance screen with progress bar and quick amounts", "Progress bar at the top and ₹50, ₹100, ₹200 quick picks."),
-              shot("after-4-payment", 402, 874, "Redesigned payment screen", "Payment in the same flow, with the progress bar."),
+              shot("after-4-payment", 402, 874, "Redesigned payment screen", "Payment step, with the progress bar."),
               shot("after-5-processing", 402, 874, "Redesigned processing screen", "Processing state with clear text."),
               shot("after-6-successful", 402, 874, "Redesigned successful payment screen", "Success screen."),
               shot("after-7-unsuccessful", 402, 874, "Redesigned unsuccessful payment screen", "Failure screen, consistent with success."),
@@ -112,11 +112,11 @@ export const projects: Project[] = [
       },
       {
         heading: "Outcome",
-        body: "The project resulted in a research-backed product redesign, prioritised feature requirements, user journey maps, a PRD and an interactive prototype.\n\nProposed success measures include reducing median transaction time, improving first-attempt payment completion and increasing returning-user engagement. The project uses a 35% transaction-time improvement target, which requires a clearly defined measurement baseline and calculation method before being treated as a formal KPI.\n\nThese are proposed targets, not measured post-launch results. The redesign has not been implemented or tested in production.",
+        body: "The project resulted in a research-backed product redesign, prioritised feature requirements, user journey maps, a PRD and an interactive prototype.\n\nIn a guerrilla usability test, 8 participants completed the same recharge in the live app and in the redesigned prototype. Mean completion time fell from 267 to 134 seconds (49.81%). The live app's slow loading and screen freezing are part of that gap, so this is early usability evidence, not a production result.\n\nProposed success measures include reducing median transaction time, improving first-attempt payment completion and increasing returning-user engagement. The project uses a 35% transaction-time improvement target, which requires a clearly defined measurement baseline and calculation method before being treated as a formal KPI.\n\nThese are proposed targets, not measured post-launch results. The redesign has not been implemented or tested in production.",
       },
       {
         heading: "PM Takeaways & Learnings",
-        body: "The project reinforced the importance of examining the complete transaction journey rather than optimising individual screens. Payment experiences require particular attention to system feedback, failure recovery and the distinction between payment completion and successful card synchronisation.\n\nWith further time, I would expand usability testing across a wider range of commuter segments, validate the redesigned flow through prototype testing and establish measurable baselines for each proposed success metric.",
+        body: "The project reinforced the importance of examining the complete transaction journey rather than optimising individual screens. Payment experiences require particular attention to system feedback, failure recovery and the distinction between payment completion and successful card synchronisation.\n\nWith further time, I would expand usability testing across a wider range of commuter segments, track where users drop off in the recharge journey and establish measurable baselines for each proposed success metric.",
       },
       {
         heading: "Project Artefacts",

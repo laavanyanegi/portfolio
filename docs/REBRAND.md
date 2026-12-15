@@ -78,7 +78,7 @@ Last updated: Sun 13 Dec 2026 · Target: **rebrand done and vetted by Mon 14 Dec
 
 ## Stage 2: quality check of existing projects
 **When Stage 1 is finished, remind Laavanya, starting with Airtel.**
-- [ ] **Airtel fixes, done together.**
+- [x] **Airtel fixes, done together.** (15 Dec: wording approved by Laavanya; page and project.md updated)
   - The 49.81% compares a prototype with the live app, which had loading and freezing problems. Make that clear.
   - The learnings section still lists prototype testing as a next step. Correct it.
   - The galleries show one screen fewer after the redesign. Do not claim more than that.
@@ -103,3 +103,4 @@ Last updated: Sun 13 Dec 2026 · Target: **rebrand done and vetted by Mon 14 Dec
 - 14 Dec 2026: Stage 1 simple swaps done locally (tagline, titles, descriptions, ID card two lines, home name box splits on phones, Projects section names, two Airtel edits). Build and lint pass. Not committed or pushed. Next: About drafts, then pictures.
 - 15 Dec 2026: About done (Version C intro in `content/about.ts`, 1–2 marketing bullets per role, India Today = Cosmopolitan India, marketing-first Skills without Competitive Analysis, Google certificate first). Four link pictures redrawn. CLAUDE.md, VISION.md, templates and all DESIGN.md copies updated (claude.ai Project copy is Laavanya's). Only deliberate "Product Manager" left on the site: the Airtel role and the product case-study PDFs. The ID card PDFs still say "Product Manager | Creative" (Stage 3). Committed, not pushed.
 - 15 Dec 2026 (later): Laavanya's new ID card PDFs ("Product Marketing & Growth", day and night) swapped in after a privacy check. Stage 1 pushed live. Next: Stage 2.
+- 15 Dec 2026 (Stage 2): Airtel fixes applied. 49.81% labelled as prototype vs live app, with an Outcome paragraph (267s to 134s, live app's loading and freezing named as part of the gap). Learnings no longer list prototype testing as a next step. One caption toned down (redesign reaches processing in 5 screens vs 6; no larger claim). Open: is ~267 s a median (page) or a mean (case-study PDF)? Laavanya to confirm.
