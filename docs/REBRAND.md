@@ -85,7 +85,7 @@ Last updated: Sun 13 Dec 2026 · Target: **rebrand done and vetted by Mon 14 Dec
 - [ ] Vet both product case studies.
 
 ## Stage 3: finish off assets
-- [ ] New ID card PDFs, day and night (**from Laavanya**; the current downloads still say "Product Manager")
+- [x] New ID card PDFs, day and night (**from Laavanya**, swapped in 15 Dec)
 - [ ] Update the Carrd page (**Laavanya**)
 - [ ] Upload the final resume (**from Laavanya**, no phone number). The current one stays until then.
 - [ ] Streamline the About section.
@@ -102,3 +102,4 @@ Last updated: Sun 13 Dec 2026 · Target: **rebrand done and vetted by Mon 14 Dec
 - 13 Dec 2026: Positioning, order of work and open questions settled. No site changes yet.
 - 14 Dec 2026: Stage 1 simple swaps done locally (tagline, titles, descriptions, ID card two lines, home name box splits on phones, Projects section names, two Airtel edits). Build and lint pass. Not committed or pushed. Next: About drafts, then pictures.
 - 15 Dec 2026: About done (Version C intro in `content/about.ts`, 1–2 marketing bullets per role, India Today = Cosmopolitan India, marketing-first Skills without Competitive Analysis, Google certificate first). Four link pictures redrawn. CLAUDE.md, VISION.md, templates and all DESIGN.md copies updated (claude.ai Project copy is Laavanya's). Only deliberate "Product Manager" left on the site: the Airtel role and the product case-study PDFs. The ID card PDFs still say "Product Manager | Creative" (Stage 3). Committed, not pushed.
+- 15 Dec 2026 (later): Laavanya's new ID card PDFs ("Product Marketing & Growth", day and night) swapped in after a privacy check. Stage 1 pushed live. Next: Stage 2.

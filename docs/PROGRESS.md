@@ -14,7 +14,7 @@
 | 8 | Optimisation: measure, speed fixes, analytics, share images, entrance speed-up | Sonnet | ✅ done 2026-12-02 (see the last session-log entries, summary at the end) |
 | 9 | Polish: first-visit freeze, link pictures, design system sync | Sonnet | ✅ done 2026-12-11 (session log, last entries) |
 | 10 | Upkeep: Medium posts kept for good, knock button's spoken name | Sonnet | ✅ done 2026-12-12 (session log, last entries) |
-| 11 | Rebrand to Product Marketing & Growth (`docs/REBRAND.md`) | Opus | Stage 1 done locally 2026-12-15, not yet live |
+| 11 | Rebrand to Product Marketing & Growth (`docs/REBRAND.md`) | Opus | Stage 1 live 2026-12-15; Stage 2 (Airtel fixes) next |
 | ∞ | Ongoing content: projects, blogs | Haiku/Sonnet | — |
 
 **Naming note:** the log below is history. Later changes renamed **Work → Projects** (`/projects`), removed the **Creatives** section and deleted the **`/lab`** test page. Read old "Work", "Creatives" and "/lab" mentions with that in mind. Current structure: Projects, About, Contact.
@@ -36,7 +36,7 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 - Try the site on a real phone (entrance, first Projects opening, Contact). Not yet tested on one.
 - If DESIGN.md changes: update all three copies (assets folder, `docs/DESIGN.md`, PORTFOLIO-DS artifact) and re-check the site's exceptions with her
 - Medium: the REST API post's title is missing its opening quote mark (`Ring Ring”`); fix it on Medium and the site follows
-- Nothing else outstanding. The ID card PDFs keep "Product Manager | Creative" (her call)
+- Nothing else outstanding.
 
 ## Session log
 _(each phase appends: date, what was done, anything left over)_
@@ -321,4 +321,6 @@ _(each phase appends: date, what was done, anything left over)_
 - **Link pictures** redrawn: home and the Projects/About/Contact pictures keep the same room shots, with the dark left panel rebuilt (headless Chrome, site fonts). Old copies only in that session's scratchpad. Case-study pictures unchanged (Airtel's banner says "Product Management | UX Case Study" on purpose).
 - **Notes:** CLAUDE.md (positioning paragraph), VISION.md, content templates, DESIGN.md "purpose" line in the repo, the assets folder and the PORTFOLIO-DS artifact. The claude.ai Project copy is Laavanya's to update.
 - **Checked:** build and lint pass; preview at desktop and phone size; no private details; built pages contain "Product Manager" only in the Airtel role. Not checked: a real phone.
-- **Still says Product Manager:** the ID card PDFs ("Product Manager | Creative", new ones due from Laavanya), the product case-study PDFs (on purpose).
+- **ID card PDFs:** Laavanya supplied new day and night PDFs saying "Product Marketing & Growth" (same layout, same email and Carrd links; checked: no phone, birth date or address). They replace `public/id-card-light.pdf` and `public/id-card-dark.pdf`.
+- **Still says Product Manager (on purpose):** the Airtel role and the product case-study PDFs.
+- **Live** 2026-12-15. Laavanya to do: LinkedIn Post Inspector for each link, LinkedIn headline to match, real-phone check, claude.ai Project DESIGN.md copy. Next: Stage 2 (Airtel quality fixes).
