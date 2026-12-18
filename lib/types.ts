@@ -87,7 +87,10 @@ export type About = {
   experience: TimelineEntry[];
   education: TimelineEntry[];
   activities: TimelineEntry[];
+  /** Shown closed under a "Volunteering (n)" toggle. */
+  volunteering: TimelineEntry[];
   certificates: TimelineEntry[];
+  badges: TimelineEntry[];
   skills: { category: string; items: string[] }[];
 };
 

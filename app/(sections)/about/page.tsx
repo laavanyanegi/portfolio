@@ -77,10 +77,26 @@ export default function AboutPage() {
       </dl>
       <SectionHeading>Education</SectionHeading>
       <Timeline items={about.education} label="Education" />
-      <SectionHeading>Activities &amp; awards</SectionHeading>
-      <Timeline items={about.activities} label="Activities and awards" />
-      <SectionHeading>Certificates &amp; badges</SectionHeading>
-      <Timeline items={about.certificates} label="Certificates and badges" />
+      <SectionHeading>Awards &amp; activities</SectionHeading>
+      <Timeline items={about.activities} label="Awards and activities" />
+      {about.volunteering.length > 0 && (
+        // Closed by default: optional reading for visitors (Laavanya, 2026-12-18).
+        <details className="group">
+          <summary className="font-pixel mb-4 mt-10 flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 border-b border-line pb-2 text-lg uppercase tracking-wide hover:text-link [&::-webkit-details-marker]:hidden">
+            <h2>Volunteering ({about.volunteering.length})</h2>
+            <span aria-hidden="true" className="text-xl leading-none">
+              <span className="group-open:hidden">+</span>
+              <span className="hidden group-open:inline">−</span>
+            </span>
+          </summary>
+          <Timeline items={about.volunteering} label="Volunteering" />
+        </details>
+      )}
+      <SectionHeading>Certifications &amp; badges</SectionHeading>
+      <h3 className="font-pixel mb-3 text-sm uppercase text-primary">Certifications</h3>
+      <Timeline items={about.certificates} label="Certifications" />
+      <h3 className="font-pixel mb-3 mt-6 text-sm uppercase text-primary">Badges</h3>
+      <Timeline items={about.badges} label="Badges" />
     </>
   );
 }

@@ -14,7 +14,7 @@
 | 8 | Optimisation: measure, speed fixes, analytics, share images, entrance speed-up | Sonnet | ✅ done 2026-12-02 (see the last session-log entries, summary at the end) |
 | 9 | Polish: first-visit freeze, link pictures, design system sync | Sonnet | ✅ done 2026-12-11 (session log, last entries) |
 | 10 | Upkeep: Medium posts kept for good, knock button's spoken name | Sonnet | ✅ done 2026-12-12 (session log, last entries) |
-| 11 | Rebrand to Product Marketing & Growth (`docs/REBRAND.md`) | Opus | Stage 1 live 2026-12-15; Stage 2 (Airtel fixes) next |
+| 11 | Rebrand to Product Marketing & Growth (`docs/REBRAND.md`) | Opus | Stages 1–2 live 2026-12-15; Stage 3 About live 2026-12-18 |
 | ∞ | Ongoing content: projects, blogs | Haiku/Sonnet | — |
 
 **Naming note:** the log below is history. Later changes renamed **Work → Projects** (`/projects`), removed the **Creatives** section and deleted the **`/lab`** test page. Read old "Work", "Creatives" and "/lab" mentions with that in mind. Current structure: Projects, About, Contact.
@@ -326,3 +326,9 @@ _(each phase appends: date, what was done, anything left over)_
 - **Live** 2026-12-15. Laavanya to do: LinkedIn Post Inspector for each link, LinkedIn headline to match, real-phone check, claude.ai Project DESIGN.md copy. Next: Stage 2 (Airtel quality fixes).
 - **Stage 2, Airtel fixes** (15 Dec, approved by Laavanya): metric label now "Reduction in mean recharge time, redesigned prototype vs the live app (8 users)"; Outcome gains the usability-test paragraph; Learnings next step is funnel tracking instead of prototype testing; payment caption "Payment step, with the progress bar." Same text added to `project.md` in portfolio-assets (Outcome, Learnings). 267 s is the live app's mean (checked: 267 to 134 s = 49.81%), so "median" became "mean" on the page and in project.md.
 - **Stage 2 vetting** (15 Dec): Airtel target box swapped for "134 seconds" (prototype mean); UPI role "(Simulated)" and reversal guardrail 1.23%; "PM Takeaway(s)" headings renamed "Key Takeaways & …" in both pages and project.md files. PDF issues for Laavanya are listed in `docs/REBRAND.md` (log, 15 Dec vetting).
+
+### 2026-12-18: Rebrand, Stage 3 (About streamlined)
+- `content/about.ts`: Jagran training line; Education is the German diploma (St. Stephen's, expected April 2027) and the BA; new `activities` (Awards & activities: McKinsey Forward Fellow 2026, Social Room, AdMad, Saptrang, Girl Up Summit, Oghma), `volunteering` and `badges`. Certificates show the issuing year only; the three journalism courses are one entry.
+- `lib/types.ts`: `About` gains `volunteering` and `badges`. About page: "Volunteering (n)" is a closed `<details>` toggle (keyboard reachable); "Certifications & badges" has two sub-lists.
+- CLAUDE.md: never mention her *future* MBA plans; past items like the Masters' Union case competition are fine.
+- Checked: build and lint pass; localhost About page and toggle. Live 2026-12-18.

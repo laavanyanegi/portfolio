@@ -2,7 +2,7 @@
 
 Hiring-manager-first portfolio for Product Marketing & Growth roles, set inside a pixel-art 3D version of Laavanya's bedroom. Visitors knock, enter, and open sections (Projects, About, Contact) from the room.
 
-**Positioning (rebrand, Dec 2026; details in `docs/REBRAND.md`):** marketing strategy, with three branches: product marketing, growth and brand. Tagline "Product Marketing & Growth". She is moving into marketing from digital media: write her as an enthusiast building these skills, not a seasoned professional. Product case studies stay to show analytical strength, but product is a light mention only ("an interest in how products grow"). Do not reposition the site as Product Manager again, and never mention an MBA, availability, relocation or work mode.
+**Positioning (rebrand, Dec 2026; details in `docs/REBRAND.md`):** marketing strategy, with three branches: product marketing, growth and brand. Tagline "Product Marketing & Growth". She is moving into marketing from digital media: write her as an enthusiast building these skills, not a seasoned professional. Product case studies stay to show analytical strength, but product is a light mention only ("an interest in how products grow"). Do not reposition the site as Product Manager again, and never mention her future MBA plans (past items such as the Masters' Union MBA case competition are fine), availability, relocation or work mode.
 
 ## Read at session start
 - `docs/PROGRESS.md`: what's done, decisions, what's next. Always read.
