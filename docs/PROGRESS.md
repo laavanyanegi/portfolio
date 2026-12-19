@@ -33,9 +33,8 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 ## Waiting on Laavanya
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits
 - About: years for the two awards, two certificates, and school dates
-- Try the site on a real phone (entrance, first Projects opening, Contact). Not yet tested on one.
+- Final resume (no phone number or address); the current one stays until then
 - If DESIGN.md changes: update all three copies (assets folder, `docs/DESIGN.md`, PORTFOLIO-DS artifact) and re-check the site's exceptions with her
-- Medium: the REST API post's title is missing its opening quote mark (`Ring Ring”`); fix it on Medium and the site follows
 - Nothing else outstanding.
 
 ## Session log
@@ -332,3 +331,9 @@ _(each phase appends: date, what was done, anything left over)_
 - `lib/types.ts`: `About` gains `volunteering` and `badges`. About page: "Volunteering (n)" is a closed `<details>` toggle (keyboard reachable); "Certifications & badges" has two sub-lists.
 - CLAUDE.md: never mention her *future* MBA plans; past items like the Masters' Union case competition are fine.
 - Checked: build and lint pass; localhost About page and toggle. Live 2026-12-18.
+
+### 2026-12-19: Corrected PDFs and participant split
+- Airtel usability test: **8 users = 3 students, 3 working mothers, 2 senior citizens** (Laavanya's final numbers). Added to the Airtel page and project.md; the new case-study PDF and the Canva deck say the same.
+- UPI Product Recommendation PDF replaced with Laavanya's corrected copy (retry recovery rate is divided by eligible retries).
+- Both GitHub case-study repos updated: new PDFs, READMEs matched to the site, portfolio links added.
+- Laavanya's calls: the Medium title and the Airtel 1-Pager stay as they are; Stage 4 is on hold until she starts it.
