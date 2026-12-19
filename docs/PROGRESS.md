@@ -33,7 +33,7 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 ## Waiting on Laavanya
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits
 - About: years for the two awards, two certificates, and school dates
-- Final resume (no phone number or address); the current one stays until then
+- Airtel PRD (p.2, p.4) and Teardown (p.4, p.7) PDFs: "median" should be "mean"; swap the new exports in when she sends them
 - If DESIGN.md changes: update all three copies (assets folder, `docs/DESIGN.md`, PORTFOLIO-DS artifact) and re-check the site's exceptions with her
 - Nothing else outstanding.
 
@@ -337,3 +337,4 @@ _(each phase appends: date, what was done, anything left over)_
 - UPI Product Recommendation PDF replaced with Laavanya's corrected copy (retry recovery rate is divided by eligible retries).
 - Both GitHub case-study repos updated: new PDFs, READMEs matched to the site, portfolio links added.
 - Laavanya's calls: the Medium title and the Airtel 1-Pager stay as they are; Stage 4 is on hold until she starts it.
+- Later the same day: final resume published (`public/laavanya-negi-resume.pdf`, no phone or address), newer UPI recommendation PDF, Airtel card outcome now gives the 49.81% result, Notion PRD says "mean".
