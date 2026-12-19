@@ -33,7 +33,7 @@ Specs for phases 2–7 are written at the start of each phase, after discussing 
 ## Waiting on Laavanya
 - Airtel: per-user test times and after-redesign average, Miro journey/empathy map, approve drafted "What I learned" limits
 - About: years for the two awards, two certificates, and school dates
-- Airtel PRD (p.4), Teardown (p.7) and the Notion PRD say "reduced to 35%"; the site says a 35% improvement ("by 35%"). Raised with her 2026-12-19
+- GitHub: upload the current PRD and Teardown (Airtel repo) and Product Recommendation (UPI repo); Laavanya is doing this herself
 - If DESIGN.md changes: update all three copies (assets folder, `docs/DESIGN.md`, PORTFOLIO-DS artifact) and re-check the site's exceptions with her
 - Nothing else outstanding.
 
@@ -338,4 +338,4 @@ _(each phase appends: date, what was done, anything left over)_
 - Both GitHub case-study repos updated: new PDFs, READMEs matched to the site, portfolio links added.
 - Laavanya's calls: the Medium title and the Airtel 1-Pager stay as they are; Stage 4 is on hold until she starts it.
 - Later the same day: final resume published (`public/laavanya-negi-resume.pdf`, no phone or address), newer UPI recommendation PDF, Airtel card outcome now gives the 49.81% result, Notion PRD says "mean".
-- Evening: new Airtel PRD and Teardown PDFs (mean; North Star "increase" completions, not "curb") and the final UPI recommendation PDF. Notion PRD North Star corrected the same way.
+- Evening: new Airtel PRD and Teardown PDFs (mean; North Star "increase" completions, not "curb") and the final UPI recommendation PDF. Notion PRD North Star corrected the same way. PRD, Teardown and Notion now say "reduced by 35%".
